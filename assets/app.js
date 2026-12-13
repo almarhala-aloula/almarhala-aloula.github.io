@@ -59,7 +59,7 @@ crane:'<path d="M6 21V3l12 4H6M14 7v4M4 21h6M6 9l-3 3"/><rect x="12" y="11" widt
 function icon(n){return '<svg viewBox="0 0 24 24">'+(IC[n]||IC.doc)+'</svg>';}
 
 /* ---------------- render ---------------- */
-var HERO=["palace","furusiyah","villa_classic","salhiya22","cx2","salhiya21"];
+var HERO=["palace","furusiyah","villa_classic","cx1","salhiya22","salhiya21"];
 function render(){
   document.documentElement.lang=LANG; document.documentElement.dir=LANG==="ar"?"rtl":"ltr";
   $("#langBtn").textContent=LANG==="ar"?"EN":"ع";
@@ -170,6 +170,7 @@ function openLB(pi){
 function showLB(){ var x=lbList[lbI]; var im=$("#lbImg"); im.style.opacity=0; var hq=new Image(); hq.onload=function(){im.src=x.src;im.style.opacity=1;}; hq.src=x.src; $("#lbCap").innerHTML="<b>"+x.t+"</b>"+x.l; $("#lbCount").textContent=(lbI+1)+" / "+lbList.length; }
 function stepLB(d){ lbI=(lbI+d+lbList.length)%lbList.length; showLB(); }
 function closeLB(){ $("#lb").classList.remove("open"); document.body.classList.remove("lock"); }
+window.openGallery=function(list,i){ lbList=list; lbI=i||0; showLB(); $("#lb").classList.add("open"); document.body.classList.add("lock"); };
 $(".lb-x").onclick=closeLB; $(".lb-next").onclick=function(){stepLB(LANG==="ar"?1:1);}; $(".lb-prev").onclick=function(){stepLB(-1);};
 $("#lb").addEventListener("click",function(e){ if(e.target.id==="lb") closeLB(); });
 var tx=0; $("#lb").addEventListener("touchstart",function(e){tx=e.touches[0].clientX;},{passive:true});
@@ -261,11 +262,13 @@ imgs.forEach(function(im){ if(im.complete) {loaded++;} else im.addEventListener(
 if(loaded===imgs.length){ bar.style.width="100%"; finish(); }
 setTimeout(finish,4500);
 })();
-/* ---- قصة القصر: تمرير سينمائي ---- */
-(function(){var st=document.getElementById("story"); if(!st) return;
-  var imgs=st.querySelectorAll(".st-frames img"), caps=st.querySelectorAll(".st-caps>div"), dots=st.querySelectorAll(".st-dots i"), cur=0, raf=0;
-  function upd(){raf=0; var r=st.getBoundingClientRect(); document.body.classList.toggle("in-story", r.top<innerHeight*.5 && r.bottom>innerHeight*.5); r=st.getBoundingClientRect(); var h=st.offsetHeight-innerHeight, p=Math.min(1,Math.max(0,-r.top/h)), n=imgs.length, k=Math.min(n-1,Math.floor(p*n)), lp=p*n-k;
-    if(k!==cur){[imgs,caps,dots].forEach(function(L){L[cur].classList.remove("on");L[k].classList.add("on");}); cur=k;}
-    imgs[cur].style.transform="scale("+(1.12-lp*.1).toFixed(4)+") translate3d("+((lp-.5)*-1.5).toFixed(2)+"%,0,0)";}
-  addEventListener("scroll",function(){if(!raf) raf=requestAnimationFrame(upd);},{passive:true}); upd();
+/* ---- المشروع المميز: بطاقة تفتح معرضاً ---- */
+(function(){var c=document.querySelector(".feat-card"); if(!c) return;
+  var G=[["palace","الواجهة الرئيسية"],["palace_gate","البوابة الكبرى والنافورة"],["palace_hall","صالة الاستقبال"],["palace_majlis","المجلس"],["palace_night","الواجهة ليلاً"]];
+  function open(i){ window.openGallery(G.map(function(g){return {src:"img/"+g[0]+".jpg",t:"قصر بطابع كلاسيكي",l:g[1]};}),i); }
+  var main=c.querySelector(".fc-main"), cur=0;
+  c.querySelectorAll(".fc-thumbs button").forEach(function(b){ b.addEventListener("mouseenter",function(){ cur=+b.dataset.g; main.src="img/"+G[cur][0]+".jpg"; });
+    b.addEventListener("click",function(e){ e.stopPropagation(); open(+b.dataset.g); }); });
+  c.querySelector(".fc-media").addEventListener("click",function(){ open(cur); });
+  c.addEventListener("keydown",function(e){ if(e.key==="Enter") open(cur); });
 })();

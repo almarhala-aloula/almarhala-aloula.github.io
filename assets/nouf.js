@@ -29,7 +29,7 @@ function placeBubble(){ var b=$("#nBub"), x=pos.x; b.classList.toggle("lft", x+W
 
 /* موضع نوف على الشاشة (fixed) */
 var pos={x:0,y:0};
-function home(){ var m=MOB(), ltr=document.documentElement.dir==="ltr"; if(m) return { x: ltr?8:innerWidth-W()-8, y: innerHeight-H()-86 }; return { x: ltr? innerWidth-W()-22 : 22, y: innerHeight-H()-150 }; }
+function home(){ var m=MOB(), ltr=document.documentElement.dir==="ltr"; return { x: ltr? innerWidth-W()-(m?8:20) : (m?innerWidth-W()-8:innerWidth-W()-20), y: innerHeight-H()-(m?86:24) }; }
 function setPos(x,y){ pos.x=x; pos.y=y; el.style.transform="translate3d("+x.toFixed(1)+"px,"+y.toFixed(1)+"px,0)"; }
 
 /* المشي: تبديل خطوتين + اهتزاز طبيعي */
@@ -62,22 +62,15 @@ function wordRects(node){ var out=[], tw=document.createTreeWalker(node,NodeFilt
 var hlT=[], atTarget=null, arriveY=0;
 function clearHL(){ hlT.forEach(clearTimeout); hlT=[]; hl.classList.remove("on"); }
 function tour(target,tip){
-  if(chatOpen||MOB()||walking) return; var words=wordRects(target); if(!words.length) return;
-  var first=words[0], line=words.filter(function(w){return Math.abs(w.top-first.top)<8;}), rtl=document.documentElement.dir!=="ltr";
-  var endW=rtl?line[line.length-1]:line[line.length-1], tipY=first.top+first.height/2;
-  var gx, side; // نقف عند نهاية السطر الأول ونؤشر عليه
-  if(rtl){ gx=endW.left-W()*.86-6; side=1; if(gx<8){ gx=line[0].right-W()*.18; side=-1; } }
-  else { gx=endW.right-W()*.18; side=-1; if(gx+W()>innerWidth-8){ gx=line[0].left-W()*.82; side=1; } }
-  var gy=tipY-H()*.24; clearHL();
-  walkTo(gx,gy,function(){ atTarget=target; arriveY=scrollY; face(side); pose("point");
-    say(tip,5600);
-    words.slice(0,9).forEach(function(w,i){ hlT.push(setTimeout(function(){ var r=wordRects(target)[i]; if(!r) return; hl.style.cssText="left:"+(r.left-4)+"px;top:"+(r.top+r.height*.62)+"px;width:"+(r.width+8)+"px;height:"+(r.height*.34)+"px"; hl.classList.add("on"); },250+i*330)); });
-    hlT.push(setTimeout(function(){ clearHL(); pose("present"); },250+Math.min(9,words.length)*330+1800));
-  });
+  if(chatOpen) return; var words=wordRects(target); clearHL(); atTarget=target; arriveY=scrollY;
+  var tr=target.getBoundingClientRect(); face(tr.left+tr.width/2>pos.x+W()/2?1:-1); pose("point"); say(tip,5200);
+  if(MOB()||!words.length) { hlT.push(setTimeout(function(){ pose("present"); },3000)); return; }
+  words.slice(0,9).forEach(function(w,i){ hlT.push(setTimeout(function(){ var r=wordRects(target)[i]; if(!r) return; hl.style.cssText="left:"+(r.left-4)+"px;top:"+(r.top+r.height*.62)+"px;width:"+(r.width+8)+"px;height:"+(r.height*.34)+"px"; hl.classList.add("on"); },200+i*300)); });
+  hlT.push(setTimeout(function(){ clearHL(); pose("present"); },200+Math.min(9,words.length)*300+1600));
 }
-function goHome(){ clearHL(); atTarget=null; var h=home(); walkTo(h.x,h.y); }
+function goHome(){ clearHL(); atTarget=null; pose("present"); }
 addEventListener("scroll",function(){ if(atTarget && Math.abs(scrollY-arriveY)>140) goHome(); },{passive:true});
-addEventListener("resize",function(){ if(!walking){ var h=home(); setPos(h.x,h.y); } });
+addEventListener("resize",function(){ var h=home(); setPos(h.x,h.y); });
 
 /* تعليقات حسب القسم */
 var TIPS={
@@ -95,7 +88,7 @@ var seen={};
 var obs=new IntersectionObserver(function(es){es.forEach(function(e){
   if(!e.isIntersecting||chatOpen) return; var id=e.target.id; if(seen[id]) return; var t=TIPS[id]; if(!t) return;
   var h=e.target.querySelector(".h2,h2"); seen[id]=1;
-  setTimeout(function(){ if(MOB()||!h){ pose("point",2600); face(-1); say(t[AR()?0:1]); } else tour(h,t[AR()?0:1]); },450);
+  setTimeout(function(){ if(!h){ pose("point",2600); say(t[AR()?0:1]); } else tour(h,t[AR()?0:1]); },450);
 });},{threshold:.35});
 Object.keys(TIPS).forEach(function(id){var s=document.getElementById(id); if(s) obs.observe(s);});
 
@@ -123,11 +116,10 @@ document.addEventListener("touchstart",function(e){ onHover(e.target); },{passiv
 
 el.addEventListener("mouseenter",function(){ if(!chatOpen&&!walking){ pose("wave",2200); if(!el.classList.contains("talk")) say(AR()?"هلا! 👋 اضغط علي وأساعدك":"Hi! 👋 Click me",2400);} });
 
-// دخول: تمشي من طرف الشاشة لمكانها
-(function(){ var h=home(); setPos(document.documentElement.dir==="ltr"?-W():innerWidth+10,h.y); })();
-setTimeout(function(){
-  el.classList.add("enter"); var h=home(); walkTo(h.x,h.y,function(){ pose("wave",4200);
-  say(AR()?"أهلاً وسهلاً 👋 أنا <b>نوف</b>، مهندستك الذكية في المرحلة الأولى.<br>اسألني عن رخصتك، أرضك، أو التكلفة!":"Hi 👋 I'm <b>Nouf</b>, your smart consultant. Ask me anything!",7000); });
+// دخول: تظهر في مكانها وتلوّح
+(function(){ var h=home(); setPos(h.x,h.y); })();
+setTimeout(function(){ el.classList.add("enter"); face(-1); pose("wave",4200);
+  say(AR()?"أهلاً وسهلاً 👋 أنا <b>نوف</b>، مهندستك الذكية في المرحلة الأولى.<br>اسألني عن رخصتك، أرضك، أو التكلفة!":"Hi 👋 I'm <b>Nouf</b>, your smart consultant. Ask me anything!",7000);
 },2600);
 setInterval(function(){ if(!chatOpen && !walking && !atTarget && !el.classList.contains("talk") && Math.random()<.5) pose(Math.random()<.5?"think":"wave",2200); },9000);
 el.addEventListener("click",openChat);

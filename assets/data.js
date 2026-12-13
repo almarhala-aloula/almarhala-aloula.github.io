@@ -136,7 +136,7 @@ window.SERVICES = [
 window.PROJECTS = [
  {img:"furusiyah", cat:"res", ar:{t:"فيلا سكنية كلاسيكية", l:"حي الفروسية، جدة"}, en:{t:"Classic Residential Villa", l:"Al-Furusiyah, Jeddah"}},
  {img:"salhiya22", cat:"res", ar:{t:"فيلا سكنية معاصرة", l:"حي الصالحية، جدة"}, en:{t:"Contemporary Villa", l:"Al-Salhiyah, Jeddah"}},
- {img:"cx2", cat:"com", ar:{t:"مجمع سكني تجاري", l:"جدة"}, en:{t:"Mixed-Use Residential Complex", l:"Jeddah"}, more:["cx_real","cx1","cx3","cx4","cx_plan"]},
+ {img:"cx1", cat:"com", ar:{t:"مجمع سكني تجاري", l:"جدة"}, en:{t:"Mixed-Use Residential Complex", l:"Jeddah"}, more:["cx_real","cx_plan"]},
  {img:"salhiya21", cat:"res", ar:{t:"فيلا سكنية بمسبح خاص", l:"حي الصالحية، جدة"}, en:{t:"Villa with Private Pool", l:"Al-Salhiyah, Jeddah"}},
  {img:"fadeela", cat:"res", ar:{t:"عمارة سكنية", l:"حي الفضيلة، جدة"}, en:{t:"Residential Building", l:"Al-Fadeelah, Jeddah"}},
  {img:"salhiya", cat:"res", ar:{t:"فيلا سكنية على زاوية", l:"حي الصالحية، جدة"}, en:{t:"Corner Villa", l:"Al-Salhiyah, Jeddah"}},

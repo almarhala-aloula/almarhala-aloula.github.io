@@ -7,6 +7,7 @@
 <meta name="claude:search" content="Arabic website for an engineering consultancy in Jeddah, with services, project gallery, a smart assistant chat and a cinematic palace story. Visitors browse projects, estimate costs and request quotes. Dark and sand tones with orange accents; architecture firm site.">
 <meta name="description" content="مكتب المرحلة الأولى للاستشارات الهندسية بجدة: تصميم معماري وداخلي، رخص البناء عبر بلدي، الإشراف الهندسي، شهادات الإشغال والامتثال، الأعمال المساحية وفرز الوحدات العقارية. مرخص من الهيئة السعودية للمهندسين.">
 <meta name="theme-color" content="#0e0f11">
+<script>(function(){var m=null;try{m=localStorage.getItem("fp_theme")}catch(e){}var hr=+new Date().toLocaleString("en-US",{timeZone:"Asia/Riyadh",hour:"numeric",hour12:false});if(m==="night"||(!m&&(hr>=18||hr<6)))document.documentElement.classList.add("night")})();</script>
 <meta property="og:title" content="المرحلة الأولى للاستشارات الهندسية — جدة">
 <meta property="og:description" content="المصداقية عنوان.. والإبداع غاية. تصميم، رخص، إشراف، ومساحة — تحت سقف واحد.">
 <meta property="og:image" content="img/og.jpg">
@@ -19,8 +20,8 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"مكتب المرحلة الأولى للاستشارات الهندسية","alternateName":"ALMARHALA ALOULA Engineering Consultants","url":"https://almarhala-aloula.github.io/","logo":"https://almarhala-aloula.github.io/img/logo.png","image":"https://almarhala-aloula.github.io/img/og.jpg","telephone":"+966126124414","email":"office@firstphase.net","address":{"@type":"PostalAddress","addressLocality":"جدة","addressRegion":"منطقة مكة المكرمة","postalCode":"23763","streetAddress":"حي الرحمانية","addressCountry":"SA"},"areaServed":"جدة","foundingDate":"2021","contactPoint":{"@type":"ContactPoint","telephone":"+966507766852","contactType":"customer service","availableLanguage":["ar","en"]},"knowsAbout":["التصميم المعماري","رخص البناء","منصة بلدي","الإشراف الهندسي","التصميم الداخلي","الأعمال المساحية"]}</script>
 
 <link rel="preload" href="assets/fonts/ibm-plex-sans-arabic-arabic-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=1797178932">
-<link rel="stylesheet" href="assets/nouf.css?v=1797178932">
+<link rel="stylesheet" href="assets/style.css?v=1797179136">
+<link rel="stylesheet" href="assets/nouf.css?v=1797179136">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfessionalService","name":"المرحلة الأولى للاستشارات الهندسية","alternateName":"ALMARHALA ALOULA Engineering Consultants","url":"https://firstphase.net","telephone":"+966126124414","email":"office@firstphase.net","address":{"@type":"PostalAddress","streetAddress":"عمرو بن أبي وقاص، حي الرحمانية","addressLocality":"جدة","postalCode":"23763","addressCountry":"SA"},"areaServed":"SA","founder":{"@type":"Person","name":"م. يونس أسعد الفايقي"}}
 </script>
@@ -54,6 +55,7 @@
     <a href="#contact" data-i18n="n_contact">تواصل</a>
   </nav>
   <div class="hdr-act">
+    <button id="themeBtn" class="ghost" aria-label="الوضع الليلي" title="ليل / نهار"><svg class="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></svg></button>
     <button id="langBtn" class="ghost" aria-label="Language">EN</button>
     <a href="#quote" class="btn sm" data-i18n="cta_quote">اطلب عرض سعر</a>
     <button id="menuBtn" aria-label="القائمة"><i></i><i></i></button>
@@ -77,12 +79,6 @@
       <a href="#portal" class="btn ghost mag">متابعة مشروعي</a>
     </div>
     <div class="hero-badges"><span>✓ مرخّص من الهيئة السعودية للمهندسين</span><span>✓ معتمد على منصة بلدي</span><span>✓ مطابقة كود البناء السعودي</span></div>
-  </div>
-  <div class="hero-stats wrap" aria-label="أرقامنا">
-    <div><b data-count="65" data-plus>0</b><span>مشروع منجز</span></div>
-    <div><b data-count="470" data-plus>0</b><span>عميل وثق بنا</span></div>
-    <div><b data-count="16">0</b><span>خدمة هندسية</span></div>
-    <div><b data-count="100">0</b><span>% التزام بالأنظمة</span></div>
   </div>
   <div class="hero-foot wrap">
     <div class="hero-cap"><small data-i18n="h_now">المشروع المعروض</small><b id="heroCap"></b><span id="heroLoc"></span></div>
@@ -584,12 +580,12 @@
   <div class="lb-count" id="lbCount"></div>
 </div>
 
-<script src="assets/data.js?v=1797178932"></script>
-<script src="assets/app.js?v=1797178932"></script>
-<script src="assets/nouf.js?v=1797178932"></script>
-<script src="assets/hub-data.js?v=1797178932"></script>
-<script src="assets/hub.js?v=1797178932"></script>
-<script src="assets/case.js?v=1797178932"></script>
-<script src="assets/portal.js?v=1797178932"></script>
+<script src="assets/data.js?v=1797179136"></script>
+<script src="assets/app.js?v=1797179136"></script>
+<script src="assets/nouf.js?v=1797179136"></script>
+<script src="assets/hub-data.js?v=1797179136"></script>
+<script src="assets/hub.js?v=1797179136"></script>
+<script src="assets/case.js?v=1797179136"></script>
+<script src="assets/portal.js?v=1797179136"></script>
 </body>
 </html>

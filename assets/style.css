@@ -756,3 +756,101 @@ html[dir=rtl] .ev-hold{transform:translateX(50%)}
 @media(max-width:860px){.p3{grid-template-columns:1fr;gap:22px}.p3-stage{aspect-ratio:1/1}}
 .ev-tabs{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media(max-width:860px){.ev-tabs{grid-template-columns:1fr}}
+
+/* ================= Night mode ================= */
+html.night{--sand:#0f1113;--sand2:#15181b;color-scheme:dark}
+html.night body{background:#0f1113;color:#e6e1d9}
+html.night .h2,html.night h2,html.night h3,html.night h4,html.night b{color:inherit}
+html.night .sub,html.night p{color:#b7b1a8}
+html.night input,html.night select,html.night textarea{background:#16191d!important;color:#ece7df!important;border-color:#2c3036!important}
+html.night .p3-stage{background:#fff}
+html.night #hdr:not(.dark){}
+html.night body{color:#ece7df}
+html.night .btn::after{background:#1a1d21}
+html.night .btn:hover{color:#ece7df}
+html.night .scroll-cue span{background:#1a1d21}
+html.night .values li{background:#1a1d21}
+html.night #jSteps .k{border-color:#2c3036}
+html.night #jSteps em{background:#1a1d21}
+html.night .c-b{background:#1a1d21}
+html.night .c-b img{background:#1a1d21}
+html.night .c-h{background:#1a1d21}
+html.night .pc{border-color:#2c3036}
+html.night .tm{background:#1a1d21}
+html.night .lg-track div{background:#1a1d21}
+html.night .q-contact a{background:#1a1d21}
+html.night .dr-x{background:#1a1d21}
+html.night .dr-panel li{background:#1a1d21}
+html.night .pt-card{color:#ece7df}
+html.night .pt-head small{color:#a9a39a}
+html.night .pt-head p{color:#a9a39a}
+html.night .pt-ring span{color:#a9a39a}
+html.night .pt-tl li i{background:#1a1d21;border-color:#2c3036}
+html.night .pt-tl li span{color:#a9a39a}
+html.night .pt-tl li p{color:#a9a39a}
+html.night .pt-box{background:#1a1d21}
+html.night .pt-files a{color:#ece7df}
+html.night .pt-out{border-color:#2c3036}
+html.night /* ================= Knowledge hub (المرجع الهندسي) ================= */
+#hub{color:#ece7df}
+html.night #hub .hub-hero p{color:#a9a39a}
+html.night #hub .search{background:#1a1d21;border-color:#2c3036}
+html.night #hub .search kbd{border-color:#2c3036;color:#a9a39a}
+html.night #hub .tabs button{background:#1a1d21;border-color:#2c3036;color:#ece7df}
+html.night #hub .card{background:#1a1d21;border-color:#2c3036}
+html.night #hub .muted{color:#a9a39a}
+html.night #hub .note{color:#a9a39a}
+html.night #hub label{color:#a9a39a}
+html.night #hub input:not([type=checkbox]):not([type=file]),html.night #hub select{background:#1a1d21;border-color:#2c3036}
+html.night #hub .seg{background:#1a1d21}
+html.night #hub .seg button.on{background:#1a1d21}
+html.night #hub .drop{border-color:#2c3036}
+html.night #hub .drop.over{background:#1a1d21}
+html.night #hub .drop span{color:#a9a39a}
+html.night #hub .ao-sum span{background:#1a1d21}
+html.night #hub .ao-refs a{background:#1a1d21;border-color:#2c3036;color:#ece7df}
+html.night #hub .ao-refs a.hot{background:#1a1d21}
+html.night #hub .ao-refs span{color:#a9a39a}
+html.night #hub .bar{border-color:#2c3036}
+html.night #hub ul.check li{background:#1a1d21}
+html.night #hub ul.check li i{border-color:#2c3036}
+html.night #hub .btn.ghost.sm,html.night #hub .btn.ghost{background:#1a1d21;border-color:#2c3036;color:#ece7df}
+html.night #hub .chips button,html.night #hub .regions button{background:#1a1d21;border-color:#2c3036}
+html.night #hub .ref .top{color:#a9a39a}
+html.night #hub .ref .ty{background:#1a1d21}
+html.night #hub .ref p{color:#a9a39a}
+html.night #hub .ref button{background:#1a1d21}
+html.night #hub .style{color:#ece7df}
+html.night #hub .style em{color:#a9a39a}
+html.night #hub .am{color:#ece7df}
+html.night #hub .am span{color:#a9a39a}
+html.night #hub .gl p{color:#a9a39a}
+html.night #hub .vd{color:#ece7df}
+html.night #hub .vd span{color:#a9a39a}
+html.night #hub .journey li{background:#1a1d21;border-color:#2c3036}
+html.night #hub .journey p{color:#a9a39a}
+html.night .p-search{background:#1a1d21;border-color:#2c3036}
+html.night .cs-f div{background:#1a1d21;border-color:#2c3036}
+html.night .cs-d{color:#a9a39a}
+html.night .cs-cta .btn.ghost{background:#1a1d21;border-color:#2c3036;color:#ece7df}
+html.night .cs-nav{border-color:#2c3036}
+html.night .cs-nav button{color:#ece7df}
+html.night .cs-nav button:hover{background:#1a1d21}
+html.night .bk-side .sub{color:#a9a39a}
+html.night .bk-feats li{color:#a9a39a}
+html.night .bk-card{background:#1a1d21}
+html.night .bk-card .seg{background:#1a1d21}
+html.night .bk-card .seg button.on{background:#1a1d21}
+html.night .bk-days button{background:#1a1d21;border-color:#2c3036}
+html.night .bk-slots button{background:#1a1d21;border-color:#2c3036}
+html.night .bk-card input,html.night .bk-card select{background:#1a1d21;border-color:#2c3036;color:#ece7df}
+html.night .bk-done{background:#1a1d21}
+html.night .p3-side .sub{color:#a9a39a}
+html.night .p3-proj button{background:#1a1d21;border-color:#2c3036}
+html.night .p3-floors button{border-color:#2c3036}
+html.night .p3-stage{background:#1a1d21}
+#themeBtn{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;padding:0}
+#themeBtn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2}
+#themeBtn .i-moon{fill:currentColor;stroke:none}
+#themeBtn .i-sun{display:none}html.night #themeBtn .i-sun{display:block}html.night #themeBtn .i-moon{display:none}
+html,body,.sec,.sv,.card,.bk-card,.p-search{transition:background-color .5s,color .5s,border-color .5s}

@@ -178,3 +178,15 @@ proj(0);
 var done=false; new IntersectionObserver(function(es){ if(es[0].isIntersecting&&!done){ done=true; var t0=null; r.value=0; setV(0);
   setTimeout(function(){ requestAnimationFrame(function an(ts){ if(!t0)t0=ts; var p=Math.min(1,(ts-t0)/1800); var v=Math.round(p*100); r.value=v; setV(v); if(p<1) requestAnimationFrame(an); }); },700); } },{threshold:.5}).observe(st);
 })();
+
+/* ---------- ليل / نهار ---------- */
+(function(){
+var H=document.documentElement, b=document.getElementById("themeBtn");
+function autoNight(){ var hr=+new Date().toLocaleString("en-US",{timeZone:"Asia/Riyadh",hour:"numeric",hour12:false}); return hr>=18||hr<6; }
+function pref(){ try{return localStorage.getItem("fp_theme");}catch(e){return null;} }
+function apply(n){ H.classList.toggle("night",n); var m=document.querySelector('meta[name=theme-color]'); if(m) m.content=n?"#0f1113":"#0e0f11";
+  if(b){ b.title=n?"الوضع النهاري":"الوضع الليلي"; b.setAttribute("aria-label",b.title);} }
+apply(pref()?pref()==="night":autoNight());
+if(b) b.onclick=function(){ var n=!H.classList.contains("night"); try{ if(n===autoNight()) localStorage.removeItem("fp_theme"); else localStorage.setItem("fp_theme",n?"night":"day"); }catch(e){} apply(n); };
+setInterval(function(){ if(!pref()) apply(autoNight()); },600000);
+})();

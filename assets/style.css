@@ -246,7 +246,10 @@ html[dir=ltr] .sv:hover .more::after{transform:translateX(6px)}
 /* ============ SECTORS ============ */
 .sectors{display:flex;gap:12px;height:520px}
 .sector{flex:1;position:relative;border-radius:var(--r);overflow:hidden;background-size:cover;background-position:center;cursor:pointer;transition:flex 1s var(--ease);display:flex;flex-direction:column;justify-content:flex-end;padding:26px;color:#fff;isolation:isolate}
-.sector::before{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(14,15,17,.92),rgba(14,15,17,.15) 60%);z-index:-1}
+.sector::before{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(14,15,17,.82),rgba(14,15,17,0) 55%);z-index:-1;transition:opacity .6s}
+.sector:not(.on)::before{background:linear-gradient(to top,rgba(14,15,17,.7),rgba(14,15,17,.05) 70%)}
+.sector{background-size:cover;transition:flex 1s var(--ease),filter .6s}
+.sector:not(.on){filter:saturate(.9)}
 .sector.on{flex:4}
 .sector b{font-size:1.25rem;white-space:nowrap}
 .sector span{max-height:0;overflow:hidden;opacity:0;transition:.7s var(--ease);color:#d6d0c8}

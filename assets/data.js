@@ -13,7 +13,7 @@ window.SITE = {
   chamber: "7023330512",
   founded: "1442",
   mapsQ: "Amr Ibn Abi Waqqas, Al Rahmaniyah, Jeddah 23763",
-  guides: "https://engmojtaba369-afk.github.io/guides/"
+  guides: ""
 };
 
 /* ---------- الخدمات ---------- */

@@ -179,7 +179,7 @@ function answer(q){
   if(/سعر|اسعار|أسعار|كم تاخذ|كم تأخذ|بكم/.test(q)&&!/متر|تكلف/.test(q)){ return bot("عندنا طريقة ما تلقاها في مكان ثاني 😊 <b>أنت تحدد السعر</b> اللي تشوفه مناسب لخدمتك، وأنا أراجعه معك بكل شفافية. نجرب؟",function(){chips([["يلا نجرب",price],["لاحقاً",menu]]);}); }
   var best=null,score=0; KB.forEach(function(it){ var s=0; it.k.forEach(function(k){ if(q.indexOf(k)>-1) s+=k.length; }); if(s>score){score=s;best=it;} });
   if(!best){ bot("سؤال حلو 👌 وأبغى أعطيك جواب دقيق مو تخمين، فخلني أوصله لمهندس مختص يرد عليك بنفسه.",function(){chips([["نعم، حوّلني لمهندس",human],["أرجع للقائمة",menu]]);}); return; }
-  bot(best.a+(best.link?'\n\n📘 <a href="'+best.link.replace(/^guides\//,S.guides)+'" target="_blank" rel="noopener">اقرأ الدليل الكامل</a>':""),function(){
+  bot(best.a,function(){
     if(best.action==="calc") chips([["احسب أرضي الآن",calc],["لا، شكراً",menu]]);
     else if(best.action==="price") chips([["يلا نجرب",price],["لاحقاً",menu]]);
     else chips([["سؤال ثاني",function(){bot("تفضل، اكتب سؤالك 👇");}],["أكلم مهندس",human],["القائمة",menu]]);

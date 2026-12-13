@@ -481,3 +481,20 @@ html[dir=ltr] .dr-panel{transform:translateX(100%)}
 @media(max-width:760px){#v3d{height:82vh;border-radius:20px}.v3-ui{gap:6px;padding:10px;inset-inline:8px;bottom:8px}.v3-g{padding-inline-end:6px}.v3-g small{display:none}.v3-ui button{height:32px;min-width:32px;padding:0 9px;font-size:.78rem}.v3-ui .sw{width:24px;min-width:24px;height:24px}.v3-hint{display:none}.v3-tag{font-size:.78rem}}
 
 #v3d.m-palace .v3-style{display:none}
+
+/* ================= Palace story ================= */
+#story{height:520vh;position:relative;background:#000}
+.st-stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.st-frames img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.12);transition:opacity 1.1s var(--ease);will-change:transform,opacity}
+.st-frames img.on{opacity:1}
+.st-shade{position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.78) 0%,rgba(0,0,0,.25) 45%,rgba(0,0,0,.15) 70%,rgba(0,0,0,.45) 100%)}
+.st-txt{position:absolute;inset:auto 0 0;padding-bottom:clamp(40px,8vh,90px);color:#fff}
+.st-caps{position:relative;min-height:190px}
+.st-caps>div{position:absolute;inset:auto 0 0;max-width:620px;opacity:0;transform:translateY(30px);transition:opacity .8s var(--ease),transform .9s var(--ease)}
+.st-caps>div.on{opacity:1;transform:none}
+.st-caps h2{font-size:clamp(2rem,5vw,4.2rem);line-height:1.1}
+.st-caps h3{font-size:clamp(1.8rem,4vw,3.2rem);line-height:1.15;margin-bottom:12px}
+.st-caps p{font-size:clamp(1rem,1.5vw,1.2rem);color:#e6e0d6;margin-bottom:22px}
+.st-dots{display:flex;gap:8px;margin-top:26px}
+.st-dots i{width:34px;height:3px;border-radius:3px;background:rgba(255,255,255,.3);transition:.5s}
+.st-dots i.on{background:var(--o);width:60px}

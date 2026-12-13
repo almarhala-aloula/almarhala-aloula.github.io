@@ -87,3 +87,5 @@ html[dir=ltr] #nchat{right:auto;left:26px;transform-origin:bottom left}
 
 html[dir=rtl] #nouf.perched .n-bubble{right:auto;left:70%;border-radius:18px 18px 18px 4px;transform-origin:bottom left}
 html[dir=ltr] #nouf.perched .n-bubble{left:auto;right:70%;border-radius:18px 18px 4px 18px;transform-origin:bottom right}
+
+body.in-story #nouf{opacity:0!important;pointer-events:none}

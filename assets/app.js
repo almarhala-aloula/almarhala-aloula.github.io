@@ -6,7 +6,7 @@ var LANG="ar";
 try{ var sl=localStorage.getItem("fp_lang"); if(sl) LANG=sl; }catch(e){}
 
 /* ---------------- i18n ---------------- */
-var T={en:{n_3d:"3D Villa",v_eye:"Try it yourself · 3D",v_md:"Project",v_m1:"Palace",v_m2:"Hejazi villa",v_h:"Step inside the palace… and style it your way",v_p:"Pick the style, facade colour, rawashin colour and time of day. Orbit the villa or walk its courtyard — on your phone, just move it. Then share your pick with the family to vote.",v_load:"Preparing the villa…",v_st:"Style",v_s1:"Traditional",v_s2:"Transitional",v_s3:"Contemporary",v_wl:"Facade",v_wd:"Woodwork",v_tm:"Time",v_in:"🛋️ Go inside",v_sh:"👨‍👩‍👧 Share with family",v_or:"Request this design",v_hint:"Drag to orbit · scroll or pinch to zoom",v_note:"Illustrative model inspired by the Hejazi architecture guidelines — the real design is prepared for your plot and approved by the Amanah.",
+var T={en:{st_eye:"A palace, frame by frame",st_h:"Classical palace — Jeddah",st1:"The grand gate",st1p:"Hand-wrought iron and gold, opening onto a stone forecourt and fountain.",st2:"The reception hall",st2p:"Double-height columns, crystal chandeliers and an imperial marble staircase.",st3:"The majlis",st3p:"Saudi hospitality in ivory and gold, carved panels and soft daylight.",st4:"At night",st4p:"Lighting designed to reveal every carved detail of the facade.",st_cta:"Step inside the palace in 3D",n_3d:"3D Villa",v_eye:"Try it yourself · 3D",v_md:"Project",v_m1:"Palace",v_m2:"Hejazi villa",v_h:"Step inside the palace… and style it your way",v_p:"Pick the style, facade colour, rawashin colour and time of day. Orbit the villa or walk its courtyard — on your phone, just move it. Then share your pick with the family to vote.",v_load:"Preparing the villa…",v_st:"Style",v_s1:"Traditional",v_s2:"Transitional",v_s3:"Contemporary",v_wl:"Facade",v_wd:"Woodwork",v_tm:"Time",v_in:"🛋️ Go inside",v_sh:"👨‍👩‍👧 Share with family",v_or:"Request this design",v_hint:"Drag to orbit · scroll or pinch to zoom",v_note:"Illustrative model inspired by the Hejazi architecture guidelines — the real design is prepared for your plot and approved by the Amanah.",
 brand:"Almarhala Aloula",brand_s:"ENGINEERING CONSULTANTS",n_about:"About",n_services:"Services",n_journey:"Your Journey",n_projects:"Projects",n_team:"Team",n_contact:"Contact",cta_quote:"Get a Quote",
 h_kick:"Licensed engineering office · Jeddah · Since 2021",h_t1:"Credibility is our title.",h_t2:"Creativity, our goal.",h_p:"From the first idea to the keys of your building: design, permits, supervision and surveying — under one roof, delivered by a specialised Saudi team.",h_cta1:"Start your project",h_cta2:"View our work",h_now:"Now showing",
 a_eye:"About us",a_h:"A fresh start, built on major-project experience",a_p1:"Almarhala Aloula Engineering Consultants is a Saudi office licensed by the Saudi Council of Engineers, offering integrated engineering solutions for individuals and companies — from architectural and interior design to building permits, supervision, certificates and surveying.",a_p2:"We believe the first phase of any project is what makes it succeed. So we start with the right study and precise design — and stay with you until the building becomes reality.",
@@ -59,7 +59,7 @@ crane:'<path d="M6 21V3l12 4H6M14 7v4M4 21h6M6 9l-3 3"/><rect x="12" y="11" widt
 function icon(n){return '<svg viewBox="0 0 24 24">'+(IC[n]||IC.doc)+'</svg>';}
 
 /* ---------------- render ---------------- */
-var HERO=["furusiyah","salhiya22","cx2","villa_classic","salhiya21","bld_a1"];
+var HERO=["palace","furusiyah","villa_classic","salhiya22","cx2","salhiya21"];
 function render(){
   document.documentElement.lang=LANG; document.documentElement.dir=LANG==="ar"?"rtl":"ltr";
   $("#langBtn").textContent=LANG==="ar"?"EN":"ع";
@@ -260,4 +260,12 @@ bar.style.width="30%";
 imgs.forEach(function(im){ if(im.complete) {loaded++;} else im.addEventListener("load",function(){loaded++;bar.style.width="100%";finish();}); });
 if(loaded===imgs.length){ bar.style.width="100%"; finish(); }
 setTimeout(finish,4500);
+})();
+/* ---- قصة القصر: تمرير سينمائي ---- */
+(function(){var st=document.getElementById("story"); if(!st) return;
+  var imgs=st.querySelectorAll(".st-frames img"), caps=st.querySelectorAll(".st-caps>div"), dots=st.querySelectorAll(".st-dots i"), cur=0, raf=0;
+  function upd(){raf=0; var r=st.getBoundingClientRect(); document.body.classList.toggle("in-story", r.top<innerHeight*.5 && r.bottom>innerHeight*.5); r=st.getBoundingClientRect(); var h=st.offsetHeight-innerHeight, p=Math.min(1,Math.max(0,-r.top/h)), n=imgs.length, k=Math.min(n-1,Math.floor(p*n)), lp=p*n-k;
+    if(k!==cur){[imgs,caps,dots].forEach(function(L){L[cur].classList.remove("on");L[k].classList.add("on");}); cur=k;}
+    imgs[cur].style.transform="scale("+(1.12-lp*.1).toFixed(4)+") translate3d("+((lp-.5)*-1.5).toFixed(2)+"%,0,0)";}
+  addEventListener("scroll",function(){if(!raf) raf=requestAnimationFrame(upd);},{passive:true}); upd();
 })();

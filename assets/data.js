@@ -171,13 +171,13 @@ window.PROJECTS = [
 window.TEAM = [
  {img:"team_younis", ar:{n:"م. يونس أسعد الفايقي", r:"المدير العام"}, en:{n:"Eng. Younis Al-Faiqi", r:"General Manager"}},
  {img:"team_mojtaba", ar:{n:"م. مجتبى محمد إدريس", r:"مدير قسم التصميم المعماري"}, en:{n:"Eng. Mojtaba Idris", r:"Head of Architectural Design"}},
- {img:"team_adel", ar:{n:"عادل", r:"فريق المكتب"}, en:{n:"Adel", r:"Team"}},
- {img:"team_jamal", ar:{n:"جمال الشريف", r:"فريق المكتب"}, en:{n:"Jamal Al-Sharif", r:"Team"}},
- {img:"team_zahrani", ar:{n:"الزهراني", r:"فريق المكتب"}, en:{n:"Al-Zahrani", r:"Team"}},
- {img:"team_hamawi", ar:{n:"الحموي", r:"فريق المكتب"}, en:{n:"Al-Hamawi", r:"Team"}},
- {img:"team_hijazi", ar:{n:"حجازي", r:"فريق المكتب"}, en:{n:"Hijazi", r:"Team"}},
- {img:"team_yobi", ar:{n:"اليوبي", r:"فريق المكتب"}, en:{n:"Al-Yobi", r:"Team"}},
- {img:"team_hafyan", ar:{n:"الحفيان", r:"فريق المكتب"}, en:{n:"Al-Hafyan", r:"Team"}}
+ {img:"team_adel", ar:{n:"م. عادل حسين الحربي", r:"الرئيس التنفيذي", d:"استشاري هندسة مدنية · PMP · مساح معتمد"}, en:{n:"Eng. Adel Hussain Al-Harbi", r:"CEO", d:"Civil Engineering Consultant · PMP · Certified Surveyor"}},
+ {img:"team_yobi", ar:{n:"م. عبدالله نافع اليوبي", r:"مدير العمليات الإدارية", d:"هندسة كهربائية · PMP · P3O · OSHA30"}, en:{n:"Eng. Abdullah Nafea Al-Youbi", r:"Administrative Operations Manager", d:"Electrical Engineering · PMP · P3O · OSHA30"}},
+ {img:"team_hamawi", ar:{n:"م. عبدالله جميل الحموي", r:"مدير التصميم المعماري", d:"ماجستير عمارة · PMP · RMP"}, en:{n:"Eng. Abdullah Jameel Al-Hamawi", r:"Architectural Design Manager", d:"M.Arch · PMP · RMP"}},
+ {img:"team_zahrani", ar:{n:"م. سعد عبدالله الزهراني", r:"مدير المشاريع", d:"إدارة البناء والتشييد · مشتريات دولية · Primavera"}, en:{n:"Eng. Saad Abdullah Al-Zahrani", r:"Projects Manager", d:"Construction Management · Intl. Procurement · Primavera"}},
+ {img:"team_hafyan", ar:{n:"م. تركي الحفيان", r:"مدير الجودة", d:"استشاري · TQM · مدقق ISO 9001:2015"}, en:{n:"Eng. Turki Al-Hefyan", r:"QA/QC Manager", d:"Consultant · TQM · ISO 9001:2015 Auditor"}},
+ {img:"team_jamal", ar:{n:"م. جمال عبدالرحمن الشريف", r:"مدير التخطيط", d:"هندسة مدنية · PMP · RMP"}, en:{n:"Eng. Jamal Abdulrahman Al-Sharif", r:"Planning Manager", d:"Civil Engineering · PMP · RMP"}},
+ {img:"team_hijazi", ar:{n:"م. تركي إبراهيم حجازي", r:"مصمم إنشائي", d:"استشاري · +17 سنة في المنشآت المعدنية"}, en:{n:"Eng. Turki Ibrahim Hejazi", r:"Structural Designer", d:"Consultant · 17+ yrs in steel structures"}}
 ];
 
 window.CLIENTS = ["10","13","14","15","16","bakheet","alsaad"];

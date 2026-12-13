@@ -94,3 +94,8 @@ body.in-story #nouf{opacity:0!important;pointer-events:none}
 #nouf.p-vid .n-vid{opacity:1}
 #nouf.p-vid .n-present,#nouf.p-vid .n-wave,#nouf.p-vid .n-think,#nouf.p-vid .n-point{opacity:0!important}
 #nouf.p-vid .n-blink{display:none}
+/* night mode: readable chat bubbles */
+html.night .msg.bot{background:#1f2630;color:#f1ece4;border:1px solid rgba(255,255,255,.08)}
+html.night .msg.bot a{color:#ffb36b}
+html.night .n-bubble{background:#1f2630;color:#f1ece4}
+html.night #nouf input,html.night #nouf textarea{color:#f1ece4}

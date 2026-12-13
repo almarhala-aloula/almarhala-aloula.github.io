@@ -123,6 +123,11 @@ var EVO=[
  {p:"fanar",t:"فيلا سكنية حجازية",l:"جدة · سكني",res:"من فكرة أولية إلى ملف رخصة كامل: معماري، إنشائي، كهرباء، ميكانيكا وطاقة",
   s:[["ev/fatni_1","المقترح الأول","كتلة حجازية بمداخل مقوسة وإفريز علوي، لعرض الفكرة على المالك."],
      ["ev/fatni_2","الصيغة المعتمدة","رفع عدد الأدوار، رواشين بارزة على الواجهات، وتنظيم المواقف والمداخل وفق ملاحظات المالك والأمانة."]]},
+ {p:"addmod",t:"إضافة وتعديل فيلا قائمة",l:"جدة · سكني",res:"4 مراحل مع المالك حتى واجهة معتمدة متوافقة مع رخصة المبنى القائم",
+  s:[["ev/addmod_1","الفكرة الأولى","دراسة أولية لكتلة الإضافة فوق المبنى القائم وعلاقتها بالشارع."],
+     ["ev/addmod_2","مقترح الواجهة","كاسرات خشبية وواجهة مخرّمة بإضاءة خلفية، بناءً على الطابع اللي يحبه المالك."],
+     ["ev/addmod_3","دراسة المدخل والمواقف","ضبط المدخل وباب المواقف والدرج مع المالك خطوة بخطوة على النموذج ثلاثي الأبعاد."],
+     ["ev/addmod_4","الواجهة المعتمدة","واجهة حجرية دافئة بشرائح خشبية وإضاءة مدروسة، ضمن اشتراطات الرخصة."]]},
  {p:"salhiya_hj",t:"فيلا سكنية بالصالحية",l:"حي الصالحية، جدة · سكني",res:"تحويل كامل للطراز ليتوافق مع اشتراطات الهوية العمرانية لمنطقة جدة",
   s:[["ev/salmi_1","المقترح الأول","تصميم معاصر بواجهات بيضاء وتكسيات خشبية."],
      ["ev/salmi_2","الصيغة المعتمدة","إعادة صياغة الواجهة بالطابع الحجازي المعاصر: كتلة ترابية، كاسرات خشبية رأسية، وإفريز بفتحات مربعة."]]}
@@ -148,4 +153,28 @@ $("#evAsk").onclick=function(){ var a=document.createElement("a"); a.href="https
 pick(0);
 // تشغيل تلقائي للمراحل أول ما يظهر القسم
 var played=false; new IntersectionObserver(function(es){ if(es[0].isIntersecting&&!played){ played=true; var n=EVO[cur].s.length; show(0); var k=0; var iv=setInterval(function(){ k++; if(k>=n){clearInterval(iv);return;} show(k); },1600); } },{threshold:.45}).observe(view);
+})();
+
+/* ---------- من 2D إلى 3D ---------- */
+(function(){
+var $=function(s){return document.querySelector(s)}, $$=function(s){return [].slice.call(document.querySelectorAll(s))};
+var P=[
+ {t:"فيلا دوبلكس",p:"duplex",f:[["الدور الأرضي","p3d/dup_2d","p3d/dup_3d_g"],["الدور الأول",null,"p3d/dup_3d_f"],["السطح",null,"p3d/dup_3d_r"]]},
+ {t:"فيلا بسطح مفتوح",p:"fadeela_v",f:[["الدور الأول","p3d/qr_2d_f","p3d/qr_3d_f"],["السطح والملحق","p3d/qr_2d_r","p3d/qr_3d_r"]]}
+];
+var st=$("#p3Stage"); if(!st) return; var a=$("#p32"), b=$("#p33"), r=$("#p3R"), cur=0, fl=0;
+function setV(v){ b.style.opacity=v/100; st.classList.toggle("is2",v<50); }
+r.oninput=function(){setV(+r.value);};
+function floor(k){ fl=k; var x=P[cur].f[k]; $$("#p3Floors button").forEach(function(btn,j){btn.classList.toggle("on",j===k);});
+  b.src="img/"+x[2]+".jpg"; if(x[1]){a.src="img/"+x[1]+".jpg"; a.style.display=""; r.disabled=false; st.classList.remove("only");} else {a.style.display="none"; r.value=100; setV(100); r.disabled=true; st.classList.add("only");} }
+function proj(i){ cur=i; $$("#p3Proj button").forEach(function(btn,j){btn.classList.toggle("on",j===i);});
+  $("#p3Floors").innerHTML=P[i].f.map(function(x,k){return '<button type="button">'+x[0]+(x[1]?'':' <small>3D</small>')+'</button>';}).join("");
+  $$("#p3Floors button").forEach(function(btn,k){btn.onclick=function(){floor(k);};}); floor(0); }
+$("#p3Proj").innerHTML=P.map(function(x){return '<button type="button">'+x.t+'</button>';}).join("");
+$$("#p3Proj button").forEach(function(btn,i){btn.onclick=function(){proj(i);};});
+$("#p3Cta").href="https://wa.me/"+((window.SITE||{}).wa||"966507766852")+"?text="+encodeURIComponent("السلام عليكم، عندي مخطط وأبغى أحوله لمسقط ثلاثي الأبعاد مفروش.");
+st.onclick=function(){ if(window.openGallery){ var x=P[cur].f[fl]; window.openGallery([x[1],x[2]].filter(Boolean).map(function(s){return {src:"img/"+s+".jpg",t:P[cur].t,l:x[0]};}), x[1]&&+r.value<50?0:(x[1]?1:0)); } };
+proj(0);
+var done=false; new IntersectionObserver(function(es){ if(es[0].isIntersecting&&!done){ done=true; var t0=null; r.value=0; setV(0);
+  setTimeout(function(){ requestAnimationFrame(function an(ts){ if(!t0)t0=ts; var p=Math.min(1,(ts-t0)/1800); var v=Math.round(p*100); r.value=v; setV(v); if(p<1) requestAnimationFrame(an); }); },700); } },{threshold:.5}).observe(st);
 })();

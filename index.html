@@ -19,8 +19,8 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"مكتب المرحلة الأولى للاستشارات الهندسية","alternateName":"ALMARHALA ALOULA Engineering Consultants","url":"https://almarhala-aloula.github.io/","logo":"https://almarhala-aloula.github.io/img/logo.png","image":"https://almarhala-aloula.github.io/img/og.jpg","telephone":"+966126124414","email":"office@firstphase.net","address":{"@type":"PostalAddress","addressLocality":"جدة","addressRegion":"منطقة مكة المكرمة","postalCode":"23763","streetAddress":"حي الرحمانية","addressCountry":"SA"},"areaServed":"جدة","foundingDate":"2021","contactPoint":{"@type":"ContactPoint","telephone":"+966507766852","contactType":"customer service","availableLanguage":["ar","en"]},"knowsAbout":["التصميم المعماري","رخص البناء","منصة بلدي","الإشراف الهندسي","التصميم الداخلي","الأعمال المساحية"]}</script>
 
 <link rel="preload" href="assets/fonts/ibm-plex-sans-arabic-arabic-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=1797176472">
-<link rel="stylesheet" href="assets/nouf.css?v=1797176472">
+<link rel="stylesheet" href="assets/style.css?v=1797178932">
+<link rel="stylesheet" href="assets/nouf.css?v=1797178932">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfessionalService","name":"المرحلة الأولى للاستشارات الهندسية","alternateName":"ALMARHALA ALOULA Engineering Consultants","url":"https://firstphase.net","telephone":"+966126124414","email":"office@firstphase.net","address":{"@type":"PostalAddress","streetAddress":"عمرو بن أبي وقاص، حي الرحمانية","addressLocality":"جدة","postalCode":"23763","addressCountry":"SA"},"areaServed":"SA","founder":{"@type":"Person","name":"م. يونس أسعد الفايقي"}}
 </script>
@@ -46,13 +46,11 @@
   <nav id="nav">
     <a href="#about" data-i18n="n_about">من نحن</a>
     <a href="#services" data-i18n="n_services">خدماتنا</a>
-    <a href="#journey" data-i18n="n_journey">رحلة مشروعك</a>
     <a href="#projects" data-i18n="n_projects">أعمالنا</a>
     <a href="#evolve">رحلة التعديل</a>
     <a href="#hub">المرجع الهندسي</a>
     <a href="#book">احجز موعد</a>
     <a href="#portal" class="nav-pt">متابعة مشروعي</a>
-    <a href="#team" data-i18n="n_team">فريقنا</a>
     <a href="#contact" data-i18n="n_contact">تواصل</a>
   </nav>
   <div class="hdr-act">
@@ -252,6 +250,24 @@
   </div>
 </section>
 
+<!-- ============ 2D TO 3D PLANS ============ -->
+<section id="plan3d" class="sec">
+  <div class="wrap p3">
+    <div class="p3-side">
+      <p class="eyebrow">من 2D إلى 3D</p>
+      <h2 class="h2 split">تشوف بيتك مفروش.. قبل ما يبدأ البناء</h2>
+      <p class="sub">أغلب المخططات تُسلَّم للعميل خطوطاً هندسية ما يفهمها. نحن نحوّل كل مسقط إلى مسقط ثلاثي الأبعاد مفروش يوضح الغرف والأثاث والمواقف والحدائق، فتقرر وأنت فاهم.</p>
+      <div class="p3-proj" id="p3Proj"></div>
+      <div class="p3-floors" id="p3Floors"></div>
+      <a class="btn" id="p3Cta" target="_blank" rel="noopener">أبغى مسقط 3D لمخططي</a>
+    </div>
+    <div class="p3-view">
+      <div class="p3-stage" id="p3Stage"><img id="p32" alt="المسقط الهندسي"><img id="p33" alt="المسقط ثلاثي الأبعاد"><span class="p3-tag a">2D هندسي</span><span class="p3-tag b">3D مفروش</span></div>
+      <label class="p3-range"><span>2D</span><input type="range" id="p3R" min="0" max="100" value="100"><span>3D</span></label>
+    </div>
+  </div>
+</section>
+
 <!-- ============ CLIENT PORTAL ============ -->
 <section id="portal" class="sec dark">
   <div class="wrap">
@@ -286,8 +302,9 @@
       <div class="sector on" data-bg="img/furusiyah.jpg"><b data-i18n="se1">الفلل والمباني السكنية</b><span data-i18n="se1d">فلل، عمائر، ومجمعات سكنية متكاملة.</span></div>
       <div class="sector" data-bg="img/showrooms.jpg"><b data-i18n="se2">الأسواق والمباني التجارية</b><span data-i18n="se2d">معارض، محلات، ومبانٍ إدارية.</span></div>
       <div class="sector" data-bg="img/sec_factory.jpg"><b data-i18n="se3">الورش والمصانع</b><span data-i18n="se3d">منشآت صناعية ومستودعات.</span></div>
-      <div class="sector" data-bg="img/sec_schools.jpg"><b data-i18n="se4">المدارس والمباني الخدمية</b><span data-i18n="se4d">مبانٍ تعليمية وخدمية وترفيهية.</span></div>
-      <div class="sector" data-bg="img/sec_mosques.jpg"><b data-i18n="se5">المساجد والحدائق</b><span data-i18n="se5d">مساجد، ساحات، وتنسيق مواقع.</span></div>
+      <div class="sector" data-bg="img/int1.jpg"><b data-i18n="se6">التصميم الداخلي</b><span data-i18n="se6d">مجالس، صالات، حمامات ومداخل بإظهار واقعي.</span></div>
+      
+      
     </div>
   </div>
 </section>
@@ -567,12 +584,12 @@
   <div class="lb-count" id="lbCount"></div>
 </div>
 
-<script src="assets/data.js?v=1797176472"></script>
-<script src="assets/app.js?v=1797176472"></script>
-<script src="assets/nouf.js?v=1797176472"></script>
-<script src="assets/hub-data.js?v=1797176472"></script>
-<script src="assets/hub.js?v=1797176472"></script>
-<script src="assets/case.js?v=1797176472"></script>
-<script src="assets/portal.js?v=1797176472"></script>
+<script src="assets/data.js?v=1797178932"></script>
+<script src="assets/app.js?v=1797178932"></script>
+<script src="assets/nouf.js?v=1797178932"></script>
+<script src="assets/hub-data.js?v=1797178932"></script>
+<script src="assets/hub.js?v=1797178932"></script>
+<script src="assets/case.js?v=1797178932"></script>
+<script src="assets/portal.js?v=1797178932"></script>
 </body>
 </html>

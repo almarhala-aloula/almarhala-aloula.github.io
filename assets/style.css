@@ -731,3 +731,28 @@ html[dir=rtl] .ev-hold{transform:translateX(50%)}
 @media(max-width:860px){.ev-tabs{grid-template-columns:1fr;gap:8px}.ev-stage{grid-template-columns:1fr}.ev-side{padding:18px}}
 .ev-view{aspect-ratio:auto;min-height:460px;width:100%}
 @media(max-width:860px){.ev-view{aspect-ratio:16/10;min-height:0}}
+
+/* ================= 2D -> 3D plans ================= */
+.p3{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:44px;align-items:center}
+.p3-side .sub{color:#5c564d}
+.p3-proj,.p3-floors{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.p3-proj button{height:44px;padding:0 18px;border-radius:30px;border:1.5px solid #e4dccf;background:#fff;font:inherit;font-weight:700;font-size:.9rem}
+.p3-proj button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.p3-floors button{height:38px;padding:0 14px;border-radius:12px;border:1.5px solid #e4dccf;background:transparent;font:inherit;font-size:.85rem}
+.p3-floors button.on{background:var(--o);border-color:var(--o);color:#fff}
+.p3-floors small{font-size:.65rem;opacity:.7}
+.p3-side>.btn{margin-top:22px}
+.p3-view{display:grid;gap:12px}
+.p3-stage{position:relative;aspect-ratio:4/3;border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 30px 70px -40px rgba(0,0,0,.5);cursor:zoom-in}
+.p3-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:12px;background:#fff;transition:opacity .15s}
+.p3-tag{position:absolute;top:14px;z-index:2;font-size:.78rem;font-weight:700;padding:5px 12px;border-radius:20px;transition:.3s}
+.p3-tag.a{inset-inline-start:14px;background:#eef3f8;color:#2d5d8a;opacity:.4}
+.p3-tag.b{inset-inline-end:14px;background:var(--o);color:#fff}
+.p3-stage.is2 .p3-tag.a{opacity:1}.p3-stage.is2 .p3-tag.b{opacity:.35}
+.p3-stage.only .p3-tag.a{display:none}
+.p3-range{display:flex;align-items:center;gap:12px;font-weight:700;font-size:.85rem;color:var(--stone)}
+.p3-range input{flex:1;accent-color:var(--o);height:6px}
+.p3-range input:disabled{opacity:.3}
+@media(max-width:860px){.p3{grid-template-columns:1fr;gap:22px}.p3-stage{aspect-ratio:1/1}}
+.ev-tabs{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:860px){.ev-tabs{grid-template-columns:1fr}}

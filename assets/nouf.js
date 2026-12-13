@@ -14,6 +14,7 @@ var POSES=["present","wave","think","point","walk1","walk2"];
 var el=document.createElement("div"); el.id="nouf"; el.setAttribute("role","button"); el.setAttribute("aria-label","نوف — المستشارة الذكية"); el.className="p-present";
 el.innerHTML='<div class="n-pos"><div class="n-flip"><div class="n-rig"><div class="n-body">'+
   POSES.map(function(p){return '<img class="n-pose n-'+p+'" src="'+IMG+p+'.webp" alt="" draggable="false">';}).join("")+
+  '<video class="n-pose n-vid" muted playsinline preload="auto" src="'+IMG+'wave.webm"></video>'+
   '<img class="n-blink" src="'+IMG+'blink.webp" alt="" draggable="false"></div></div></div><div class="shadow"></div></div><div class="n-badge">1</div><div class="n-bubble" id="nBub"></div>';
 document.body.appendChild(el);
 var rig=el.querySelector(".n-rig"), flip=el.querySelector(".n-flip");
@@ -22,7 +23,9 @@ var MOB=function(){return innerWidth<760;};
 var W=function(){return el.offsetWidth;}, H=function(){return el.offsetHeight;};
 
 var bubT,poseT,cur="present";
-function pose(p,ms){ if(walking&&p!=="walk1"&&p!=="walk2") return; el.classList.remove("p-"+cur); cur=p; el.classList.add("p-"+p); clearTimeout(poseT); if(ms) poseT=setTimeout(function(){ pose("present"); },ms); }
+var VID=null, VOK=!/^((?!chrome|android|crios|fxios|edg).)*safari/i.test(navigator.userAgent);
+function vidWave(){ if(!VOK) return false; VID=VID||el.querySelector(".n-vid"); if(!VID) return false; try{ VID.currentTime=0; var pr=VID.play(); if(pr&&pr.catch) pr.catch(function(){el.classList.remove("p-vid");}); el.classList.add("p-vid"); VID.onended=function(){el.classList.remove("p-vid");}; return true; }catch(e){ return false; } }
+function pose(p,ms){ if(walking&&p!=="walk1"&&p!=="walk2") return; if(p==="wave"&&vidWave()){ p="present"; } el.classList.remove("p-"+cur); cur=p; el.classList.add("p-"+p); clearTimeout(poseT); if(ms) poseT=setTimeout(function(){ pose("present"); },ms); }
 function say(html,ms){ $("#nBub").innerHTML=html; el.classList.add("talk"); placeBubble(); clearTimeout(bubT); bubT=setTimeout(function(){el.classList.remove("talk");},ms||5200); }
 function face(dir){ flip.style.transform=dir>0?"scaleX(-1)":"none"; } // الصور تنظر لليسار؛ dir>0 = يمين
 function placeBubble(){ var b=$("#nBub"), x=pos.x; b.classList.toggle("lft", x+W()/2 < innerWidth/2); b.classList.toggle("below", pos.y<210); }

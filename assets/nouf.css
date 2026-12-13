@@ -89,3 +89,8 @@ body.in-story #nouf{opacity:0!important;pointer-events:none}
 .n-bubble.below{bottom:auto;top:96%;border-radius:4px 18px 18px 18px}
 .n-bubble:not(.lft){right:62%;left:auto}
 @media(max-width:760px){#nouf{width:96px;height:128px}#nouf .n-bubble{bottom:130px;max-width:200px;font-size:.8rem}}
+
+#nouf .n-vid{transform:scale(1.067);transform-origin:50% 100%;opacity:0;transition:opacity .25s}
+#nouf.p-vid .n-vid{opacity:1}
+#nouf.p-vid .n-present,#nouf.p-vid .n-wave,#nouf.p-vid .n-think,#nouf.p-vid .n-point{opacity:0!important}
+#nouf.p-vid .n-blink{display:none}

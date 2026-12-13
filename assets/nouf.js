@@ -1,0 +1,349 @@
+/* =========================================================
+   نوف — المستشارة الذكية (شخصية متحركة + محادثة + حاسبة + حدّد سعرك + عرض سعر رسمي)
+   ========================================================= */
+(function(){
+"use strict";
+var $=function(s,c){return (c||document).querySelector(s)};
+var C=window.NOUF||{}, S=window.SITE, KB=window.KB||[], PRICING=window.PRICING||[], COST=window.COST;
+var AR=function(){return document.documentElement.lang!=="en"};
+var fmt=function(n){return Math.round(n).toLocaleString("en-US")};
+
+/* ---------- الشخصية: نوف ثلاثية الأبعاد (Magnific) ---------- */
+var IMG="img/nouf/";
+var POSES=["present","wave","think"];
+var el=document.createElement("div"); el.id="nouf"; el.setAttribute("role","button"); el.setAttribute("aria-label","نوف — المستشارة الذكية"); el.className="p-wave";
+el.innerHTML='<div class="n-rig"><div class="n-body">'+
+  POSES.map(function(p){return '<img class="n-pose n-'+p+'" src="'+IMG+p+'.webp" alt="" draggable="false">';}).join("")+
+  '<div class="n-sit"><img class="n-leg l" src="'+IMG+'boot.webp" alt=""><img class="n-leg r" src="'+IMG+'boot.webp" alt=""><img class="n-sitb" src="'+IMG+'sit_body.webp" alt="" draggable="false"></div>'+
+  '<i class="n-blink"></i></div></div><div class="shadow"></div><div class="n-badge">1</div><div class="n-bubble" id="nBub"></div>';
+document.body.appendChild(el);
+var rig=el.querySelector(".n-rig");
+
+var bubT,poseT;
+function pose(p,ms){ el.classList.remove("p-present","p-wave","p-think","p-sit"); el.classList.add("p-"+p); clearTimeout(poseT); if(ms) poseT=setTimeout(function(){ pose(perched?"sit":"present"); },ms); }
+function say(html,ms){ $("#nBub").innerHTML=html; el.classList.add("talk"); clearTimeout(bubT); bubT=setTimeout(function(){el.classList.remove("talk");},ms||5200); }
+function hop(){ el.classList.remove("hop"); void el.offsetWidth; el.classList.add("hop"); }
+
+/* تتبع الماوس/اللمس: تلتفت نحو المؤشر (ميلان ثلاثي الأبعاد) */
+var tx=0,ty=0,cx=0,cy=0;
+function look(x,y){ var r=el.getBoundingClientRect(), mx=r.left+r.width/2, my=r.top+r.height*.3;
+  tx=Math.max(-1,Math.min(1,(x-mx)/500)); ty=Math.max(-1,Math.min(1,(y-my)/400)); }
+addEventListener("pointermove",function(e){ look(e.clientX,e.clientY); },{passive:true});
+addEventListener("touchstart",function(e){ var t=e.touches[0]; if(t) look(t.clientX,t.clientY); },{passive:true});
+(function anim(){ cx+=(tx-cx)*.08; cy+=(ty-cy)*.08;
+  rig.style.transform="rotateY("+(cx*22).toFixed(2)+"deg) rotateX("+(-cy*8).toFixed(2)+"deg) translateX("+(cx*4).toFixed(1)+"px)";
+  requestAnimationFrame(anim); })();
+
+/* تجلس على حافة الأقسام وتحرّك رجليها */
+var perched=null, PERCH=["services","villa3d","projects","team","quote"];
+var PT={services:"#svGrid",villa3d:"#v3d",projects:"#pGrid",team:"#teamGrid",quote:"#wiz"};
+function perchOn(sec){
+  if(chatOpen||innerWidth<760) return;
+  var tg=document.querySelector(PT[sec.id])||sec, r=tg.getBoundingClientRect();
+  if(r.top<70||r.top>innerHeight*.8) return;
+  perched=tg; el.classList.add("perched"); pose("sit"); hop();
+  var ltr=document.documentElement.dir==="ltr", w=el.offsetWidth, h=el.offsetHeight;
+  el.style.top=(r.top+scrollY-h*.56)+"px";
+  el.style.left=(ltr? r.right-w-30 : r.left+30)+"px";
+}
+function unperch(){ if(!perched) return; perched=null; el.classList.remove("perched"); el.style.top=""; el.style.left=""; pose("present"); hop(); }
+addEventListener("scroll",function(){ if(perched){ var r=perched.getBoundingClientRect(); if(r.top<-40||r.top>innerHeight-60) unperch(); } },{passive:true});
+addEventListener("resize",unperch);
+
+/* تعليقات حسب القسم */
+var TIPS={
+  services:["اضغط على أي <b>خدمة</b> وأشرح لك تفاصيلها 👇","Tap any <b>service</b> for details 👇"],
+  journey:["هذي رحلتك معنا.. <b>من الأرض للمفتاح</b> 🗝️","Your journey: <b>land to keys</b> 🗝️"],
+  feature:["اسحب الفاصل وشوف <b>المخطط يتحول لواقع</b> ✨","Drag the divider ✨"],
+  villa3d:["جرّب تغيّر <b>لون الرواشين</b> 😍 وشغّل وضع الليل 🌙<br>وبالجوال حرّك جهازك!","Change the <b>rawashin colour</b> and try night mode 🌙"],
+  projects:["مشاريعنا هنا! اضغط أي صورة 😍 <br>تبغى أعرف <b>وش تقدر تبني في أرضك</b>؟","Our projects! Want to know <b>what you can build</b>?"],
+  team:["هذا فريقنا.. ناس تعرف شغلها 💪","Meet the team 💪"],
+  quote:["عندنا ميزة مختلفة: <b>أنت تحدد السعر</b> 😉 كلمني","Here, <b>you name the price</b> 😉"],
+  contact:["وإذا تبغى مهندس على طول، أوصلك له 📞","Need an engineer now? I'll connect you 📞"]
+};
+var seen={};
+var obs=new IntersectionObserver(function(es){es.forEach(function(e){
+  if(!e.isIntersecting||chatOpen) return; var id=e.target.id; if(seen[id]) return; seen[id]=1;
+  var t=TIPS[id]; if(!t) return;
+  if(PERCH.indexOf(id)>-1) setTimeout(function(){ perchOn(e.target); say(t[AR()?0:1],6000); },500);
+  else { unperch(); hop(); pose("present",2600); say(t[AR()?0:1]); }
+});},{threshold:.3});
+Object.keys(TIPS).forEach(function(id){var s=document.getElementById(id); if(s) obs.observe(s);});
+
+/* كلام مختلف حسب العنصر الذي يمرّ عليه الماوس أو يلمسه الإصبع */
+var HOVER=[
+  [".sv","think",["هذي خدمة مهمة 👌 اضغطها وأشرح لك <b>المدة والمتطلبات</b>","Tap it for <b>timeline & requirements</b>"]],
+  [".pc","wave",["مشروع جميل صح؟ 😍 <b>نسوي لك مثله</b> على أرضك","Beautiful, right? We can do <b>yours</b>"]],
+  [".sector","present",["نصمم كل الأنواع: <b>فلل، مجمعات، تجاري، حكومي</b>","Villas, complexes, commercial, government"]],
+  ["[data-wood]","wave",["لون الرواشين يغيّر روح الواجهة كلها ✨","Rawashin colour changes everything ✨"]],
+  ["[data-style]","think",["التقليدي فيه <b>شرفات ورواشين كاملة</b>، والمعاصر خطوط أبسط 👌","Traditional = full rawashin; contemporary = cleaner lines"]],
+  ["[data-time=night]","wave",["شوف <b>إنارة الواجهة</b> بالليل 🌙 تجنن","See the <b>night lighting</b> 🌙"]],
+  ["[data-act=share]","present",["أرسلها لأهلك <b>يصوّتون</b> على اللون 👨‍👩‍👧","Send it to family to <b>vote</b> 👨‍👩‍👧"]],
+  ["[data-act=walk]","wave",["ادخل <b>تمشّى</b> في الفناء 🚶‍♀️","Take a <b>walk</b> in the yard 🚶‍♀️"]],
+  [".cred,.trust-c,#trust .chip","present",["أرقامنا رسمية وموثقة ✅ تقدر تتحقق منها","Official, verifiable licences ✅"]],
+  ["#quote .btn,.btn.mag","wave",["خطوة وحدة وتوصلك <b>عرض سعر</b> 🚀","One step to your <b>quote</b> 🚀"]],
+  [".fab a,[href*='wa.me']","present",["واتساب المكتب، يردون بسرعة 💬","Office WhatsApp, quick replies 💬"]],
+  [".tm","present",["فريق هندسي متكامل 💪","A full engineering team 💪"]]
+];
+var lastHover=null,hovT=0;
+function onHover(t){
+  if(chatOpen||!t||!t.closest) return;
+  for(var i=0;i<HOVER.length;i++){ var m=t.closest(HOVER[i][0]); if(m){ if(m===lastHover||Date.now()-hovT<900) return; lastHover=m; hovT=Date.now();
+    pose(perched&&HOVER[i][1]!=="wave"?"sit":HOVER[i][1],3200); say(HOVER[i][2][AR()?0:1],3800); return; } }
+}
+document.addEventListener("mouseover",function(e){ onHover(e.target); });
+document.addEventListener("touchstart",function(e){ onHover(e.target); },{passive:true});
+
+/* لمس نوف نفسها */
+var pokes=0;
+el.addEventListener("mouseenter",function(){ if(!chatOpen){ pose(perched?"sit":"wave",2200); if(!el.classList.contains("talk")) say(AR()?"هلا! 👋 اضغط علي وأساعدك":"Hi! 👋 Click me",2400);} });
+
+// دخول بعد التحميل
+setTimeout(function(){
+  el.classList.add("enter"); pose("wave",5000);
+  say(AR()?"أهلاً وسهلاً 👋 أنا <b>نوف</b>، مهندستك الذكية في المرحلة الأولى.<br>اسألني عن رخصتك، أرضك، أو التكلفة!":"Hi 👋 I'm <b>Nouf</b>, your smart consultant. Ask me anything!",7000);
+},3200);
+setInterval(function(){ if(!chatOpen && !el.classList.contains("talk") && Math.random()<.5) pose(perched?"sit":(Math.random()<.5?"think":"wave"),2200); },9000);
+el.addEventListener("click",openChat);
+
+/* ---------- الصوت: نطق نوف + مؤثرات النقر ---------- */
+var SOUND=true; try{ if(localStorage.getItem("nouf_snd")==="0") SOUND=false; }catch(e){}
+var AC=null;
+function tone(f,d,v,type){ if(!SOUND) return; try{ AC=AC||new (window.AudioContext||window.webkitAudioContext)(); var o=AC.createOscillator(),g=AC.createGain(); o.type=type||"sine"; o.frequency.value=f; g.gain.setValueAtTime(0,AC.currentTime); g.gain.linearRampToValueAtTime(v||.06,AC.currentTime+.01); g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+(d||.18)); o.connect(g); g.connect(AC.destination); o.start(); o.stop(AC.currentTime+(d||.18)+.02);}catch(e){} }
+function sfxClick(){ tone(880,.12,.045); setTimeout(function(){tone(1320,.1,.025);},35); }
+function sfxMsg(){ tone(660,.16,.04); setTimeout(function(){tone(990,.2,.035);},90); }
+document.addEventListener("click",function(e){ if(e.target.closest("button,a,.sv,.pc,.sector,#nouf")) sfxClick(); },true);
+var VOICE=null;
+function pickVoice(){ var vs=(window.speechSynthesis&&speechSynthesis.getVoices())||[];
+  VOICE=vs.filter(function(v){return /ar-SA/i.test(v.lang)&&/Zariyah|Natural|Online/i.test(v.name);})[0]||vs.filter(function(v){return /ar-SA/i.test(v.lang);})[0]||vs.filter(function(v){return /^ar/i.test(v.lang);})[0]||null; }
+if(window.speechSynthesis){ pickVoice(); speechSynthesis.onvoiceschanged=pickVoice; }
+function speak(html){ if(!SOUND||!window.speechSynthesis||!VOICE) return;
+  var t=html.replace(/<[^>]+>/g," ").replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/gu,"").replace(/\s+/g," ").trim(); if(!t) return;
+  t=t.split(/(?<=[.!؟?])\s/).slice(0,2).join(" ");
+  try{ speechSynthesis.cancel(); var u=new SpeechSynthesisUtterance(t); u.voice=VOICE; u.lang=VOICE.lang; u.rate=1.02; u.pitch=1.08; speechSynthesis.speak(u);}catch(e){} }
+
+/* ---------- لوحة المحادثة ---------- */
+var chat=document.createElement("div"); chat.id="nchat"; chat.setAttribute("role","dialog");
+var AVA='<img src="'+IMG+'face.webp" alt="نوف">';
+chat.innerHTML='<div class="nc-h"><div class="nc-av">'+AVA+'</div><div><b>نوف · مهندستك الذكية</b><small>متصلة الآن · ترد فوراً</small></div><button class="nc-snd" aria-label="الصوت" title="صوت نوف">🔊</button><button class="nc-x" aria-label="إغلاق">✕</button></div>'+
+ '<div class="nc-body" id="ncb"></div><div class="nc-note">نوف مساعدة ذكاء اصطناعي — إجاباتها استشارة أولية غير ملزمة، ويؤكدها مهندس المكتب.</div>'+
+ '<form class="nc-in" id="ncf"><input id="nci" placeholder="اكتب سؤالك هنا…" autocomplete="off"><button aria-label="إرسال">➤</button></form>';
+document.body.appendChild(chat);
+var body=$("#ncb"), chatOpen=false, started=false, LOG=[];
+var sb=chat.querySelector(".nc-snd"); sb.textContent=SOUND?"🔊":"🔇";
+sb.onclick=function(){ SOUND=!SOUND; sb.textContent=SOUND?"🔊":"🔇"; try{localStorage.setItem("nouf_snd",SOUND?"1":"0");}catch(e){} if(!SOUND&&window.speechSynthesis) speechSynthesis.cancel(); };
+chat.querySelector(".nc-x").onclick=function(){chat.classList.remove("open");chatOpen=false;el.style.visibility="visible";};
+function openChat(){
+  chat.classList.add("open"); chatOpen=true; el.classList.add("opened"); el.classList.remove("talk"); el.style.visibility="hidden";
+  if(!started){ started=true; notify("👀 زائر فتح محادثة نوف"); greet(); }
+}
+window.openNouf=openChat;
+
+function scroll(){ body.scrollTop=body.scrollHeight; }
+function add(html,who){ var m=document.createElement("div"); m.className="msg "+(who||"bot"); m.innerHTML=html; body.appendChild(m); scroll(); LOG.push((who==="me"?"العميل: ":"نوف: ")+m.textContent); return m; }
+function bot(html,cb,delay){ var t=document.createElement("div"); t.className="msg bot typing"; t.innerHTML="<i></i><i></i><i></i>"; body.appendChild(t); scroll();
+  setTimeout(function(){ t.remove(); add(html); sfxMsg(); speak(html); if(cb) cb(); }, delay||Math.min(1400,500+html.length*6)); }
+function chips(list){ var w=document.createElement("div"); w.className="chips-n";
+  list.forEach(function(c){ var b=document.createElement("button"); b.type="button"; b.textContent=c[0]; b.onclick=function(){ w.remove(); add(c[0],"me"); c[1](); }; w.appendChild(b); });
+  body.appendChild(w); scroll(); }
+function card(html){ var d=document.createElement("div"); d.className="ncard"; d.innerHTML=html; body.appendChild(d); scroll(); return d; }
+function form(html,onsubmit){ var f=document.createElement("form"); f.className="nform"; f.innerHTML=html; body.appendChild(f); scroll();
+  f.onsubmit=function(e){e.preventDefault(); onsubmit(f);}; var i=f.querySelector("input"); if(i) setTimeout(function(){i.focus();},300); return f; }
+
+function menu(){
+  chips([["🏗️ وش أقدر أبني في أرضي؟",calc],["💰 أحدد سعر خدمتي بنفسي",price],["📄 رخصة البناء",function(){answer("رخصة")}],["🎨 واجهات جدة الحجازية",function(){answer("حجازي")}],["👷 أكلم مهندس",human]]);
+}
+function greet(){
+  var h=new Date().getHours(), g=h<12?"صباح الخير":"مساء الخير";
+  bot(g+" وأهلاً فيك 🌿 أنا <b>نوف</b>، مهندستك الذكية في مكتب المرحلة الأولى للاستشارات الهندسية.\nأقدر أحسب لك وش تبني في أرضك، وأشرح لك الاشتراطات، وأجهز لك عرض سعر رسمي خلال دقيقتين. كيف أخدمك؟",menu);
+}
+
+/* ---------- الإجابات الحرة ---------- */
+$("#ncf").onsubmit=function(e){ e.preventDefault(); var v=$("#nci").value.trim(); if(!v) return; $("#nci").value=""; add(v.replace(/</g,"&lt;"),"me"); route(v); };
+function route(q){
+  if(C.aiEndpoint){ return ai(q); }
+  answer(q);
+}
+function answer(q){
+  if(/سعر|اسعار|أسعار|كم تاخذ|كم تأخذ|بكم/.test(q)&&!/متر|تكلف/.test(q)){ return bot("عندنا طريقة ما تلقاها في مكان ثاني 😊 <b>أنت تحدد السعر</b> اللي تشوفه مناسب لخدمتك، وأنا أراجعه معك بكل شفافية. نجرب؟",function(){chips([["يلا نجرب",price],["لاحقاً",menu]]);}); }
+  var best=null,score=0; KB.forEach(function(it){ var s=0; it.k.forEach(function(k){ if(q.indexOf(k)>-1) s+=k.length; }); if(s>score){score=s;best=it;} });
+  if(!best){ bot("سؤال حلو 👌 وأبغى أعطيك جواب دقيق مو تخمين، فخلني أوصله لمهندس مختص يرد عليك بنفسه.",function(){chips([["نعم، حوّلني لمهندس",human],["أرجع للقائمة",menu]]);}); return; }
+  bot(best.a+(best.link?'\n\n📘 <a href="'+best.link.replace(/^guides\//,S.guides)+'" target="_blank" rel="noopener">اقرأ الدليل الكامل</a>':""),function(){
+    if(best.action==="calc") chips([["احسب أرضي الآن",calc],["لا، شكراً",menu]]);
+    else if(best.action==="price") chips([["يلا نجرب",price],["لاحقاً",menu]]);
+    else chips([["سؤال ثاني",function(){bot("تفضل، اكتب سؤالك 👇");}],["أكلم مهندس",human],["القائمة",menu]]);
+  });
+}
+function ai(q){ // جاهز للربط بخادم Claude
+  var t=document.createElement("div"); t.className="msg bot typing"; t.innerHTML="<i></i><i></i><i></i>"; body.appendChild(t); scroll();
+  fetch(C.aiEndpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({q:q,history:LOG.slice(-12),lang:AR()?"ar":"en"})})
+   .then(function(r){return r.json();}).then(function(d){ t.remove(); add(d.answer||"…"); if(d.handoff) chips([["حوّلني لمهندس",human]]); })
+   .catch(function(){ t.remove(); answer(q); });
+}
+
+/* ---------- حاسبة الأرض ---------- */
+function calc(){
+  bot("ممتاز! أعطني بيانات أرضك وأحسب لك كل شيء خلال ثواني 📐",function(){
+    form('<div class="row2"><label>مساحة الأرض (م²)<input name="a" type="number" min="100" required placeholder="مثال 600"></label><label>عرض الشارع (م)<input name="w" type="number" min="6" required placeholder="مثال 15"></label></div>'+
+      '<div class="row2"><label>نوع المبنى<select name="t"><option value="villa">فيلا سكنية</option><option value="bld">عمارة سكنية</option></select></label><label>الحي<input name="d" placeholder="مثال: الصالحية"></label></div>'+
+      '<button class="btn">احسب ✨</button>', function(f){
+        var a=+f.a.value, w=+f.w.value, t=f.t.value, d=f.d.value.trim(); f.remove(); LAND={a:a,d:d};
+        add("أرض "+a+" م² على شارع "+w+" م — "+(t==="villa"?"فيلا":"عمارة")+(d?" — "+d:""),"me");
+        notify("🧮 عميل يستخدم الحاسبة: "+a+"م² · شارع "+w+"م · "+(t==="villa"?"فيلا":"عمارة")+(d?" · "+d:""));
+        result(a,w,t,d);
+      });
+  });
+}
+function result(a,w,t,d){
+  var front = w>=30?6:Math.max(3,w/5), side=Math.max(2,w/5);
+  var g = t==="villa"?.75:.65, f1=.75, ann=.70;
+  var G=a*g, F1=a*f1, AN=F1*ann, floors=t==="villa"?2:4, total=t==="villa"?G+F1+AN:G+F1*(floors-1)+AN;
+  var units=t==="villa"?1:Math.max(3,Math.floor((F1*(floors-1))/140)), park=t==="villa"?1:Math.ceil(units*1.5);
+  // رسم الأرض
+  var s=Math.sqrt(a), W=200, H=140, px=W/s, fr=front*px, sd=side*px;
+  var svg='<svg class="plot" viewBox="0 0 240 190"><rect x="20" y="10" width="200" height="140" fill="#fff" stroke="#1d1f22" stroke-dasharray="4 3"/>'+
+   '<rect x="'+(20+sd)+'" y="'+(10+sd)+'" width="'+Math.max(20,200-2*sd)+'" height="'+Math.max(20,140-sd-fr)+'" fill="rgba(240,127,44,.25)" stroke="#F07F2C" stroke-width="2"/>'+
+   '<rect x="0" y="150" width="240" height="40" fill="#cfc6b8"/><text x="120" y="174" text-anchor="middle" font-size="11" fill="#333">شارع '+w+' م</text>'+
+   '<text x="120" y="'+(148-fr/2+4)+'" text-anchor="middle" font-size="9" fill="#F07F2C">ارتداد '+front.toFixed(1)+' م</text>'+
+   '<text x="120" y="'+(80)+'" text-anchor="middle" font-size="11" fill="#1d1f22" font-weight="700">مسطح البناء</text></svg>';
+  card('<h4>🏠 النتيجة المبدئية لأرضك</h4>'+svg+'<table>'+
+   '<tr><td>الدور الأرضي</td><td>'+fmt(G)+' م²</td></tr>'+
+   (t==="villa"?'<tr><td>الدور الأول</td><td>'+fmt(F1)+' م²</td></tr>':'<tr><td>الأدوار المتكررة (تقديري '+(floors-1)+')</td><td>'+fmt(F1*(floors-1))+' م²</td></tr>')+
+   '<tr><td>الملحق العلوي</td><td>'+fmt(AN)+' م²</td></tr>'+
+   '<tr><td>الارتداد الأمامي / الجانبي</td><td>'+front.toFixed(1)+' / '+side.toFixed(1)+' م</td></tr>'+
+   (t==="bld"?'<tr><td>شقق تقريبية / مواقف مطلوبة</td><td>'+units+' / '+park+'</td></tr>':'<tr><td>القبو</td><td>مسموح للسكن بشروط</td></tr>')+
+   '<tr><td><b>إجمالي المسطحات التقريبي</b></td><td class="big">'+fmt(total)+' م²</td></tr></table>');
+  bot("هذي حسبة مبدئية حسب اشتراطات المباني السكنية العامة ✅ وبعض المخططات لها اشتراطات خاصة نتأكد منها من صكك.\nتبغى تعرف <b>تكلفة البناء التقريبية</b>؟ اختر مستوى التشطيب:",function(){
+    chips(COST.levels.map(function(l){ return [l.ar,function(){ cost(total,l,a,w,t,d); }]; }));
+  });
+}
+function cost(total,l,a,w,t,d){
+  var lo=total*l.min, hi=total*l.max;
+  card('<h4>💵 التكلفة التقديرية — '+l.ar+'</h4><div class="big">'+fmt(lo/1000)+' – '+fmt(hi/1000)+' ألف ريال</div><table><tr><td>سعر المتر المستخدم</td><td>'+l.min+'–'+l.max+' ريال/م²</td></tr><tr><td>تحديث الأسعار</td><td>'+COST.updated+'</td></tr></table>');
+  bot("التقدير إرشادي ويتأثر بالتربة والتصميم والمواد. 👌\nتبغى أجهز لك <b>تقرير أرضك الكامل PDF</b> بترويسة المكتب؟ أحتاج بس اسمك ورقم جوالك عشان يتابع معك مهندس 🌿",function(){
+    form('<label>الاسم<input name="n" required autocomplete="name"></label><label>رقم الجوال<input name="p" type="tel" required placeholder="05xxxxxxxx" pattern="0?5[0-9]{8}"></label><button class="btn">جهّز تقريري 📄</button>',function(f){
+      var n=f.n.value.trim(), p=f.p.value.trim(); f.remove(); add(n+" — "+p,"me");
+      notify("🔥 عميل محتمل: "+n+" · "+p+" · أرض "+a+"م² · "+l.ar);
+      bot("تم يا "+n+" 🎉 تقريرك جاهز، يفتح الآن في نافذة جديدة وتقدر تحفظه PDF.",function(){
+        report({n:n,p:p,a:a,w:w,t:t,d:d,total:total,l:l,lo:lo,hi:hi});
+        chips([["أبغى عرض سعر للتصميم والرخصة",price],["أكلم مهندس",human]]);
+      });
+    });
+  });
+}
+
+/* ---------- حدّد سعرك ---------- */
+var tries=0;
+function price(){
+  tries=0;
+  bot("عندنا طريقة ما تلقاها في مكان ثاني 😊 <b>أنت تحدد السعر</b> اللي تشوفه عادل لخدمتك.\nأي خدمة تحتاج؟",function(){
+    chips(PRICING.map(function(p){ return [p.ar.split(" (")[0],function(){ askPrice(p); }]; }));
+  });
+}
+var LAND=null;
+function floorFor(p){ var b=+atob(p.f), sc=p.scale; if(!sc||!LAND) return b;
+  var f=b+Math.max(0,LAND.a-sc.baseArea)*sc.perM2; if(LAND.d&&sc.premium.some(function(x){return LAND.d.indexOf(x)>-1;})) f*=sc.premiumFactor; return Math.round(f/500)*500; }
+function askPrice(p){
+  if(p.scale&&!LAND){ bot("عشان أكون دقيقة معك 📐 كم مساحة أرضك، وفي أي حي؟",function(){
+      form('<div class="row2"><label>مساحة الأرض (م²)<input name="a" type="number" min="100" required placeholder="مثال 450"></label><label>الحي<input name="d" required placeholder="مثال: أبحر"></label></div><button class="btn">التالي</button>',function(f){ LAND={a:+f.a.value,d:f.d.value.trim()}; f.remove(); add(LAND.a+" م² — "+LAND.d,"me"); askPrice(p); });
+    }); return; }
+  if(!p.f){ bot("هذي الخدمة تختلف كثير حسب المشروع، فخلني أطلب من المهندس يعطيك عرض مدروس خلال ساعة ⏱️",function(){ chips([["تمام، حوّلني",human],["القائمة",menu]]); }); return; }
+  bot("الخدمة تشمل:\n• "+p.incl.join("\n• ")+"\n\nكم تشوف السعر المناسب لك؟ (بالريال)",function(){
+    form('<label>المبلغ اللي تقترحه<input name="v" type="number" min="1000" step="500" required placeholder="مثال: 18000"></label><button class="btn">أرسل عرضي</button>',function(f){
+      var v=+f.v.value; f.remove(); add(fmt(v)+" ريال","me"); judge(p,v);
+    });
+  });
+}
+function judge(p,v){
+  var floor=floorFor(p); tries++;
+  notify("💰 عميل اقترح "+fmt(v)+" ريال لـ "+p.ar.split(" (")[0]);
+  if(p.gold&&v>=floor*1.25){
+    bot("واو، عرض كريم 🌟 وعشان كذا أبشّرك: عرضك يؤهلك لـ<b>الباقة الذهبية</b>، يعني فوق الخدمة كاملة تاخذ:\n• "+p.gold.join("\n• ")+"\n\nتبيني أجهز لك عرض السعر الرسمي بالباقة الذهبية؟",function(){ chips([["أكيد، جهّزه ✨",function(){ quoteForm(Object.assign({},p,{ar:p.ar+" — الباقة الذهبية",incl:p.incl.concat(p.gold)}),v); }],["عندي سؤال أول",function(){bot("تفضل اسأل 👇");}]]); });
+    return;
+  }
+  if(v>=floor){
+    bot("ممتاز جداً 🎉 عرضك مقبول مبدئياً!\nواضح إنك تقدّر الشغل المضبوط، ونحن نوعدك بنفس المستوى.\nأجهز لك <b>عرض السعر الرسمي</b> الآن تراجعه وتوقعه إلكترونياً؟",function(){ chips([["جهّز العرض ✍️",function(){ quoteForm(p,v); }],["عندي سؤال أول",function(){bot("تفضل اسأل 👇");}]]); });
+    return;
+  }
+  if(tries===1){
+    bot("أقدّر صراحتك 🌿 بس خلني أوضح لك ليش هذا الرقم صعب يغطي الشغل بالجودة اللي تستاهلها:\n\n• الرخصة اليوم ما عادت مخطط وختم: صار فيه <b>منصة معتمد</b> والفحص الآلي للمخططات.\n• في جدة صارت <b>الهوية الحجازية</b> إلزامية، ومخالفتها فيها غرامات.\n• مخططات كل التخصصات لازم تطابق <b>كود 2024</b> عشان تمر من الفاحص الفني والتأمين.\n• ومهندس يتابع ملفك خطوة بخطوة لين تطلع الرخصة.\n\nلو المكتب أرخص من اللازم، الفرق يطلع عليك ملاحظات ورفض وتأخير. تحب تعيد النظر في الرقم؟",function(){
+      chips([["أعدّل عرضي",function(){ askAgain(p); }],["وش أقل سعر عندكم؟",function(){ reveal(p,floor); }]]);
+    });
+  } else reveal(p,floor);
+}
+function askAgain(p){ form('<label>عرضك الجديد (ريال)<input name="v" type="number" min="1000" step="500" required></label><button class="btn">أرسل</button>',function(f){ var v=+f.v.value; f.remove(); add(fmt(v)+" ريال","me"); judge(p,v); }); }
+function reveal(p,floor){
+  bot("بكل شفافية 🤝 أقل سعر نقدر نلتزم فيه بهذا المستوى لأرضك"+(LAND?" ("+LAND.a+" م²)":"")+" هو <b>"+fmt(floor)+" ريال</b> غير شامل الضريبة، ويشمل كل اللي ذكرته لك بدون رسوم مخفية.\nوعلى فكرة، الفرق بيننا وبين المكاتب الأرخص يبان في يوم الرفض والملاحظات، مو في يوم التوقيع 😉\nتحب أثبّت لك هذا السعر في عرض رسمي؟ (صالح "+(C.quoteValidDays||7)+" أيام)",function(){
+    chips([["نعم، ثبّت السعر",function(){ quoteForm(p,floor); }],["أكلم مهندس أول",human]]);
+  });
+}
+function quoteForm(p,v){
+  form('<label>الاسم الكامل<input name="n" required></label><label>رقم الجوال<input name="p" type="tel" required pattern="0?5[0-9]{8}" placeholder="05xxxxxxxx"></label><label>موقع المشروع / الحي<input name="d"></label><button class="btn">أصدر العرض الرسمي 📄</button>',function(f){
+    var q={n:f.n.value.trim(),p:f.p.value.trim(),d:f.d.value.trim(),svc:p,v:v}; f.remove(); add(q.n+" — "+q.p,"me");
+    notify("📄 عرض سعر صادر: "+q.n+" · "+q.p+" · "+fmt(v)+" ريال");
+    bot("صدر عرضك 🎉 يفتح الآن بترويسة المكتب. راجعه ووقّع في الخانة المخصصة، وبعدها اضغط «اعتماد العرض» ويوصلنا مباشرة.",function(){ quote(q); chips([["تم، شكراً نوف 💛",function(){bot("العفو! أي وقت تحتاجني أنا هنا 🌿");}]]); });
+  });
+}
+
+/* ---------- تحويل لمهندس ---------- */
+function human(){
+  var sum=LOG.slice(-8).join("\n");
+  var msg="السلام عليكم، تواصلت مع نوف في موقع المكتب وأحتاج مهندس.\n\nملخص المحادثة:\n"+sum;
+  bot("أكيد 🌿 بحوّلك الآن لمهندس مختص على واتساب ومعه ملخص محادثتنا، عشان ما تعيد الكلام.",function(){
+    card('<a class="btn" style="width:100%" target="_blank" rel="noopener" href="https://wa.me/'+S.wa+'?text='+encodeURIComponent(msg)+'">تواصل مع المهندس على واتساب</a>');
+    notify("👷 عميل طلب التحويل لمهندس");
+  });
+}
+
+/* ---------- إشعارات للمكتب ---------- */
+function notify(t){ if(!C.ntfyTopic) return; try{ fetch("https://ntfy.sh/"+C.ntfyTopic,{method:"POST",body:t+" — "+new Date().toLocaleTimeString("ar-SA"),headers:{Title:"موقع المرحلة الأولى",Tags:"house"}}); }catch(e){} }
+
+/* ---------- المستندات الرسمية (تقرير الأرض / عرض السعر) ---------- */
+var LOGO='<svg viewBox="0 0 584 480" width="64"><path fill="#F07F2C" d="M12 152 220 18v444H72V240H12z"/><g fill="#111"><path d="M224 18 556 160v66L224 86z"/><path d="M258 170l130 56v236h-66V266l-64-28z"/><path d="M420 242l130 55v165h-66V338l-64-28z"/></g></svg>';
+function docShell(title,inner,extraJs){
+  var no="Q-"+new Date().toISOString().slice(2,10).replace(/-/g,"")+"-"+Math.floor(1000+Math.random()*9000);
+  var date=new Date().toLocaleDateString("ar-SA-u-ca-gregory",{year:"numeric",month:"long",day:"numeric"});
+  return '<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>'+title+' — '+no+'</title><style>'+
+  '@font-face{font-family:Plex;src:url('+location.href.replace(/[^/]*$/,"")+'assets/fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2)}@font-face{font-family:Plex;font-weight:700;src:url('+location.href.replace(/[^/]*$/,"")+'assets/fonts/ibm-plex-sans-arabic-arabic-700-normal.woff2)}'+
+  '*{box-sizing:border-box}body{font-family:Plex,Tahoma,sans-serif;margin:0;background:#e9e5de;color:#1d1f22}.pg{width:210mm;min-height:297mm;margin:20px auto;background:#fff;padding:16mm 16mm 22mm;position:relative;box-shadow:0 10px 40px rgba(0,0,0,.15)}'+
+  '.hd{display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #F07F2C;padding-bottom:12px}.hd b{font-size:20px;display:block}.hd small{letter-spacing:3px;font-size:9px;color:#777}.hd .m{text-align:left;font-size:11px;color:#555;line-height:1.7}'+
+  'h1{font-size:22px;margin:22px 0 4px}.meta{display:flex;gap:20px;font-size:12px;color:#666;margin-bottom:18px}table{width:100%;border-collapse:collapse;margin:10px 0;font-size:13px}td,th{border:1px solid #ddd;padding:9px 10px;text-align:right}th{background:#faf3ec;color:#c2611b}'+
+  '.tot td{font-weight:700;font-size:15px;background:#fff7ef}.note{font-size:11px;color:#666;line-height:1.8}ul{font-size:13px;line-height:1.9}'+
+  '.sig{display:flex;gap:30px;margin-top:26px}.sig div{flex:1}.sig canvas{width:100%;height:120px;border:1.5px dashed #F07F2C;border-radius:8px;touch-action:none;background:#fffdfa}.ft{position:absolute;bottom:10mm;left:16mm;right:16mm;border-top:1px solid #eee;padding-top:8px;font-size:10px;color:#888;display:flex;justify-content:space-between}'+
+  '.bar{position:sticky;top:0;background:#111;color:#fff;padding:10px;text-align:center;z-index:9}.bar button{font:inherit;margin:0 6px;padding:9px 18px;border-radius:20px;border:0;background:#F07F2C;color:#fff;cursor:pointer}.bar button.g{background:#25D366}'+
+  '.stamp{position:absolute;left:24mm;bottom:40mm;width:120px;height:120px;border:3px solid rgba(240,127,44,.55);border-radius:50%;color:rgba(240,127,44,.7);display:grid;place-items:center;text-align:center;font-size:11px;font-weight:700;transform:rotate(-14deg)}'+
+  '@media print{.bar{display:none}body{background:#fff}.pg{margin:0;box-shadow:none}}</style></head><body>'+
+  '<div class="bar"><button onclick="print()">حفظ PDF / طباعة</button>'+(extraJs?'<button class="g" id="acc">اعتماد العرض وإرساله ✔</button>':'')+'</div>'+
+  '<div class="pg"><div class="hd"><div style="display:flex;gap:12px;align-items:center">'+LOGO+'<div><b>المرحلة الأولى للاستشارات الهندسية</b><small>ALMARHALA ALOULA ENGINEERING CONSULTANTS</small></div></div>'+
+  '<div class="m">ترخيص الهيئة: '+S.sce+'<br>السجل التجاري: '+S.cr+'<br>'+S.phoneTxt+' · '+S.email+'</div></div>'+
+  '<h1>'+title+'</h1><div class="meta"><span>الرقم: '+no+'</span><span>التاريخ: '+date+'</span></div>'+inner+
+  '<div class="ft"><span>عمرو بن أبي وقاص، حي الرحمانية، جدة 23763</span><span>firstphase.net</span></div></div>'+
+  (extraJs?'<script>'+extraJs.split("%NO%").join(no)+'<\/script>':'')+'</body></html>';
+}
+function openDoc(html){ var w=window.open("","_blank"); if(!w){ alert("اسمح بالنوافذ المنبثقة لعرض المستند"); return; } w.document.open(); w.document.write(html); w.document.close(); }
+function report(r){
+  var inner='<table><tr><th colspan="2">بيانات العميل والأرض</th></tr><tr><td>الاسم</td><td>'+r.n+'</td></tr><tr><td>الجوال</td><td>'+r.p+'</td></tr><tr><td>الحي</td><td>'+(r.d||"—")+'</td></tr><tr><td>مساحة الأرض</td><td>'+fmt(r.a)+' م²</td></tr><tr><td>عرض الشارع</td><td>'+r.w+' م</td></tr><tr><td>نوع المبنى</td><td>'+(r.t==="villa"?"فيلا سكنية":"عمارة سكنية")+'</td></tr></table>'+
+  '<table><tr><th colspan="2">المسطحات التقديرية</th></tr><tr><td>إجمالي مسطحات البناء التقريبي</td><td>'+fmt(r.total)+' م²</td></tr><tr><td>مستوى التنفيذ</td><td>'+r.l.ar+'</td></tr><tr class="tot"><td>التكلفة التقديرية</td><td>'+fmt(r.lo)+' – '+fmt(r.hi)+' ريال</td></tr></table>'+
+  '<p class="note">هذا التقرير مبدئي وفق اشتراطات إنشاء المباني السكنية العامة (وزارة البلديات والإسكان 2024) وأسعار سوق تقديرية محدثة في '+COST.updated+'. الاشتراطات الخاصة بالمخطط تُؤكد من الصك والقرار المساحي. يتواصل معك مهندس المكتب لاستكمال الدراسة.</p>'+
+  '<p><b>الخطوة التالية:</b> دراسة الصك والقرار المساحي ← تصميم مبدئي ← رخصة البناء. للتواصل: '+S.mobileTxt+'</p>';
+  openDoc(docShell("تقرير دراسة أرض مبدئي",inner));
+}
+function quote(q){
+  var vat=q.v*0.15;
+  var inner='<table><tr><th>العميل</th><td>'+q.n+'</td><th>الجوال</th><td>'+q.p+'</td></tr><tr><th>الموقع</th><td colspan="3">'+(q.d||"جدة")+'</td></tr></table>'+
+  '<table><tr><th>#</th><th>البيان</th><th>المبلغ (ريال)</th></tr><tr><td>1</td><td>'+q.svc.ar+'</td><td>'+fmt(q.v)+'</td></tr><tr><td></td><td>ضريبة القيمة المضافة 15%</td><td>'+fmt(vat)+'</td></tr><tr class="tot"><td></td><td>الإجمالي</td><td>'+fmt(q.v+vat)+'</td></tr></table>'+
+  '<p><b>نطاق العمل:</b></p><ul><li>'+q.svc.incl.join("</li><li>")+'</li></ul>'+
+  '<p class="note"><b>الشروط:</b> '+C.terms+'</p>'+
+  '<div class="sig"><div><p><b>توقيع العميل</b> (وقّع بإصبعك أو الماوس)</p><canvas id="cv"></canvas><button onclick="clr()" style="margin-top:6px;font:inherit;border:0;background:none;color:#c2611b;cursor:pointer">مسح التوقيع</button></div><div><p><b>عن المكتب</b></p><p style="font-size:13px">م. يونس أسعد الفايقي<br>المدير العام</p></div></div>'+
+  '<div class="stamp">المرحلة الأولى<br>للاستشارات الهندسية<br>جدة</div>';
+  var js='var c=document.getElementById("cv"),x=c.getContext("2d"),d=false,signed=false;function rs(){var r=c.getBoundingClientRect();c.width=r.width*2;c.height=r.height*2;x.scale(2,2);x.lineWidth=2.2;x.lineCap="round";x.strokeStyle="#1d1f22"}rs();'+
+  'function p(e){var r=c.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]}'+
+  'c.onpointerdown=function(e){d=true;signed=true;var q=p(e);x.beginPath();x.moveTo(q[0],q[1])};c.onpointermove=function(e){if(!d)return;var q=p(e);x.lineTo(q[0],q[1]);x.stroke()};onpointerup=function(){d=false};function clr(){x.clearRect(0,0,c.width,c.height);signed=false}'+
+  'var Q='+JSON.stringify({n:q.n,p:q.p,svc:q.svc.ar.split(" (")[0],v:fmt(q.v),wa:S.wa,topic:C.ntfyTopic||""})+';'+
+  'document.getElementById("acc").onclick=function(){if(!signed){alert("فضلاً وقّع على العرض أولاً");return}'+
+  'if(Q.topic)fetch("https://ntfy.sh/"+Q.topic,{method:"POST",body:"✅ اعتماد عرض سعر %NO% من "+Q.n+" "+Q.p}).catch(function(){});'+
+  'var m="السلام عليكم، اعتمدت عرض السعر رقم %NO% ("+Q.svc+" — "+Q.v+" ريال) ووقّعته إلكترونياً، وأرفق لكم نسخة PDF.\\nالاسم: "+Q.n;'+
+  'window.print();setTimeout(function(){location.href="https://wa.me/"+Q.wa+"?text="+encodeURIComponent(m)},800)}';
+  openDoc(docShell("عرض سعر",inner,js));
+}
+})();

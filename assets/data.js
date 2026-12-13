@@ -1,0 +1,231 @@
+/* =========================================================
+   بيانات الموقع — عدّل هنا بسهولة دون لمس التصميم
+   ========================================================= */
+window.SITE = {
+  phone: "+966126124414",
+  phoneTxt: "012 612 4414",
+  mobile: "+966507766852",
+  mobileTxt: "050 776 6852",
+  wa: "966507766852",
+  email: "office@firstphase.net",
+  cr: "4030415206",
+  sce: "5100001025",
+  chamber: "7023330512",
+  founded: "1442",
+  mapsQ: "Amr Ibn Abi Waqqas, Al Rahmaniyah, Jeddah 23763",
+  guides: "https://engmojtaba369-afk.github.io/guides/"
+};
+
+/* ---------- الخدمات ---------- */
+window.SERVICES = [
+ { id:"design", cat:"design", ic:"pencil",
+   ar:{t:"التصميم المعماري والمخططات الهندسية", s:"مخططات متكاملة لكل التخصصات",
+       d:"نصمم مشروعك من الفكرة الأولى حتى المخططات التنفيذية: معماري، إنشائي، كهربائي، ميكانيكي وصحي، وفق كود البناء السعودي واشتراطات الأمانة.",
+       need:["صك الملكية","القرار المساحي (إن وُجد)","فكرتك واحتياجاتك"]},
+   en:{t:"Architectural Design & Engineering Drawings", s:"Full multi-discipline drawing sets",
+       d:"From first concept to construction drawings — architecture, structure, electrical, mechanical and plumbing — compliant with the Saudi Building Code and municipal requirements.",
+       need:["Title deed","Survey decision (if any)","Your brief"]}},
+ { id:"facade", cat:"design", ic:"facade",
+   ar:{t:"تصميم الواجهات والهوية العمرانية", s:"واجهات تجمع الجمال والنظام",
+       d:"واجهات معاصرة أو كلاسيكية أو بطابع حجازي، مطابقة للموجهات التصميمية لخريطة العمارة السعودية وجاهزة للاعتماد، مع إظهار ثلاثي الأبعاد واقعي.",
+       need:["مخطط المبنى","صور الموقع","الطراز المفضل"]},
+   en:{t:"Facade Design & Urban Identity", s:"Beautiful, compliant facades",
+       d:"Contemporary, classic or Hejazi facades aligned with the Saudi Architecture Map guidelines, approval-ready, with photorealistic 3D renders.",
+       need:["Building plans","Site photos","Preferred style"]}},
+ { id:"interior", cat:"design", ic:"sofa",
+   ar:{t:"التصميم الداخلي", s:"مساحات تعيشها بتفاصيلها",
+       d:"تصميم داخلي متكامل: توزيع الأثاث، لوحات المواد والألوان، الإضاءة، الأسقف والجدران، مع لقطات واقعية قبل التنفيذ.",
+       need:["مخطط الدور","أبعاد الفراغات","ذوقك وميزانيتك"]},
+   en:{t:"Interior Design", s:"Spaces designed to be lived in",
+       d:"Complete interiors: layouts, material & colour boards, lighting, ceilings and wall treatments, with realistic renders before you build.",
+       need:["Floor plan","Room dimensions","Taste & budget"]}},
+ { id:"permit", cat:"permits", ic:"doc",
+   ar:{t:"رخص البناء", s:"من الطلب حتى الطباعة عبر بلدي",
+       d:"نتولى إصدار رخصة البناء أو التسوير كاملة عبر منصة بلدي: إعداد المخططات، الرفع، متابعة الأمانة والجهات، حتى تفعيل الرخصة.",
+       need:["الصك","هوية المالك","القرار المساحي"]},
+   en:{t:"Building Permits", s:"End-to-end via Balady",
+       d:"We handle building or fencing permits on Balady: drawings, submission, follow-up with the municipality and authorities until activation.",
+       need:["Title deed","Owner ID","Survey decision"]}},
+ { id:"supervision", cat:"site", ic:"helmet",
+   ar:{t:"الإشراف الهندسي", s:"عينٌ هندسية على كل مرحلة",
+       d:"إشراف معتمد على التنفيذ: زيارات دورية، تقارير مصورة، مطابقة الأعمال للمخططات والكود، واستلام المراحل حتى تسليم المبنى.",
+       need:["رخصة البناء","المخططات المعتمدة","عقد المقاول"]},
+   en:{t:"Engineering Supervision", s:"Expert eyes on every stage",
+       d:"Licensed site supervision: periodic visits, photo reports, conformity with drawings and code, and stage hand-overs until completion.",
+       need:["Building permit","Approved drawings","Contractor agreement"]}},
+ { id:"occupancy", cat:"permits", ic:"key",
+   ar:{t:"شهادة الإشغال", s:"الخطوة الأخيرة قبل السكن",
+       d:"نعد التقرير الهندسي ونرفعه على بلدي لإصدار شهادة الإشغال للمبنى، وتتبعها شهادة امتثال المباني.",
+       need:["رخصة البناء","صور المبنى المنفذ"]},
+   en:{t:"Occupancy Certificate", s:"The last step before moving in",
+       d:"We prepare and upload the engineering report on Balady to issue the occupancy certificate, followed by the building compliance certificate.",
+       need:["Building permit","Photos of the completed building"]}},
+ { id:"compliance", cat:"permits", ic:"shield",
+   ar:{t:"شهادة امتثال المباني", s:"إثبات مطابقة المبنى",
+       d:"نجهز متطلبات شهادة امتثال المباني ونعالج الملاحظات حتى صدورها.",
+       need:["بيانات المبنى","الرخص السابقة"]},
+   en:{t:"Building Compliance Certificate", s:"Proof your building conforms",
+       d:"We prepare the compliance certificate requirements and resolve any remarks until it is issued.",
+       need:["Building data","Previous permits"]}},
+ { id:"report", cat:"site", ic:"clipboard",
+   ar:{t:"التقارير الهندسية", s:"تقييم فني موثوق",
+       d:"تقارير هندسية لحالة المباني وسلامتها الإنشائية، ولأغراض الرخص والتصحيح والجهات الرسمية.",
+       need:["عنوان المبنى","الغرض من التقرير"]},
+   en:{t:"Engineering Reports", s:"Reliable technical assessment",
+       d:"Engineering reports on building condition and structural safety, for permits, corrections and official bodies.",
+       need:["Building address","Purpose of report"]}},
+ { id:"survey", cat:"survey", ic:"compass",
+   ar:{t:"الأعمال المساحية والقرارات المساحية", s:"دقة تبدأ من حدود أرضك",
+       d:"الرفع المساحي، إصدار القرارات والتقارير المساحية، وحساب كميات القطع والردم.",
+       need:["الصك","موقع الأرض"]},
+   en:{t:"Surveying & Survey Decisions", s:"Precision from the boundary up",
+       d:"Land surveys, survey decisions and reports, and cut-and-fill quantity calculations.",
+       need:["Title deed","Plot location"]}},
+ { id:"subdivision", cat:"survey", ic:"grid",
+   ar:{t:"فرز الوحدات العقارية", s:"صك مستقل لكل وحدة",
+       d:"فرز الشقق والوحدات العقارية وإعداد المخططات المطلوبة لإصدار صكوك مستقلة.",
+       need:["صك المبنى","رخصة البناء","المخططات"]},
+   en:{t:"Real-Estate Unit Subdivision", s:"A separate deed for every unit",
+       d:"Subdividing apartments and units and preparing the drawings required to issue separate deeds.",
+       need:["Building deed","Permit","Drawings"]}},
+ { id:"merge", cat:"survey", ic:"merge",
+   ar:{t:"فرز ودمج الأراضي", s:"أرضك بالشكل الذي تحتاجه",
+       d:"إعداد مخططات تجزئة الأراضي ودمجها ومتابعة اعتمادها لدى الجهات المختصة.",
+       need:["الصكوك","القرار المساحي"]},
+   en:{t:"Land Division & Merging", s:"Your land, shaped as you need",
+       d:"Preparing land division and merger plans and following up their approval.",
+       need:["Title deeds","Survey decision"]}},
+ { id:"deeds", cat:"survey", ic:"refresh",
+   ar:{t:"تحديث الصكوك الورقية (إحكام)", s:"من الورق إلى السجل الإلكتروني",
+       d:"تجهيز الأعمال الهندسية والمساحية المطلوبة لتحديث الصكوك الورقية عبر منصة إحكام.",
+       need:["الصك الورقي","هوية المالك"]},
+   en:{t:"Paper Deed Update (Ehkaam)", s:"From paper to digital record",
+       d:"The engineering and survey work needed to update paper deeds through the Ehkaam platform.",
+       need:["Paper deed","Owner ID"]}},
+ { id:"electric", cat:"permits", ic:"bolt",
+   ar:{t:"بيان الأحمال الكهربائية", s:"لعداد الكهرباء دون تعطيل",
+       d:"حساب الأحمال الكهربائية وإعداد البيان المعتمد للتقديم على الشركة السعودية للكهرباء.",
+       need:["المخطط الكهربائي أو المعماري","نوع الاستخدام"]},
+   en:{t:"Electrical Load Statement", s:"For your meter, without delays",
+       d:"Calculating electrical loads and preparing the approved statement for Saudi Electricity Company.",
+       need:["Electrical or architectural plan","Usage type"]}},
+ { id:"commercial", cat:"permits", ic:"store",
+   ar:{t:"الرخص التجارية", s:"افتح نشاطك بثقة",
+       d:"المتطلبات الهندسية لرخص الأنشطة التجارية واللوحات ومطابقة المحلات للاشتراطات.",
+       need:["عقد الإيجار أو الصك","السجل التجاري"]},
+   en:{t:"Commercial Licences", s:"Open your business with confidence",
+       d:"Engineering requirements for commercial activity licences, signage and shop compliance.",
+       need:["Lease or deed","Commercial register"]}},
+ { id:"pm", cat:"site", ic:"chart",
+   ar:{t:"إدارة المشاريع", s:"الوقت والتكلفة والجودة تحت السيطرة",
+       d:"تخطيط الجداول الزمنية، ضبط التكاليف، تنسيق المقاولين والموردين، وتقارير دورية للمالك.",
+       need:["نطاق المشروع","الميزانية المتوقعة"]},
+   en:{t:"Project Management", s:"Time, cost and quality under control",
+       d:"Scheduling, cost control, coordinating contractors and suppliers, with regular owner reports.",
+       need:["Project scope","Expected budget"]}},
+ { id:"build", cat:"site", ic:"crane",
+   ar:{t:"التنفيذ والمقاولات", s:"من الورق إلى أرض الواقع",
+       d:"تنفيذ المشاريع عبر الذراع التنفيذي للمكتب بإشراف هندسي مباشر، من الهيكل حتى التشطيب.",
+       need:["المخططات المعتمدة","رخصة البناء"]},
+   en:{t:"Construction & Contracting", s:"From paper to reality",
+       d:"Delivery through the office's contracting arm under direct engineering supervision, from structure to finishes.",
+       need:["Approved drawings","Building permit"]}}
+];
+
+/* ---------- المشاريع ---------- */
+window.PROJECTS = [
+ {img:"furusiyah", cat:"res", ar:{t:"فيلا سكنية كلاسيكية", l:"حي الفروسية، جدة"}, en:{t:"Classic Residential Villa", l:"Al-Furusiyah, Jeddah"}},
+ {img:"salhiya22", cat:"res", ar:{t:"فيلا سكنية معاصرة", l:"حي الصالحية، جدة"}, en:{t:"Contemporary Villa", l:"Al-Salhiyah, Jeddah"}},
+ {img:"cx2", cat:"com", ar:{t:"مجمع سكني تجاري", l:"جدة"}, en:{t:"Mixed-Use Residential Complex", l:"Jeddah"}, more:["cx_real","cx1","cx3","cx4","cx_plan"]},
+ {img:"salhiya21", cat:"res", ar:{t:"فيلا سكنية بمسبح خاص", l:"حي الصالحية، جدة"}, en:{t:"Villa with Private Pool", l:"Al-Salhiyah, Jeddah"}},
+ {img:"fadeela", cat:"res", ar:{t:"عمارة سكنية", l:"حي الفضيلة، جدة"}, en:{t:"Residential Building", l:"Al-Fadeelah, Jeddah"}},
+ {img:"salhiya", cat:"res", ar:{t:"فيلا سكنية على زاوية", l:"حي الصالحية، جدة"}, en:{t:"Corner Villa", l:"Al-Salhiyah, Jeddah"}},
+ {img:"buhairat", cat:"res", ar:{t:"فيلتان دوبلكس", l:"حي البحيرات، جدة"}, en:{t:"Twin Duplex Villas", l:"Al-Buhairat, Jeddah"}},
+ {img:"palace", cat:"res", ar:{t:"قصر بطابع كلاسيكي", l:"جدة"}, en:{t:"Classical Palace Villa", l:"Jeddah"}, more:["palace_gate","palace_hall","palace_majlis","palace_night","palace_air"]},
+ {img:"villa_classic", cat:"res", ar:{t:"فيلا بطابع نيوكلاسيكي", l:"جدة"}, en:{t:"Neo-Classical Villa", l:"Jeddah"}},
+ {img:"townhouses", cat:"res", ar:{t:"فلل متلاصقة", l:"جدة"}, en:{t:"Townhouses", l:"Jeddah"}},
+ {img:"bld_a1", cat:"res", ar:{t:"عمارة سكنية بواجهة حجرية", l:"جدة"}, en:{t:"Stone-Clad Residential Building", l:"Jeddah"}, more:["bld_a2"]},
+ {img:"bld_i", cat:"res", ar:{t:"عمارة سكنية", l:"جدة"}, en:{t:"Residential Building", l:"Jeddah"}},
+ {img:"villa_z", cat:"res", ar:{t:"فيلا حديثة", l:"جدة"}, en:{t:"Modern Villa", l:"Jeddah"}},
+ {img:"showrooms", cat:"com", ar:{t:"معارض تجارية — منفذ", l:"جدة"}, en:{t:"Commercial Showrooms — Built", l:"Jeddah"}},
+ {img:"villa_a", cat:"fac", ar:{t:"تصميم واجهة فيلا", l:"جدة"}, en:{t:"Villa Facade Design", l:"Jeddah"}},
+ {img:"villa_m", cat:"fac", ar:{t:"واجهة فيلا بالحجر", l:"جدة"}, en:{t:"Stone Villa Facade", l:"Jeddah"}},
+ {img:"fac1", cat:"fac", ar:{t:"واجهة عمارة سكنية", l:"جدة"}, en:{t:"Residential Facade", l:"Jeddah"}, more:["fac2"]},
+ {img:"fac3", cat:"fac", ar:{t:"واجهة فيلا معاصرة", l:"جدة"}, en:{t:"Contemporary Villa Facade", l:"Jeddah"}},
+ {img:"int1", cat:"int", ar:{t:"مجلس رئيسي", l:"تصميم داخلي"}, en:{t:"Main Majlis", l:"Interior design"}, more:["int2"]},
+ {img:"int3", cat:"int", ar:{t:"صالة جلوس", l:"تصميم داخلي"}, en:{t:"Living Room", l:"Interior design"}},
+ {img:"int5", cat:"int", ar:{t:"صالة عائلية", l:"تصميم داخلي"}, en:{t:"Family Lounge", l:"Interior design"}},
+ {img:"int4", cat:"int", ar:{t:"مدخل رئيسي", l:"تصميم داخلي"}, en:{t:"Main Entrance", l:"Interior design"}},
+ {img:"struct", cat:"str", ar:{t:"النمذجة الإنشائية", l:"مخططات إنشائية"}, en:{t:"Structural Modelling", l:"Structural drawings"}}
+];
+
+/* ---------- الفريق (أكمل الأسماء والمسميات) ---------- */
+window.TEAM = [
+ {img:"team_younis", ar:{n:"م. يونس أسعد الفايقي", r:"المدير العام"}, en:{n:"Eng. Younis Al-Faiqi", r:"General Manager"}},
+ {img:"team_mojtaba", ar:{n:"م. مجتبى محمد إدريس", r:"مدير قسم التصميم المعماري"}, en:{n:"Eng. Mojtaba Idris", r:"Head of Architectural Design"}},
+ {img:"team_adel", ar:{n:"عادل", r:"فريق المكتب"}, en:{n:"Adel", r:"Team"}},
+ {img:"team_jamal", ar:{n:"جمال الشريف", r:"فريق المكتب"}, en:{n:"Jamal Al-Sharif", r:"Team"}},
+ {img:"team_zahrani", ar:{n:"الزهراني", r:"فريق المكتب"}, en:{n:"Al-Zahrani", r:"Team"}},
+ {img:"team_hamawi", ar:{n:"الحموي", r:"فريق المكتب"}, en:{n:"Al-Hamawi", r:"Team"}},
+ {img:"team_hijazi", ar:{n:"حجازي", r:"فريق المكتب"}, en:{n:"Hijazi", r:"Team"}},
+ {img:"team_yobi", ar:{n:"اليوبي", r:"فريق المكتب"}, en:{n:"Al-Yobi", r:"Team"}},
+ {img:"team_hafyan", ar:{n:"الحفيان", r:"فريق المكتب"}, en:{n:"Al-Hafyan", r:"Team"}}
+];
+
+window.CLIENTS = ["10","13","14","15","16","bakheet","alsaad"];
+
+/* =========================================================
+   نوف — إعدادات المستشارة الذكية
+   ========================================================= */
+window.NOUF = {
+  name: "نوف",
+  // رابط خادم الذكاء الاصطناعي (Claude) — يُفعَّل لاحقاً. إذا تُرك فارغاً تعمل نوف بقاعدة المعرفة المدمجة
+  aiEndpoint: "",
+  // إشعارات العملاء الفوريين لجوال المكتب عبر تطبيق ntfy (اكتب اسم قناة سرية لتفعيلها)
+  ntfyTopic: "",
+  vatNote: "الأسعار غير شاملة ضريبة القيمة المضافة 15%",
+  quoteValidDays: 7,
+  // شروط عرض السعر — عدّلها حسب سياسة المكتب
+  terms: "العرض صالح 7 أيام من تاريخه · الدفعات: 50% عند التعاقد و50% عند الرفع على بلدي · لا يشمل الرسوم الحكومية ووثيقة التأمين وأعمال التربة والمساحة إلا إذا ذُكرت · يُستكمل العقد الرسمي بعد الاعتماد."
+};
+
+/* أسعار تقديرية للبناء (ريال/م² من مسطحات البناء) — يحدّثها المكتب أو ذراع المقاولات */
+window.COST = {
+  updated: "ديسمبر 2026",
+  levels: [
+    {id:"shell", ar:"عظم فقط", en:"Shell only", min:650, max:900},
+    {id:"eco", ar:"تسليم مفتاح — اقتصادي", en:"Turnkey — economy", min:1400, max:1600},
+    {id:"std", ar:"تسليم مفتاح — ستاندرد", en:"Turnkey — standard", min:1700, max:2000},
+    {id:"lux", ar:"تسليم مفتاح — فاخر", en:"Turnkey — luxury", min:2200, max:3200}
+  ]
+};
+
+/* «حدّد سعرك»: الحد الأدنى مخفي (يُنقل للخادم عند التفعيل) — القيم مرمّزة */
+window.PRICING = [
+  {id:"permit_villa", ar:"رخصة بناء فيلا (تصميم معماري + إنشائي + كهروميكانيكي + هوية عمرانية + رفع على بلدي)", f:"MTgwMDA=",
+   /* التسعير حسب المساحة: الحد الأدنى لأرض حتى baseArea، ثم perM2 لكل متر إضافي، ومعامل للأحياء المميزة */
+   scale:{baseArea:400, perM2:30, premium:["أبحر","ابحر","الشاطئ","الشاطي","المحمدية","النعيم","الزهراء","الروضة","الخالدية","البساتين"], premiumFactor:1.35},
+   gold:["جولة ثلاثية الأبعاد داخل فيلتك قبل البناء (Unreal Engine)","جلسة نظارة الواقع الافتراضي VR في المكتب مع عائلتك","تصور داخلي مبدئي للمجلس والصالة الرئيسية","أولوية في جدولة المهندس والرفع"],
+   incl:["التصميم المعماري الكامل مع الواجهات وفق الموجهات الحجازية","المخططات الإنشائية والكهربائية والميكانيكية والصحية","تجهيز الملف لمنصة معتمد والفحص الآلي","الرفع على بلدي ومتابعة الأمانة حتى الإصدار","تعديلات التصميم في مرحلة المفهوم","مهندس مسؤول يتابع معك حتى الرخصة"]},
+  {id:"permit_building", ar:"رخصة بناء عمارة سكنية", f:"", incl:[]},
+  {id:"occupancy", ar:"شهادة إشغال", f:"", incl:[]},
+  {id:"facade", ar:"تصميم واجهات وهوية عمرانية", f:"", incl:[]},
+  {id:"interior", ar:"تصميم داخلي", f:"", incl:[]}
+];
+
+/* قاعدة معرفة نوف (مختصرة — تُستكمل من مكتبة الأدلة) */
+window.KB = [
+ {k:["رخصة","رخصه","ترخيص","بلدي","تصريح بناء"], a:"رخصة البناء تصدر إلكترونياً عبر منصة بلدي، لكن عن طريق مكتب هندسي معتمد. الخطوات باختصار: القرار المساحي ← التصميم الكامل وفق الكود والاشتراطات ← الرفع على بلدي ومراجعة الأمانة ← اختيار مقاول مصنف ← وثيقة التأمين ضد العيوب الخفية (الرخصة لا تُفعّل بدونها). في جدة لازم الواجهة تلتزم بالموجهات الحجازية الساحلية.", link:"guides/building-permit-balady.html"},
+ {k:["نسبة البناء","نسبة","كم ابني","كم أبني","مساحة البناء","ارتداد","ارتدادات"], a:"للفلل: الدور الأرضي حتى 75% من مساحة الأرض، والأول 75%، والملحق العلوي 70% من الدور اللي تحته. الارتداد الأمامي خُمس عرض الشارع وبحد أدنى 3م (و6م للشوارع 30م فأكثر)، والجانبي والخلفي خُمس العرض بحد أدنى 2م. تبغى أحسبها لك على أرضك بالضبط؟", action:"calc"},
+ {k:["شقق","شقة","فيلا وشقق","عمارة ورا","شقق ورا","تأجير","دخل"], a:"فكرة فيلا من الأمام وشقق من الخلف على نفس الأرض السكنية ما تمشي في الأمانة كاستخدام مختلط. لكن فيه حلول نظامية ذكية:\n• الملحق العلوي يجوز يكون وحدة سكنية مستقلة بشرط توفير موقف سيارة داخل حدود الأرض.\n• نصمم الفيلا بأجنحة مستقلة (مدخل خاص لكل جناح) وتكون مفتوحة على بعض من الداخل، فتمر نظامياً وتقدر تستفيد منها.\n• القبو مسموح للسكن بشرط التهوية والإضاءة الطبيعية.\nكل حالة لها تفاصيلها حسب المخطط، ومهندسنا يرتبها لك بطريقة تعتمدها الأمانة."},
+ {k:["قبو","بدروم"], a:"القبو مسموح في الفلل على كامل حدود الملكية، دور أو أكثر، ويجوز استخدامه للسكن بشرط توفير التهوية والإضاءة الطبيعية وفق كود البناء."},
+ {k:["ملحق","سطح"], a:"الملحق العلوي في الفلل حتى 70% من مساحة الدور اللي تحته، ويرتد 1.5م على الأقل من جهة الشوارع. إذا صار وحدة سكنية مستقلة يلزم موقف سيارة داخل الأرض."},
+ {k:["اشغال","إشغال","شهادة الاشغال"], a:"شهادة الإشغال تصدر عبر بلدي بعد مرور 6 أشهر على الأقل من إصدار رخصة البناء، بتقرير هندسي من مكتب معتمد، وبعدها تصدر شهادة امتثال المباني تلقائياً. ما تصدر لشقة منفصلة، تصدر للمبنى كامل.", link:"guides/occupancy-certificate.html"},
+ {k:["تأمين","العيوب الخفية"], a:"وثيقة التأمين ضد العيوب الخفية إلزامية لتفعيل رخصة البناء، ومدة تغطيتها 10 سنوات، ويراجع الفاحص الفني المخططات ضمن إجراءاتها.", link:"guides/latent-defects-insurance.html"},
+ {k:["حجازي","هوية","واجهة","واجهات","ألوان","الوان","طراز"], a:"في جدة صار تطبيق الموجهات التصميمية للعمارة الساحلية الحجازية إلزامي على رخص البناء السكني الجديدة وترميم الواجهات: تدرج البروزات، مواد محلية، خشب أو بدائل حديثة للرواشين، والألوان المعتمدة (الأبيض اللؤلؤي، الرملي، وألوان الرواشين). المخالفة فيها غرامات على المكتب والمقاول والمالك، فالأفضل تُصمم صح من البداية.", link:"guides/hejazi-coastal-architecture-jeddah.html"},
+ {k:["معتمد","bim","فحص آلي","الفحص الالي"], a:"منصة معتمد صارت جزء من مسار اعتماد المخططات في الأمانة، والملف لازم يكون مجهز بمعايير الفحص الآلي. هذي من الأشياء اللي نجهزها ضمن خدمة الرخصة."},
+ {k:["كود","sbc","الكود السعودي"], a:"كود البناء السعودي منظومة أكواد لكل تخصص، والإصدار الإلزامي حالياً هو 2024 (إلزامي من 30 يونيو 2025).", link:"guides/saudi-building-code-map.html"},
+ {k:["تكلفة","تكلفه","كم يكلف","سعر المتر","ميزانية"], a:"أقدر أعطيك تقدير مبدئي لتكلفة البناء حسب مساحة أرضك ومستوى التشطيب. نبدأ؟", action:"calc"},
+ {k:["سعر","اسعار","أسعار","كم السعر","كم تاخذون","عرض سعر"], a:"عندنا طريقة مختلفة شوي 😊 أنت تحدد السعر اللي تشوفه مناسب لخدمتك، وأنا أراجعه معك. تبغى نجرب؟", action:"price"},
+ {k:["ارض","أرض","شراء ارض","اشتري"], a:"قبل ما تشتري أي أرض، نقدر نقول لك وش يتبنى عليها بالضبط وكم التكلفة التقريبية وأفضل استثمار لها. خلني أحسب لك المبدئي الآن.", action:"calc"}
+];

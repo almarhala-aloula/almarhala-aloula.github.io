@@ -156,7 +156,7 @@ window.PROJECTS = [
  {img:"int3", cat:"int", ar:{t:"صالة جلوس", l:"تصميم داخلي"}, en:{t:"Living Room", l:"Interior design"}},
  {img:"int5", cat:"int", ar:{t:"صالة عائلية", l:"تصميم داخلي"}, en:{t:"Family Lounge", l:"Interior design"}},
  {img:"int4", cat:"int", ar:{t:"مدخل رئيسي", l:"تصميم داخلي"}, en:{t:"Main Entrance", l:"Interior design"}},
- {img:"struct", cat:"str", ar:{t:"النمذجة الإنشائية", l:"مخططات إنشائية"}, en:{t:"Structural Modelling", l:"Structural drawings"}}
+ {img:"str_model", cat:"str", ar:{t:"التصميم الإنشائي — فيلا سكنية", l:"نمذجة وتحليل ETABS · جدة"}, en:{t:"Structural Design — Villa", l:"ETABS modelling & analysis · Jeddah"}, more:["str_stress","str_disp","str_frame","str_moment"]}
 ];
 
 /* ---------- الفريق (أكمل الأسماء والمسميات) ---------- */

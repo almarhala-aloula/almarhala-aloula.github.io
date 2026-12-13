@@ -910,3 +910,5 @@ html.night .t-act button{border-color:#2c3036}
 .tm .tm-d{display:block;margin-top:8px;font-size:.74rem;line-height:1.6;color:var(--stone);opacity:.85}
 .tm.lead-c .tm-d{color:#e9dfd2}
 html.night .tm .tm-d{color:#bdb3a6}
+html.night .bk-done{color:#7ee2a0}
+html.night .sv .n{color:#8a8f96}

@@ -189,11 +189,22 @@ function answer(q){
     else chips([["سؤال ثاني",function(){bot("تفضل، اكتب سؤالك 👇");}],["أكلم مهندس",human],["القائمة",menu]]);
   });
 }
-function ai(q){ // جاهز للربط بخادم Claude
+var HIST=[];
+function md(t){ t=String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); return t.replace(/\*\*([^*\n]+)\*\*/g,"<b>$1</b>"); }
+function secNow(){ var best="",y=innerHeight*.4; document.querySelectorAll("section[id]").forEach(function(s){ var r=s.getBoundingClientRect(); if(r.top<y&&r.bottom>y) best=s.id; }); return best; }
+function ai(q){ // نوف الذكية — خادم Supabase يحفظ مفتاح Claude
+  HIST.push({role:"user",content:q});
   var t=document.createElement("div"); t.className="msg bot typing"; t.innerHTML="<i></i><i></i><i></i>"; body.appendChild(t); scroll();
-  fetch(C.aiEndpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({q:q,history:LOG.slice(-12),lang:AR()?"ar":"en"})})
-   .then(function(r){return r.json();}).then(function(d){ t.remove(); add(d.answer||"…"); if(d.handoff) chips([["حوّلني لمهندس",human]]); })
-   .catch(function(){ t.remove(); answer(q); });
+  var hd={"Content-Type":"application/json"}; if(C.aiKey){ hd.apikey=C.aiKey; hd.Authorization="Bearer "+C.aiKey; }
+  var ctl=window.AbortController?new AbortController():null; var to=setTimeout(function(){ if(ctl) ctl.abort(); },25000);
+  fetch(C.aiEndpoint,{method:"POST",headers:hd,signal:ctl&&ctl.signal,body:JSON.stringify({messages:HIST.slice(-16),lang:AR()?"ar":"en",page:secNow()})})
+   .then(function(r){ if(!r.ok) throw 0; return r.json(); })
+   .then(function(d){ clearTimeout(to); t.remove(); if(!d.answer) throw 0;
+     HIST.push({role:"assistant",content:d.answer}); add(md(d.answer)); sfxMsg();
+     if(d.action==="CALC") chips([["📐 احسب أرضي الآن",calc]]);
+     else if(d.action==="PRICE") chips([["💰 أحدد سعر خدمتي",price]]);
+     else if(d.action==="HUMAN") chips([["👷 حوّلني لمهندس",human]]); })
+   .catch(function(){ clearTimeout(to); t.remove(); HIST.pop(); answer(q); });
 }
 
 /* ---------- حاسبة الأرض ---------- */

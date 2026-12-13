@@ -527,3 +527,5 @@ body.ready .hero-stats{opacity:1;transform:none}
 html[dir=rtl] .hero-stats{margin-inline-start:5vw;margin-inline-end:auto}
 @media(max-width:900px){.hero-stats{position:relative;bottom:auto;margin:0 5vw 120px;grid-template-columns:repeat(2,1fr)}.hero-stats div:nth-child(3){border:0}#hero{height:auto;min-height:100svh}.hero-in{padding-top:120px;padding-bottom:30px;height:auto}}
 @media(max-height:780px) and (min-width:901px){.hero-stats{bottom:84px}.hero-stats div{padding:10px 14px}}
+.pt-intro>*,.pt-grid>*{min-width:0}
+.pt-form input:not([type=checkbox]){width:100%;min-width:0}

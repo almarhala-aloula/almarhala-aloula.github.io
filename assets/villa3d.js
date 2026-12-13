@@ -15,7 +15,10 @@ import { OutputPass } from './vendor/jsm/postprocessing/OutputPass.js';
 import { buildPalace, PZ, PAL } from './palace3d.js';
 
 const host = document.getElementById('v3d');
-if (host) init();
+if (host){ // تشغيل كسول: لا يُبنى العرض إلا عند الاقتراب من القسم
+  if (/[?&]still/.test(location.search) || /villa=/.test(location.hash)) init();
+  else { const io = new IntersectionObserver(es => { if (es[0].isIntersecting){ io.disconnect(); setTimeout(init, 30); } }, { rootMargin: '600px 0px' }); io.observe(host); }
+}
 
 function init(){
 const AR = () => document.documentElement.lang !== 'en';
@@ -23,7 +26,7 @@ const canvas = host.querySelector('canvas');
 const STILL = /[?&]still/.test(location.search);
 const MOBILE = matchMedia('(max-width:760px)').matches || /Android|iPhone|iPad/i.test(navigator.userAgent);
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance', preserveDrawingBuffer: STILL });
-renderer.setPixelRatio(Math.min(devicePixelRatio, MOBILE ? 1.5 : 2));
+let PR = Math.min(devicePixelRatio, MOBILE ? 1.25 : 1.5); renderer.setPixelRatio(PR);
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -363,7 +366,7 @@ function buildHejazi(){
 
 /* ---------- lighting / time ---------- */
 const hemi = new THREE.HemisphereLight('#cfe3ff', '#b49a74', 1.1); scene.add(hemi);
-const sun = new THREE.DirectionalLight('#fff3df', 3); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+const sun = new THREE.DirectionalLight('#fff3df', 3); sun.castShadow = true; sun.shadow.mapSize.set(MOBILE ? 1024 : 2048, MOBILE ? 1024 : 2048);
 Object.assign(sun.shadow.camera, { left: -24, right: 24, top: 24, bottom: -24, near: 1, far: 120 }); sun.shadow.bias = -.0004; sun.shadow.normalBias = .03;
 scene.add(sun, sun.target);
 const skyC = document.createElement('canvas'); skyC.width = 4; skyC.height = 256; const skyT = new THREE.CanvasTexture(skyC); skyT.colorSpace = THREE.SRGBColorSpace; scene.background = skyT;
@@ -492,12 +495,18 @@ let visible = false, raf = 0, last = performance.now(), idle = 0;
 function wake(){ idle = 0; if (STILL) return; if (visible && !raf) raf = requestAnimationFrame(loop); }
 const composer = new EffectComposer(renderer);
 composer.addPass(new RenderPass(scene, camera));
-const gtao = new GTAOPass(scene, camera, 800, 450); gtao.blendIntensity = .85; gtao.updateGtaoMaterial({ radius: .7, distanceExponent: 1.2, thickness: 1.2, scale: 1, samples: 16 }); gtao.enabled = !MOBILE; composer.addPass(gtao);
+const gtao = new GTAOPass(scene, camera, 800, 450); gtao.blendIntensity = .85; gtao.updateGtaoMaterial({ radius: .7, distanceExponent: 1.2, thickness: 1.2, scale: 1, samples: 16 }); gtao.enabled = false; composer.addPass(gtao);
 const bloom = new UnrealBloomPass(new THREE.Vector2(800, 450), .28, .55, .92); composer.addPass(bloom);
 composer.addPass(new OutputPass());
 function draw(){ bloom.strength = S.time === 'night' ? .5 : S.time === 'sunset' ? .38 : .22; composer.render(); }
 function resize(){ const r = host.getBoundingClientRect(); renderer.setSize(r.width, r.height, false); composer.setSize(r.width, r.height); camera.aspect = r.width / r.height; camera.fov = r.width < 640 ? 50 : 38; camera.updateProjectionMatrix(); wake(); }
-function loop(t){ raf = 0; const dt = Math.min(.05, (t - last) / 1000); last = t;
+// جودة تكيفية: تقيس زمن الإطار وتخفف أو ترفع الجودة تلقائياً
+let fAcc = 0, fN = 0, tier = 1; const TIERS = [{ pr: .75, ao: false, sh: false }, { pr: 1, ao: false, sh: true }, { pr: 1.5, ao: true, sh: true }];
+function setTier(k){ k = Math.max(0, Math.min(2, k)); if (k === tier) return; tier = k; const T = TIERS[k];
+  PR = Math.min(devicePixelRatio, MOBILE ? Math.min(T.pr, 1.25) : T.pr); renderer.setPixelRatio(PR); gtao.enabled = T.ao && !MOBILE; renderer.shadowMap.enabled = T.sh; sun.castShadow = T.sh;
+  scene.traverse(o => { if (o.material) [].concat(o.material).forEach(m => m.needsUpdate = true); }); resize(); }
+function perf(ms){ if (STILL) return; fAcc += ms; fN++; if (fN < 40) return; const avg = fAcc / fN; fAcc = fN = 0; if (avg > 45) setTier(tier - 1); else if (avg < 14 && tier < 2) setTier(tier + 1); }
+function loop(t){ raf = 0; const dt = Math.min(.05, (t - last) / 1000); perf(t - last); last = t;
   if (walk) walkStep(dt); else controls.update();
   draw();
   idle += dt; if (visible && (controls.autoRotate || walk || gyro.on || idle < 1.5)) raf = requestAnimationFrame(loop); }

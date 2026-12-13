@@ -79,6 +79,7 @@ var TIPS={
   journey:["هذي رحلتك معنا.. <b>من الأرض للمفتاح</b> 🗝️","Your journey: <b>land to keys</b> 🗝️"],
   feature:["اسحب الفاصل وشوف <b>المخطط يتحول لواقع</b> ✨","Drag the divider ✨"],
   projects:["مشاريعنا هنا! اضغط أي صورة 😍 <br>تبغى أعرف <b>وش تقدر تبني في أرضك</b>؟","Our projects! Want to know <b>what you can build</b>?"],
+  hub:["هنا <b>كل الروابط الرسمية</b> وأدوات المهندس 🧰<br>جرّب مساعد المطابقة لمشروعك","All <b>official references</b> and engineer tools 🧰"],
   portal:["عندك مشروع معنا؟ <b>تابعه من هنا</b> خطوة بخطوة 📍","Already a client? <b>Track your project</b> here 📍"],
   team:["هذا فريقنا.. ناس تعرف شغلها 💪","Meet the team 💪"],
   quote:["عندنا ميزة مختلفة: <b>أنت تحدد السعر</b> 😉 كلمني","Here, <b>you name the price</b> 😉"],

@@ -13,8 +13,8 @@
 <meta property="og:type" content="website">
 <link rel="icon" href="assets/logo.svg">
 <link rel="preload" href="assets/fonts/ibm-plex-sans-arabic-arabic-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=1797173765">
-<link rel="stylesheet" href="assets/nouf.css?v=1797173765">
+<link rel="stylesheet" href="assets/style.css?v=1797175617">
+<link rel="stylesheet" href="assets/nouf.css?v=1797175617">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfessionalService","name":"المرحلة الأولى للاستشارات الهندسية","alternateName":"ALMARHALA ALOULA Engineering Consultants","url":"https://firstphase.net","telephone":"+966126124414","email":"office@firstphase.net","address":{"@type":"PostalAddress","streetAddress":"عمرو بن أبي وقاص، حي الرحمانية","addressLocality":"جدة","postalCode":"23763","addressCountry":"SA"},"areaServed":"SA","founder":{"@type":"Person","name":"م. يونس أسعد الفايقي"}}
 </script>
@@ -42,6 +42,7 @@
     <a href="#services" data-i18n="n_services">خدماتنا</a>
     <a href="#journey" data-i18n="n_journey">رحلة مشروعك</a>
     <a href="#projects" data-i18n="n_projects">أعمالنا</a>
+    <a href="#hub">المرجع الهندسي</a>
     <a href="#portal" class="nav-pt">متابعة مشروعي</a>
     <a href="#team" data-i18n="n_team">فريقنا</a>
     <a href="#contact" data-i18n="n_contact">تواصل</a>
@@ -253,7 +254,7 @@
     <div class="sectors">
       <div class="sector on" data-bg="img/furusiyah.jpg"><b data-i18n="se1">الفلل والمباني السكنية</b><span data-i18n="se1d">فلل، عمائر، ومجمعات سكنية متكاملة.</span></div>
       <div class="sector" data-bg="img/showrooms.jpg"><b data-i18n="se2">الأسواق والمباني التجارية</b><span data-i18n="se2d">معارض، محلات، ومبانٍ إدارية.</span></div>
-      <div class="sector" data-bg="img/fac3.jpg"><b data-i18n="se3">الورش والمصانع</b><span data-i18n="se3d">منشآت صناعية ومستودعات.</span></div>
+      <div class="sector" data-bg="img/sec_factory.jpg"><b data-i18n="se3">الورش والمصانع</b><span data-i18n="se3d">منشآت صناعية ومستودعات.</span></div>
       <div class="sector" data-bg="img/sec_schools.jpg"><b data-i18n="se4">المدارس والمباني الخدمية</b><span data-i18n="se4d">مبانٍ تعليمية وخدمية وترفيهية.</span></div>
       <div class="sector" data-bg="img/sec_mosques.jpg"><b data-i18n="se5">المساجد والحدائق</b><span data-i18n="se5d">مساجد، ساحات، وتنسيق مواقع.</span></div>
     </div>
@@ -340,6 +341,110 @@
 <!-- ============ KNOWLEDGE ============ -->
 
 
+<!-- ============ KNOWLEDGE HUB ============ -->
+<section id="hub" class="sec hubx"><div class="wrap">
+  <div class="hub-hero">
+    <div class="eyebrow reveal">مركز المعرفة</div>
+    <h2 class="reveal">المرجع الهندسي السعودي</h2>
+    <p class="reveal">كود البناء، اشتراطات وزارة البلديات والإسكان، منصة بلدي، الطرز الـ19 للعمارة السعودية، وأمانات المملكة الـ17 — في مكان واحد، بروابط رسمية مباشرة.</p>
+    <div class="search reveal"><span>⌕</span><input id="q" type="search" placeholder="ابحث: كود، رخصة، مصانع، الحجازية، جدة..."><kbd>/</kbd></div>
+    <div class="tabs reveal" id="tabs">
+      <button data-tab="assist" class="on">✦ مساعد المطابقة</button>
+      <button data-tab="links">المكتبة</button>
+      <button data-tab="journey">رحلة الرخصة</button>
+      <button data-tab="styles">الطرز الـ19</button>
+      <button data-tab="amanat">الأمانات الـ17</button>
+      <button data-tab="tools">أدوات المهندس</button>
+      <button data-tab="glossary">القاموس</button>
+      <button data-tab="videos">فيديوهات تعليمية</button>
+      <button data-tab="saved">المحفوظات ★</button>
+    </div>
+  </div>
+
+  <div class="pane on" id="pane-assist">
+    <div class="assist">
+      <form class="as-form card" id="asForm" onsubmit="return false">
+        <h3>أخبرني عن مشروعك</h3>
+        <p class="muted">٦ أسئلة سريعة، وأجهّز لك المراجع الرسمية الخاصة بأمانتك وقائمة تدقيق لمخططاتك.</p>
+        <div class="seg" id="asWhere"><button type="button" data-v="ksa" class="on">داخل المملكة</button><button type="button" data-v="abroad">خارج المملكة</button></div>
+        <div class="as-ksa">
+          <label><span>الأمانة</span><select id="asAm"></select></label>
+          <label><span>المدينة / المحافظة / الحي</span><input id="asCity" placeholder="مثال: جدة — حي البشائر"></label>
+          <label><span>الطراز المعماري المعتمد</span><select id="asStyle"></select></label>
+        </div>
+        <div class="as-abroad" hidden>
+          <label><span>الدولة</span><select id="asCountry"></select></label>
+        </div>
+        <label><span>نوع المبنى</span><select id="asType"></select></label>
+        <label><span>المرحلة / الطلب</span><select id="asStage"></select></label>
+        <div class="row3">
+          <label><span>مساحة الأرض (م²)</span><input type="number" id="asLand" min="0" placeholder="600"></label>
+          <label><span>عدد الأدوار</span><input type="number" id="asFl" min="1" placeholder="2"></label>
+          <label><span>نسبة البناء المسموحة (%)</span><input type="number" id="asCov" min="0" max="100" placeholder="60"></label>
+        </div>
+        <div class="drop" id="asDrop"><input type="file" id="asFile" multiple accept=".pdf,.dwg,.dxf,.rvt,.ifc,.jpg,.png"><b>ارفع مخططاتك هنا (PDF / DWG / RVT / IFC)</b><span>تبقى الملفات على جهازك — لا تُرسل لأي خادم. ستُرفق أسماؤها في طلب المراجعة، وترسل الملفات نفسها في واتساب.</span><ul id="asFiles"></ul></div>
+      </form>
+      <div class="as-out" id="asOut"></div>
+    </div>
+  </div>
+
+  <div class="pane" id="pane-journey"><ol class="journey" id="hubJourney"></ol><p class="note">مسار استرشادي عام؛ تختلف التفاصيل بين الأمانات ونوع المبنى. ارجع دائماً لمنصة بلدي وأمانتك.</p></div>
+
+  <div class="pane" id="pane-links">
+    <div class="chips" id="cats"></div>
+    <div class="rgrid" id="rgrid"></div>
+  </div>
+
+  <div class="pane" id="pane-styles">
+    <div class="regions" id="regions"></div>
+    <div class="sgrid" id="sgrid"></div>
+    <p class="note">تطبيق الموجهات التصميمية إلزامي للحصول على رخص البناء في المدن المشمولة بمراحل التطبيق. راجع صفحة الطراز للأدلة التطبيقية (الفلل، المباني منخفضة الارتفاع) وخرائط التوزيع.</p>
+  </div>
+
+  <div class="pane" id="pane-amanat">
+    <div class="agrid" id="agrid"></div>
+    <p class="note">الروابط تؤدي للموقع الرسمي لكل أمانة، وما لم يتسنَّ التحقق من رابطه يؤدي إلى دليل الأمانات في وزارة البلديات والإسكان.</p>
+  </div>
+
+  <div class="pane" id="pane-tools">
+    <div class="tools-grid">
+      <div class="tool card">
+        <h3>حاسبة مسطحات البناء</h3>
+        <p class="muted">أدخل القيم المسموحة لموقعك من القرار المساحي واشتراطات المنطقة.</p>
+        <label><span>مساحة الأرض (م²)</span><input type="number" id="c_land" value="600" min="0"></label>
+        <label><span>نسبة البناء المسموحة (%)</span><input type="number" id="c_cov" value="60" min="0" max="100"></label>
+        <label><span>عدد الأدوار المتكررة</span><input type="number" id="c_fl" value="2" min="1"></label>
+        <label><span>نسبة الملحق من الدور (%)</span><input type="number" id="c_an" value="50" min="0" max="100"></label>
+        <div class="out" id="c_out"></div>
+      </div>
+      <div class="tool card">
+        <h3>قائمة تدقيق قبل الرفع على بلدي</h3>
+        <p class="muted">قائمة استرشادية — تُحفظ في متصفحك.</p>
+        <ul class="check" id="checklist"></ul>
+        <div class="bar"><i id="chkbar"></i></div>
+        <button class="btn ghost sm" id="chkReset">إعادة تعيين</button>
+      </div>
+      <div class="tool card">
+        <h3>محوّل الوحدات</h3>
+        <label><span>القيمة</span><input type="number" id="u_v" value="100"></label>
+        <label><span>التحويل</span>
+          <select id="u_t">
+            <option value="m2ft2">m² → ft²</option><option value="ft2m2">ft² → m²</option>
+            <option value="mft">m → ft</option><option value="ftm">ft → m</option>
+            <option value="kNkgf">kN → kgf</option><option value="mpapsi">MPa → psi</option>
+          </select></label>
+        <div class="out big" id="u_out"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pane" id="pane-glossary"><div class="ggrid" id="ggrid"></div></div>
+  <div class="pane" id="pane-videos"><p class="note">كل بطاقة تفتح أحدث الفيديوهات على يوتيوب في الموضوع نفسه، فتبقى محدثة دائماً.</p><div class="vgrid" id="vgrid"></div></div>
+
+  <div class="pane" id="pane-saved"><div class="rgrid" id="sgrid2"></div><p class="note" id="savedEmpty">اضغط ★ على أي مرجع لحفظه هنا.</p></div>
+  <p class="note hub-disc">هذا المرجع تجميع لروابط رسمية لتسهيل الوصول، وليس بديلاً عن النصوص الرسمية. تحقق دائماً من آخر إصدار لدى الجهة المختصة.</p>
+</div></section>
+
 <!-- ============ CONTACT ============ -->
 <section id="contact" class="sec dark">
   <div class="wrap contact">
@@ -404,9 +509,11 @@
   <div class="lb-count" id="lbCount"></div>
 </div>
 
-<script src="assets/data.js?v=1797173765"></script>
-<script src="assets/app.js?v=1797173765"></script>
-<script src="assets/nouf.js?v=1797173765"></script>
-<script src="assets/portal.js?v=1797173765"></script>
+<script src="assets/data.js?v=1797175617"></script>
+<script src="assets/app.js?v=1797175617"></script>
+<script src="assets/nouf.js?v=1797175617"></script>
+<script src="assets/hub-data.js?v=1797175617"></script>
+<script src="assets/hub.js?v=1797175617"></script>
+<script src="assets/portal.js?v=1797175617"></script>
 </body>
 </html>

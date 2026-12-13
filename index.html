@@ -20,8 +20,8 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"مكتب المرحلة الأولى للاستشارات الهندسية","alternateName":"ALMARHALA ALOULA Engineering Consultants","url":"https://almarhala-aloula.github.io/","logo":"https://almarhala-aloula.github.io/img/logo.png","image":"https://almarhala-aloula.github.io/img/og.jpg","telephone":"+966126124414","email":"office@firstphase.net","address":{"@type":"PostalAddress","addressLocality":"جدة","addressRegion":"منطقة مكة المكرمة","postalCode":"23763","streetAddress":"حي الرحمانية","addressCountry":"SA"},"areaServed":"جدة","foundingDate":"2021","contactPoint":{"@type":"ContactPoint","telephone":"+966507766852","contactType":"customer service","availableLanguage":["ar","en"]},"knowsAbout":["التصميم المعماري","رخص البناء","منصة بلدي","الإشراف الهندسي","التصميم الداخلي","الأعمال المساحية"]}</script>
 
 <link rel="preload" href="assets/fonts/ibm-plex-sans-arabic-arabic-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=1797179136">
-<link rel="stylesheet" href="assets/nouf.css?v=1797179136">
+<link rel="stylesheet" href="assets/style.css?v=1797181703">
+<link rel="stylesheet" href="assets/nouf.css?v=1797181703">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfessionalService","name":"المرحلة الأولى للاستشارات الهندسية","alternateName":"ALMARHALA ALOULA Engineering Consultants","url":"https://firstphase.net","telephone":"+966126124414","email":"office@firstphase.net","address":{"@type":"PostalAddress","streetAddress":"عمرو بن أبي وقاص، حي الرحمانية","addressLocality":"جدة","postalCode":"23763","addressCountry":"SA"},"areaServed":"SA","founder":{"@type":"Person","name":"م. يونس أسعد الفايقي"}}
 </script>
@@ -89,6 +89,20 @@
 
 <!-- ============ MARQUEE ============ -->
 <div class="marquee" aria-hidden="true"><div class="mq-track" id="mq"></div></div>
+
+<!-- ============ PLATFORM PILLARS ============ -->
+<section id="pillars" class="pl-wrap">
+  <div class="wrap">
+    <p class="pl-t">خمس خدمات.. منصة واحدة</p>
+    <div class="pl">
+      <a href="#services" class="pl-i"><svg viewBox="0 0 24 24"><path d="M4 21V8l8-5 8 5v13M9 21v-6h6v6M4 21h16"/></svg><b>الاستشارات الهندسية</b><span>تصميم، رخص، إشراف</span></a>
+      <a href="#feature" class="pl-i"><svg viewBox="0 0 24 24"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15"/></svg><b>التخطيط العمراني</b><span>مخططات ومجمعات متكاملة</span></a>
+      <a href="#plan3d" class="pl-i" data-studio><svg viewBox="0 0 24 24"><path d="M12 2l9 5v10l-9 5-9-5V7zM12 22V12M21 7l-9 5-9-5"/></svg><b>استوديو 3D</b><span>نموذج تدوّره وتستكشفه</span></a>
+      <button type="button" class="pl-i" onclick="window.openNouf&&window.openNouf()"><svg viewBox="0 0 24 24"><path d="M12 3a7 7 0 0 1 7 7v3a7 7 0 0 1-14 0v-3a7 7 0 0 1 7-7zM9 11h.01M15 11h.01M9 15c1.5 1 4.5 1 6 0M12 1v2"/></svg><b>المساعد الذكي</b><span>نوف تجاوبك فوراً</span></button>
+      <a href="#hub" class="pl-i" data-tab="tools"><svg viewBox="0 0 24 24"><path d="M5 3h14v18H5zM8 7h8M8 11h2M12 11h2M16 11h0M8 15h2M12 15h2M8 18h6"/></svg><b>أدوات المهندس</b><span>حاسبات ومراجع رسمية</span></a>
+    </div>
+  </div>
+</section>
 
 <!-- ============ ABOUT ============ -->
 <section id="about" class="sec">
@@ -261,6 +275,25 @@
       <div class="p3-stage" id="p3Stage"><img id="p32" alt="المسقط الهندسي"><img id="p33" alt="المسقط ثلاثي الأبعاد"><span class="p3-tag a">2D هندسي</span><span class="p3-tag b">3D مفروش</span></div>
       <label class="p3-range"><span>2D</span><input type="range" id="p3R" min="0" max="100" value="100"><span>3D</span></label>
     </div>
+  </div>
+</section>
+
+<!-- ============ 3D STUDIO ============ -->
+<section id="studio" class="sec dark" hidden>
+  <div class="wrap st">
+    <div class="st-side">
+      <p class="eyebrow">استوديو 3D</p>
+      <h2 class="h2 split">لف حول مشروعك.. من كل زاوية</h2>
+      <p class="sub">نموذج ثلاثي الأبعاد لفيلا من تصاميم المكتب: دوّره بإصبعك، قرّب، وبدّل بين إضاءة النهار والليل. نجهّز نفس التجربة لمشروعك قبل البناء.</p>
+      <div class="st-ctrl">
+        <button type="button" data-l="day" class="on">☀ نهار</button><button type="button" data-l="dusk">🌇 غروب</button><button type="button" data-l="night">🌙 ليل</button>
+      </div>
+      <div class="st-ctrl">
+        <button type="button" id="stRot" class="on">⟳ دوران تلقائي</button><button type="button" id="stShot">📷 لقطة</button><button type="button" id="stFull">⛶ ملء الشاشة</button><button type="button" id="stShare">↗ مشاركة</button>
+      </div>
+      <p class="st-note">نموذج توضيحي مبني من الإظهار المعماري للمشروع، وليس نموذجاً تنفيذياً.</p>
+    </div>
+    <div class="st-view" id="stView"><div class="st-load" id="stLoad"><img src="img/pr/fadeela_v/q1.jpg" alt="" loading="lazy"><button type="button" class="btn" id="stGo">▶ افتح النموذج ثلاثي الأبعاد</button></div></div>
   </div>
 </section>
 
@@ -506,6 +539,54 @@
           </select></label>
         <div class="out big" id="u_out"></div>
       </div>
+      <div class="tool card">
+        <h3>معامل البناء FAR</h3>
+        <p class="muted">إجمالي المسطحات ÷ مساحة الأرض. أدخل قيم موقعك.</p>
+        <label><span>مساحة الأرض (م²)</span><input type="number" id="f_land" value="600" min="0"></label>
+        <label><span>إجمالي المسطحات المبنية (م²)</span><input type="number" id="f_bua" value="1080" min="0"></label>
+        <label><span>المعامل المسموح (اختياري)</span><input type="number" id="f_max" step="0.1" placeholder="من القرار المساحي"></label>
+        <div class="out" id="f_out"></div>
+      </div>
+      <div class="tool card">
+        <h3>حاسبة المواقف</h3>
+        <p class="muted">أدخل النسبة المطلوبة من اشتراطات نوع مبناك.</p>
+        <label><span>عدد الوحدات أو المساحة (م²)</span><input type="number" id="p_n" value="8" min="0"></label>
+        <label><span>موقف لكل (وحدة / م²)</span><input type="number" id="p_r" value="1" min="0.1" step="0.1"></label>
+        <label><span>مساحة الموقف مع الممرات (م²)</span><input type="number" id="p_a" value="25" min="10"></label>
+        <div class="out" id="p_out"></div>
+      </div>
+      <div class="tool card">
+        <h3>مساحات الغرف</h3>
+        <p class="muted">الطول × العرض لكل فراغ، مع إجمالي صافي.</p>
+        <div id="r_rows"></div>
+        <button type="button" class="btn ghost sm" id="r_add">+ إضافة فراغ</button>
+        <div class="out" id="r_out"></div>
+      </div>
+      <div class="tool card">
+        <h3>الميول والمنحدرات</h3>
+        <p class="muted">للرامبات والأسطح وشبكات الصرف.</p>
+        <label><span>الارتفاع (سم)</span><input type="number" id="s_h" value="15" min="0"></label>
+        <label><span>الطول الأفقي (سم)</span><input type="number" id="s_l" value="180" min="1"></label>
+        <div class="out" id="s_out"></div>
+      </div>
+      <div class="tool card">
+        <h3>تكلفة إنشاء تقديرية</h3>
+        <p class="muted">أدخل سعر المتر من عروض المقاولين في منطقتك.</p>
+        <label><span>إجمالي المسطحات (م²)</span><input type="number" id="k_a" value="900" min="0"></label>
+        <label><span>سعر المتر — عظم (ريال)</span><input type="number" id="k_s" placeholder="من عرض المقاول"></label>
+        <label><span>سعر المتر — تشطيب (ريال)</span><input type="number" id="k_f" placeholder="من عرض المقاول"></label>
+        <label><span>احتياطي (%)</span><input type="number" id="k_c" value="10" min="0" max="50"></label>
+        <div class="out" id="k_out"></div>
+      </div>
+      <div class="tool card">
+        <h3>توزيع الأرض (تقسيم أولي)</h3>
+        <p class="muted">لمخططات التقسيم: النسب حسب اشتراطات المخطط.</p>
+        <label><span>المساحة الكلية (م²)</span><input type="number" id="d_a" value="40000" min="0"></label>
+        <label><span>الشوارع والممرات (%)</span><input type="number" id="d_r" value="30" min="0" max="90"></label>
+        <label><span>الخدمات والحدائق (%)</span><input type="number" id="d_s" value="10" min="0" max="90"></label>
+        <label><span>مساحة القطعة النموذجية (م²)</span><input type="number" id="d_p" value="450" min="50"></label>
+        <div class="out" id="d_out"></div>
+      </div>
     </div>
   </div>
 
@@ -515,6 +596,22 @@
   <div class="pane" id="pane-saved"><div class="rgrid" id="sgrid2"></div><p class="note" id="savedEmpty">اضغط ★ على أي مرجع لحفظه هنا.</p></div>
   <p class="note hub-disc">هذا المرجع تجميع لروابط رسمية لتسهيل الوصول، وليس بديلاً عن النصوص الرسمية. تحقق دائماً من آخر إصدار لدى الجهة المختصة.</p>
 </div></section>
+
+<!-- ============ FAQ ============ -->
+<section id="faq" class="sec">
+  <div class="wrap fq">
+    <div><p class="eyebrow">أسئلة شائعة</p><h2 class="h2 split">قبل ما تسأل.. هنا الجواب</h2><p class="sub">ما لقيت سؤالك؟ اسأل نوف أو كلمنا على واتساب.</p></div>
+    <div class="fq-list">
+      <details><summary>وش أحتاج عشان أبدأ تصميم بيتي؟</summary><p>صورة الصك، والقرار المساحي إن وُجد، وفكرتك عن عدد الغرف والأدوار. نبدأ بزيارة أو استشارة، ثم نجهّز المقترح الأول للمساقط.</p></details>
+      <details><summary>هل تطلعون رخصة البناء على منصة بلدي؟</summary><p>نعم. نجهّز المخططات المعمارية والإنشائية والكهربائية والميكانيكية وملفات الطاقة والهوية العمرانية، ونرفعها ونتابع ملاحظات الأمانة حتى صدور الرخصة.</p></details>
+      <details><summary>وش هي الهوية العمرانية؟ ولازم أطبّقها؟</summary><p>هي موجهات التصميم المعماري المعتمدة لكل منطقة، ومنها الطرز الحجازية في جدة. تطبيقها مطلوب في الرخص التي تشملها الاشتراطات، ونصمم الواجهة بحيث تطابقها وتعجبك في نفس الوقت.</p></details>
+      <details><summary>عندي مبنى قائم وأبغى أضيف دور أو أعدّل؟</summary><p>نرفع الوضع القائم، ونصمم الإضافة والتعديل بما يتوافق مع الرخصة والاشتراطات، ونطلع رخصة الإضافة أو تصحيح الوضع. شوف مشروع «إضافة وتعديل فيلا قائمة» في رحلة التعديل.</p></details>
+      <details><summary>كم مرة أقدر أعدّل على التصميم؟</summary><p>نطوّر التصميم معك على مراحل حتى ترضى، وكل مرحلة نعرضها لك بمساقط وإظهار ثلاثي الأبعاد. عدد جولات التعديل يُحدَّد في العقد حسب نطاق المشروع.</p></details>
+      <details><summary>هل أقدر أتابع مشروعي بعد التعاقد؟</summary><p>نعم، من «متابعة مشروعي» برقم المشروع ورمز الدخول اللي يسلمك إياه المكتب: المراحل والتحديثات والملفات والدفعات.</p></details>
+      <details><summary>هل الأدوات والحاسبات في الموقع معتمدة رسمياً؟</summary><p>لا، هي أدوات استرشادية تساعدك تفهم مشروعك. الاشتراطات الملزمة تؤخذ من القرار المساحي والأنظمة الرسمية، والمهندس المختص هو من يعتمد التصميم.</p></details>
+    </div>
+  </div>
+</section>
 
 <!-- ============ CONTACT ============ -->
 <section id="contact" class="sec dark">
@@ -580,12 +677,13 @@
   <div class="lb-count" id="lbCount"></div>
 </div>
 
-<script src="assets/data.js?v=1797179136"></script>
-<script src="assets/app.js?v=1797179136"></script>
-<script src="assets/nouf.js?v=1797179136"></script>
-<script src="assets/hub-data.js?v=1797179136"></script>
-<script src="assets/hub.js?v=1797179136"></script>
-<script src="assets/case.js?v=1797179136"></script>
-<script src="assets/portal.js?v=1797179136"></script>
+<script src="assets/data.js?v=1797181703"></script>
+<script src="assets/app.js?v=1797181703"></script>
+<script src="assets/nouf.js?v=1797181703"></script>
+<script src="assets/hub-data.js?v=1797181703"></script>
+<script src="assets/hub.js?v=1797181703"></script>
+<script src="assets/case.js?v=1797181703"></script>
+<script src="assets/tools.js?v=1797181703"></script>
+<script src="assets/portal.js?v=1797181703"></script>
 </body>
 </html>

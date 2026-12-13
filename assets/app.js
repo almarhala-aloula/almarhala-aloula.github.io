@@ -15,7 +15,7 @@ s1:"Completed projects",s2:"Clients who trusted us",s3:"Engineering services",s4
 sv_eye:"Our services",sv_h:"Everything your property needs — in one office",t_all:"All",t_design:"Design",t_permits:"Permits & certificates",t_site:"Supervision & build",t_survey:"Survey & real estate",
 j_eye:"Your project journey",j_h:"From empty land to the front-door key",j_p:"Scroll to see how we stay with you at every stage — no other party needed.",
 f_eye:"From plan to reality",f_h:"An integrated mixed-use residential complex",f_p:"Drag the divider to see how a carefully studied master plan becomes a living project: stepped residential blocks, green courtyards and safe pedestrian paths.",f_c1:"Urban planning",f_c2:"Architecture",f_c3:"Landscape",f_c4:"3D visualisation",f_l1:"Plan",f_l2:"Reality",
-p_eye:"Our work",p_h:"Projects we are proud to sign",pt_res:"Residential",pt_com:"Commercial",pt_fac:"Facades",pt_int:"Interiors",pt_str:"Structural",
+p_eye:"Our work",p_h:"Projects we are proud to sign",pt_res:"Residential",pt_com:"Commercial",pt_fac:"Facades",pt_int:"Interiors",pt_str:"Structural",pt_hej:"Hejazi",
 se_eye:"Design sectors",se_h:"We design for every sector in its own language",se1:"Villas & residential",se1d:"Villas, apartment buildings and complexes.",se2:"Markets & commercial",se2d:"Showrooms, shops and offices.",se3:"Workshops & factories",se3d:"Industrial facilities and warehouses.",se4:"Schools & services",se4d:"Educational, service and leisure buildings.",se5:"Mosques & gardens",se5d:"Mosques, plazas and landscaping.",
 tm_eye:"Our team",tm_h:"Engineering minds, one spirit",tm_p:"All technical and administrative staff are specialised Saudi nationals.",
 tr_eye:"Accreditations",tr_h:"Trust you can verify",cr1:"Saudi Council of Engineers licence",cr2:"Commercial Registration",cr3:"Jeddah Chamber membership",cr4:"Registered with ZATCA & National Address",cr4v:"Fully compliant entity",pl_t:"We handle your transactions on the official platforms",pl1:"Balady",pl2:"Jeddah Municipality",pl3:"Ehkaam",pl4:"Real-Estate Subdivision",pl5:"Saudi Council of Engineers",pl6:"Saudi Electricity Co.",pl7:"State Properties Authority",pl8:"Sakani",cl_t:"Some of our clients & partners",
@@ -30,7 +30,7 @@ J:[["Survey & study","Survey decision, deed check and site study.","Survey"],["D
 }};
 var AR={mq:["التصميم المعماري","رخص البناء","الإشراف الهندسي","التصميم الداخلي","شهادات الإشغال","الأعمال المساحية","فرز الوحدات العقارية","تصميم الواجهات","بيان الأحمال الكهربائية","إدارة المشاريع"],
 J:[["المساحة والدراسة","القرار المساحي، التحقق من الصك، ودراسة الموقع.","مساحة"],["التصميم","معماري وإنشائي وكهروميكانيكي وفق الكود.","تصميم"],["الرخصة","الرفع على بلدي ومتابعة الأمانة حتى الإصدار.","رخص"],["التنفيذ","البناء عبر ذراعنا التنفيذي للمقاولات.","مقاولات"],["الإشراف","تفتيش كل مرحلة بتقارير موثقة.","إشراف"],["التسليم","شهادة الإشغال وشهادة الامتثال.","شهادات"]],
-d_need:"ما نحتاجه منك",d_cta:"اطلب هذه الخدمة",copied:"تم النسخ",view:"عرض",photos:"صور",w_send:"إرسال عبر واتساب",w_next:"التالي"};
+d_need:"ما نحتاجه منك",d_cta:"اطلب هذه الخدمة",copied:"تم النسخ",view:"عرض",photos:"صور",pt_hej:"حجازي",w_send:"إرسال عبر واتساب",w_next:"التالي"};
 // capture Arabic defaults from DOM
 $$("[data-i18n]").forEach(function(el){ if(!AR[el.dataset.i18n]) AR[el.dataset.i18n]=el.innerHTML; });
 T.ar=AR;
@@ -76,7 +76,7 @@ function render(){
   // projects
   var big=[0,2,6], tall=[4,8];
   $("#pGrid").innerHTML=PR.map(function(p,i){var o=L(p),n=1+(p.more?p.more.length:0);
-    return '<figure class="pc reveal'+(big.indexOf(i)>-1?' w':'')+(tall.indexOf(i)>-1?' t':'')+'" data-cat="'+p.cat+'" data-i="'+i+'"><img src="img/'+p.img+'.jpg" alt="'+o.t+' — '+o.l+'" loading="lazy">'+(n>1?'<span class="cnt">'+n+' '+t("photos")+'</span>':'')+'<figcaption class="cap"><small>'+catName(p.cat)+'</small><b>'+o.t+'</b><span>'+o.l+'</span></figcaption></figure>';}).join("");
+    return '<figure class="pc reveal'+(big.indexOf(i)>-1?' w':'')+(tall.indexOf(i)>-1?' t':'')+'" data-cat="'+[p.cat].concat(p.tags||[]).join(" ")+'" data-q="'+(p.ar.t+" "+p.ar.l+" "+p.en.t+" "+p.en.l+" "+(p.ar.ty||"")).toLowerCase()+'" data-i="'+i+'"><img src="img/'+(p.th||p.img)+'.jpg" alt="'+o.t+' — '+o.l+'" loading="lazy">'+(n>1?'<span class="cnt">'+n+' '+t("photos")+'</span>':'')+(p.feat?'<span class="pc-new">'+(LANG==="ar"?"مشروع "+p.yr:p.yr+" project")+'</span>':'')+'<figcaption class="cap"><small>'+catName(p.cat)+((p.tags||[]).indexOf("hej")>-1?' · '+(LANG==="ar"?"حجازي":"Hejazi"):'')+'</small><b>'+o.t+'</b><span>'+o.l+'</span><em class="pc-go">'+(LANG==="ar"?"ملف المشروع ←":"Case study →")+'</em></figcaption></figure>';}).join("");
   // team
   $("#teamGrid").innerHTML=TM.map(function(m,i){var o=L(m);return '<div class="tm rv'+(i<2?' lead-c':'')+'"><div class="ph"><img src="img/'+m.img+'.png" alt="'+o.n+'" loading="lazy"></div><b>'+o.n+'</b><span>'+o.r+'</span></div>';}).join("");
   $("#logos").innerHTML=window.CLIENTS.concat(window.CLIENTS).map(function(c){return '<div><img src="img/p/'+c+'.jpg" alt="" loading="lazy"></div>';}).join("");
@@ -129,7 +129,7 @@ function countUp(el){
 function filterTabs(tabs,items){
   $$(tabs+" button").forEach(function(b){ b.onclick=function(){
     $$(tabs+" button").forEach(function(x){x.classList.remove("on");}); b.classList.add("on");
-    var f=b.dataset.f; $$(items).forEach(function(it){ var show=f==="all"||it.dataset.cat===f; it.classList.toggle("hide",!show); if(show){it.classList.add("in");} });
+    var f=b.dataset.f; var q=(document.getElementById("pSearch")&&items===".pc")?document.getElementById("pSearch").value.trim().toLowerCase():""; $$(items).forEach(function(it){ var show=(f==="all"||it.dataset.cat.split(" ").indexOf(f)>-1)&&(!q||(it.dataset.q||"").indexOf(q)>-1); it.classList.toggle("hide",!show); if(show){it.classList.add("in");} });
   };});
 }
 
@@ -140,7 +140,7 @@ function bindDynamic(){
     c.onclick=function(){openDrawer(c.dataset.id);};
     c.onkeydown=function(e){if(e.key==="Enter")openDrawer(c.dataset.id);};
   });
-  $$(".pc").forEach(function(c){ c.onclick=function(){openLB(+c.dataset.i);}; });
+  $$(".pc").forEach(function(c){ c.onclick=function(){ if(window.openCase) window.openCase(+c.dataset.i); else openLB(+c.dataset.i);}; });
   $$("#wSvc button,.opts[data-name=type] button").forEach(function(b){ b.onclick=function(){
     var multi=b.parentNode.classList.contains("multi");
     if(!multi) $$("button",b.parentNode).forEach(function(x){x.classList.remove("on");});

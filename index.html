@@ -12,9 +12,15 @@
 <meta property="og:image" content="img/og.jpg">
 <meta property="og:type" content="website">
 <link rel="icon" href="assets/logo.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="img/icon-192.png">
+<link rel="canonical" href="https://almarhala-aloula.github.io/">
+<meta property="og:url" content="https://almarhala-aloula.github.io/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"مكتب المرحلة الأولى للاستشارات الهندسية","alternateName":"ALMARHALA ALOULA Engineering Consultants","url":"https://almarhala-aloula.github.io/","logo":"https://almarhala-aloula.github.io/img/logo.png","image":"https://almarhala-aloula.github.io/img/og.jpg","telephone":"+966126124414","email":"office@firstphase.net","address":{"@type":"PostalAddress","addressLocality":"جدة","addressRegion":"منطقة مكة المكرمة","postalCode":"23763","streetAddress":"حي الرحمانية","addressCountry":"SA"},"areaServed":"جدة","foundingDate":"2021","contactPoint":{"@type":"ContactPoint","telephone":"+966507766852","contactType":"customer service","availableLanguage":["ar","en"]},"knowsAbout":["التصميم المعماري","رخص البناء","منصة بلدي","الإشراف الهندسي","التصميم الداخلي","الأعمال المساحية"]}</script>
+
 <link rel="preload" href="assets/fonts/ibm-plex-sans-arabic-arabic-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=1797175617">
-<link rel="stylesheet" href="assets/nouf.css?v=1797175617">
+<link rel="stylesheet" href="assets/style.css?v=1797176472">
+<link rel="stylesheet" href="assets/nouf.css?v=1797176472">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfessionalService","name":"المرحلة الأولى للاستشارات الهندسية","alternateName":"ALMARHALA ALOULA Engineering Consultants","url":"https://firstphase.net","telephone":"+966126124414","email":"office@firstphase.net","address":{"@type":"PostalAddress","streetAddress":"عمرو بن أبي وقاص، حي الرحمانية","addressLocality":"جدة","postalCode":"23763","addressCountry":"SA"},"areaServed":"SA","founder":{"@type":"Person","name":"م. يونس أسعد الفايقي"}}
 </script>
@@ -42,7 +48,9 @@
     <a href="#services" data-i18n="n_services">خدماتنا</a>
     <a href="#journey" data-i18n="n_journey">رحلة مشروعك</a>
     <a href="#projects" data-i18n="n_projects">أعمالنا</a>
+    <a href="#evolve">رحلة التعديل</a>
     <a href="#hub">المرجع الهندسي</a>
+    <a href="#book">احجز موعد</a>
     <a href="#portal" class="nav-pt">متابعة مشروعي</a>
     <a href="#team" data-i18n="n_team">فريقنا</a>
     <a href="#contact" data-i18n="n_contact">تواصل</a>
@@ -212,14 +220,37 @@
         <button data-f="res" data-i18n="pt_res">سكني</button>
         <button data-f="com" data-i18n="pt_com">تجاري</button>
         <button data-f="fac" data-i18n="pt_fac">واجهات</button>
+        <button data-f="hej" data-i18n="pt_hej">حجازي</button>
         <button data-f="int" data-i18n="pt_int">داخلي</button>
         <button data-f="str" data-i18n="pt_str">إنشائي</button>
       </div>
     </div>
+    <div class="p-tools"><label class="p-search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="pSearch" type="search" placeholder="ابحث باسم الحي أو نوع المشروع… مثال: الشراع، فيلا، تجاري"></label><span class="p-count" id="pCount"></span></div>
     <div class="p-grid" id="pGrid"></div>
   </div>
 </section>
 
+
+<!-- ============ DESIGN EVOLUTION ============ -->
+<section id="evolve" class="sec dark">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">رحلة التعديل</p>
+      <h2 class="h2 split">ما نسلّم أول فكرة.. نطوّرها معك حتى ترضى</h2>
+      <p class="sub ev-sub">مشاريع حقيقية من المكتب: شوف كيف تطوّر كل تصميم من المقترح الأول حتى الصيغة المعتمدة، بناءً على ملاحظات المالك واشتراطات الأمانة.</p>
+    </div>
+    <div class="ev-tabs" id="evTabs"></div>
+    <div class="ev-stage">
+      <div class="ev-view" id="evView"><span class="ev-badge" id="evBadge"></span><button class="ev-hold" id="evHold">اضغط مطولاً للمقارنة مع البداية</button></div>
+      <div class="ev-side">
+        <h3 id="evTitle"></h3><p class="ev-loc" id="evLoc"></p>
+        <ol class="ev-steps" id="evSteps"></ol>
+        <div class="ev-res" id="evRes"></div>
+        <div class="ev-cta"><button class="btn" id="evOpen">ملف المشروع كامل</button><button class="btn ghost" id="evAsk">أبغى نفس التجربة لمشروعي</button></div>
+      </div>
+    </div>
+  </div>
+</section>
 
 <!-- ============ CLIENT PORTAL ============ -->
 <section id="portal" class="sec dark">
@@ -337,6 +368,33 @@
     </form>
   </div>
 </section>
+
+<!-- ============ BOOKING ============ -->
+<section id="book" class="sec">
+  <div class="wrap bk">
+    <div class="bk-side">
+      <p class="eyebrow">احجز موعدك</p>
+      <h2 class="h2 split">استشارة مع مهندس.. في الوقت اللي يناسبك</h2>
+      <p class="sub">اختر نوع الموعد واليوم والساعة، يوصلنا طلبك على واتساب ونأكده لك، وتقدر تضيفه لتقويم جوالك بضغطة.</p>
+      <ul class="bk-feats"><li><b>مجاناً</b> الاستشارة الأولى للتعرف على مشروعك</li><li><b>3 طرق</b> زيارة للمكتب، مكالمة فيديو، أو معاينة للموقع</li><li><b>تذكير</b> قبل الموعد بساعة في تقويمك</li></ul>
+    </div>
+    <form class="bk-card" id="bkForm" autocomplete="on">
+      <div class="seg" id="bkKind"><button type="button" class="on" data-v="زيارة للمكتب">🏢 زيارة للمكتب</button><button type="button" data-v="مكالمة فيديو">🎥 مكالمة فيديو</button><button type="button" data-v="معاينة للموقع">📍 معاينة الموقع</button></div>
+      <h4>اختر اليوم</h4><div class="bk-days" id="bkDays"></div>
+      <h4>اختر الوقت</h4><div class="bk-slots" id="bkSlots"></div>
+      <div class="bk-row">
+        <label><span>الاسم</span><input name="bkName" autocomplete="name" required></label>
+        <label><span>موضوع الاستشارة</span><select name="bkTopic"><option>تصميم فيلا أو عمارة</option><option>رخصة بناء / بلدي</option><option>تصحيح وضع أو ملاحظات الأمانة</option><option>الهوية العمرانية والواجهات</option><option>إشراف هندسي</option><option>تصميم داخلي</option><option>أخرى</option></select></label>
+      </div>
+      <label><span>ملاحظة (اختياري)</span><input name="bkNote" placeholder="مثال: أرض 600م² في حي الصالحية"></label>
+      <button class="btn" type="submit">تأكيد الحجز عبر واتساب</button>
+      <div class="bk-done" id="bkDone" hidden>✓ تم تجهيز طلبك. <a id="bkIcs" download="موعد-المرحلة-الأولى.ics" hidden>أضف الموعد لتقويمك</a></div>
+      <p class="bk-note">المواعيد مبدئية، ويتواصل معك المكتب لتأكيدها.</p>
+    </form>
+  </div>
+</section>
+
+
 
 <!-- ============ KNOWLEDGE ============ -->
 
@@ -476,12 +534,12 @@
     <div class="f-cols">
       <div><h4 data-i18n="n_services">خدماتنا</h4><ul id="fSvc"></ul></div>
       <div><h4 data-i18n="f_links">روابط</h4><ul>
-        <li><a href="#about" data-i18n="n_about">من نحن</a></li><li><a href="#projects" data-i18n="n_projects">أعمالنا</a></li><li><a href="#team" data-i18n="n_team">فريقنا</a></li><li><a href="#quote" data-i18n="cta_quote">اطلب عرض سعر</a></li></ul></div>
+        <li><a href="#about" data-i18n="n_about">من نحن</a></li><li><a href="#projects" data-i18n="n_projects">أعمالنا</a></li><li><a href="#team" data-i18n="n_team">فريقنا</a></li><li><a href="#quote" data-i18n="cta_quote">اطلب عرض سعر</a></li><li><a href="#book">احجز موعد استشارة</a></li><li><a href="#hub">المرجع الهندسي</a></li><li><a href="privacy.html">سياسة الخصوصية</a></li></ul></div>
       <div><h4 data-i18n="f_lic">التراخيص</h4><ul class="mono">
         <li><span data-i18n="cr1s">الهيئة</span> 5100001025</li><li><span data-i18n="cr2s">س.ت</span> 4030415206</li><li><span data-i18n="cr3s">الغرفة</span> 7023330512</li></ul></div>
     </div>
   </div>
-  <div class="wrap f-bot"><span>© <span id="yr"></span> <span data-i18n="f_full">المرحلة الأولى للاستشارات الهندسية</span> — <span data-i18n="f_rights">جميع الحقوق محفوظة</span></span><a href="#top" class="totop" aria-label="top">↑</a></div>
+  <div class="wrap f-bot"><span>© <span id="yr"></span> <span data-i18n="f_full">المرحلة الأولى للاستشارات الهندسية</span> — <span data-i18n="f_rights">جميع الحقوق محفوظة</span></span><button id="installBtn" class="inst" hidden>⬇ ثبّت الموقع كتطبيق</button><a href="#top" class="totop" aria-label="top">↑</a></div>
   
 </footer>
 
@@ -509,11 +567,12 @@
   <div class="lb-count" id="lbCount"></div>
 </div>
 
-<script src="assets/data.js?v=1797175617"></script>
-<script src="assets/app.js?v=1797175617"></script>
-<script src="assets/nouf.js?v=1797175617"></script>
-<script src="assets/hub-data.js?v=1797175617"></script>
-<script src="assets/hub.js?v=1797175617"></script>
-<script src="assets/portal.js?v=1797175617"></script>
+<script src="assets/data.js?v=1797176472"></script>
+<script src="assets/app.js?v=1797176472"></script>
+<script src="assets/nouf.js?v=1797176472"></script>
+<script src="assets/hub-data.js?v=1797176472"></script>
+<script src="assets/hub.js?v=1797176472"></script>
+<script src="assets/case.js?v=1797176472"></script>
+<script src="assets/portal.js?v=1797176472"></script>
 </body>
 </html>

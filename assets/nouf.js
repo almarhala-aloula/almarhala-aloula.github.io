@@ -8,102 +8,128 @@ var C=window.NOUF||{}, S=window.SITE, KB=window.KB||[], PRICING=window.PRICING||
 var AR=function(){return document.documentElement.lang!=="en"};
 var fmt=function(n){return Math.round(n).toLocaleString("en-US")};
 
-/* ---------- الشخصية: نوف ثلاثية الأبعاد (Magnific) ---------- */
+/* ---------- الشخصية: نوف — محرّك حركة حيّ ---------- */
 var IMG="img/nouf/";
-var POSES=["present","wave","think"];
-var el=document.createElement("div"); el.id="nouf"; el.setAttribute("role","button"); el.setAttribute("aria-label","نوف — المستشارة الذكية"); el.className="p-wave";
-el.innerHTML='<div class="n-rig"><div class="n-body">'+
+var POSES=["present","wave","think","point","walk1","walk2"];
+var el=document.createElement("div"); el.id="nouf"; el.setAttribute("role","button"); el.setAttribute("aria-label","نوف — المستشارة الذكية"); el.className="p-present";
+el.innerHTML='<div class="n-pos"><div class="n-flip"><div class="n-rig"><div class="n-body">'+
   POSES.map(function(p){return '<img class="n-pose n-'+p+'" src="'+IMG+p+'.webp" alt="" draggable="false">';}).join("")+
-  '<div class="n-sit"><img class="n-leg l" src="'+IMG+'boot.webp" alt=""><img class="n-leg r" src="'+IMG+'boot.webp" alt=""><img class="n-sitb" src="'+IMG+'sit_body.webp" alt="" draggable="false"></div>'+
-  '<i class="n-blink"></i></div></div><div class="shadow"></div><div class="n-badge">1</div><div class="n-bubble" id="nBub"></div>';
+  '<img class="n-blink" src="'+IMG+'blink.webp" alt="" draggable="false"></div></div></div><div class="shadow"></div></div><div class="n-badge">1</div><div class="n-bubble" id="nBub"></div>';
 document.body.appendChild(el);
-var rig=el.querySelector(".n-rig");
+var rig=el.querySelector(".n-rig"), flip=el.querySelector(".n-flip");
+var hl=document.createElement("div"); hl.id="nHL"; document.body.appendChild(hl);
+var MOB=function(){return innerWidth<760;};
+var W=function(){return el.offsetWidth;}, H=function(){return el.offsetHeight;};
 
-var bubT,poseT;
-function pose(p,ms){ el.classList.remove("p-present","p-wave","p-think","p-sit"); el.classList.add("p-"+p); clearTimeout(poseT); if(ms) poseT=setTimeout(function(){ pose(perched?"sit":"present"); },ms); }
-function say(html,ms){ $("#nBub").innerHTML=html; el.classList.add("talk"); clearTimeout(bubT); bubT=setTimeout(function(){el.classList.remove("talk");},ms||5200); }
-function hop(){ el.classList.remove("hop"); void el.offsetWidth; el.classList.add("hop"); }
+var bubT,poseT,cur="present";
+function pose(p,ms){ if(walking&&p!=="walk1"&&p!=="walk2") return; el.classList.remove("p-"+cur); cur=p; el.classList.add("p-"+p); clearTimeout(poseT); if(ms) poseT=setTimeout(function(){ pose("present"); },ms); }
+function say(html,ms){ $("#nBub").innerHTML=html; el.classList.add("talk"); placeBubble(); clearTimeout(bubT); bubT=setTimeout(function(){el.classList.remove("talk");},ms||5200); }
+function face(dir){ flip.style.transform=dir>0?"scaleX(-1)":"none"; } // الصور تنظر لليسار؛ dir>0 = يمين
+function placeBubble(){ var b=$("#nBub"), x=pos.x; b.classList.toggle("lft", x+W()/2 < innerWidth/2); b.classList.toggle("below", pos.y<210); }
 
-/* تتبع الماوس/اللمس: تلتفت نحو المؤشر (ميلان ثلاثي الأبعاد) */
+/* موضع نوف على الشاشة (fixed) */
+var pos={x:0,y:0};
+function home(){ var m=MOB(), ltr=document.documentElement.dir==="ltr"; if(m) return { x: ltr?8:innerWidth-W()-8, y: innerHeight-H()-86 }; return { x: ltr? innerWidth-W()-22 : 22, y: innerHeight-H()-150 }; }
+function setPos(x,y){ pos.x=x; pos.y=y; el.style.transform="translate3d("+x.toFixed(1)+"px,"+y.toFixed(1)+"px,0)"; }
+
+/* المشي: تبديل خطوتين + اهتزاز طبيعي */
+var walking=false, walkRaf=0;
+function walkTo(x,y,cb){
+  cancelAnimationFrame(walkRaf); x=Math.max(6,Math.min(innerWidth-W()-6,x)); y=Math.max(70,Math.min(innerHeight-H()-6,y));
+  var x0=pos.x,y0=pos.y,dx=x-x0,dy=y-y0,dist=Math.hypot(dx,dy); if(dist<6){ if(cb)cb(); return; }
+  var dur=Math.max(500,dist/ (MOB()?260:300)*1000), t0=performance.now(); walking=true; el.classList.add("walking"); face(dx>0?1:-1);
+  (function step(t){ var k=Math.min(1,(t-t0)/dur), e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+    setPos(x0+dx*e,y0+dy*e); if(el.classList.contains("talk")) placeBubble(); var ph=Math.floor((t-t0)/170)%2; var w=ph?"walk2":"walk1"; if(cur!==w){ el.classList.remove("p-"+cur); cur=w; el.classList.add("p-"+w); }
+    rig.style.setProperty("--bob",(Math.abs(Math.sin((t-t0)/170*Math.PI))*-5).toFixed(1)+"px");
+    if(k<1) walkRaf=requestAnimationFrame(step); else { walking=false; el.classList.remove("walking"); rig.style.setProperty("--bob","0px"); el.classList.remove("p-"+cur); cur="present"; el.classList.add("p-present"); face(x+W()/2<innerWidth/2?1:-1); if(cb) cb(); } })(t0);
+}
+
+/* الرمش: عشوائي وطبيعي (مزدوج أحياناً) */
+(function blinkLoop(){ setTimeout(function(){ el.classList.add("blink"); setTimeout(function(){ el.classList.remove("blink");
+  if(Math.random()<.25) setTimeout(function(){ el.classList.add("blink"); setTimeout(function(){el.classList.remove("blink");},120); },180); },130); blinkLoop(); }, 2200+Math.random()*3500); })();
+
+/* تلتفت نحو المؤشر/اللمس (ميلان خفيف) */
 var tx=0,ty=0,cx=0,cy=0;
-function look(x,y){ var r=el.getBoundingClientRect(), mx=r.left+r.width/2, my=r.top+r.height*.3;
-  tx=Math.max(-1,Math.min(1,(x-mx)/500)); ty=Math.max(-1,Math.min(1,(y-my)/400)); }
+function look(x,y){ var mx=pos.x+W()/2, my=pos.y+H()*.25; tx=Math.max(-1,Math.min(1,(x-mx)/500)); ty=Math.max(-1,Math.min(1,(y-my)/400)); }
 addEventListener("pointermove",function(e){ look(e.clientX,e.clientY); },{passive:true});
 addEventListener("touchstart",function(e){ var t=e.touches[0]; if(t) look(t.clientX,t.clientY); },{passive:true});
-(function anim(){ cx+=(tx-cx)*.08; cy+=(ty-cy)*.08;
-  rig.style.transform="rotateY("+(cx*22).toFixed(2)+"deg) rotateX("+(-cy*8).toFixed(2)+"deg) translateX("+(cx*4).toFixed(1)+"px)";
-  requestAnimationFrame(anim); })();
+(function anim(){ cx+=(tx-cx)*.08; cy+=(ty-cy)*.08; rig.style.transform="rotateY("+(cx*16).toFixed(2)+"deg) rotateX("+(-cy*6).toFixed(2)+"deg)"; requestAnimationFrame(anim); })();
 
-/* تجلس على حافة الأقسام وتحرّك رجليها */
-var perched=null, PERCH=["services","villa3d","projects","team","quote"];
-var PT={services:"#svGrid",villa3d:"#v3d",projects:"#pGrid",team:"#teamGrid",quote:"#wiz"};
-function perchOn(sec){
-  if(chatOpen||innerWidth<760) return;
-  var tg=document.querySelector(PT[sec.id])||sec, r=tg.getBoundingClientRect();
-  if(r.top<70||r.top>innerHeight*.8) return;
-  perched=tg; el.classList.add("perched"); pose("sit"); hop();
-  var ltr=document.documentElement.dir==="ltr", w=el.offsetWidth, h=el.offsetHeight;
-  el.style.top=(r.top+scrollY-h*.56)+"px";
-  el.style.left=(ltr? r.right-w-30 : r.left+30)+"px";
+/* تمشي للعنوان وتؤشر عليه وتمرّر قلم التظليل كلمة كلمة */
+function wordRects(node){ var out=[], tw=document.createTreeWalker(node,NodeFilter.SHOW_TEXT,null), t;
+  while((t=tw.nextNode())){ var re=/\S+/g, m; while((m=re.exec(t.data))){ var r=document.createRange(); r.setStart(t,m.index); r.setEnd(t,m.index+m[0].length); var b=r.getBoundingClientRect(); if(b.width>2) out.push(b); } }
+  if(document.documentElement.dir!=="ltr") out.sort(function(a,b){return (Math.round(a.top/10)-Math.round(b.top/10))||(b.left-a.left);}); return out; }
+var hlT=[], atTarget=null, arriveY=0;
+function clearHL(){ hlT.forEach(clearTimeout); hlT=[]; hl.classList.remove("on"); }
+function tour(target,tip){
+  if(chatOpen||MOB()||walking) return; var words=wordRects(target); if(!words.length) return;
+  var first=words[0], line=words.filter(function(w){return Math.abs(w.top-first.top)<8;}), rtl=document.documentElement.dir!=="ltr";
+  var endW=rtl?line[line.length-1]:line[line.length-1], tipY=first.top+first.height/2;
+  var gx, side; // نقف عند نهاية السطر الأول ونؤشر عليه
+  if(rtl){ gx=endW.left-W()*.86-6; side=1; if(gx<8){ gx=line[0].right-W()*.18; side=-1; } }
+  else { gx=endW.right-W()*.18; side=-1; if(gx+W()>innerWidth-8){ gx=line[0].left-W()*.82; side=1; } }
+  var gy=tipY-H()*.24; clearHL();
+  walkTo(gx,gy,function(){ atTarget=target; arriveY=scrollY; face(side); pose("point");
+    say(tip,5600);
+    words.slice(0,9).forEach(function(w,i){ hlT.push(setTimeout(function(){ var r=wordRects(target)[i]; if(!r) return; hl.style.cssText="left:"+(r.left-4)+"px;top:"+(r.top+r.height*.62)+"px;width:"+(r.width+8)+"px;height:"+(r.height*.34)+"px"; hl.classList.add("on"); },250+i*330)); });
+    hlT.push(setTimeout(function(){ clearHL(); pose("present"); },250+Math.min(9,words.length)*330+1800));
+  });
 }
-function unperch(){ if(!perched) return; perched=null; el.classList.remove("perched"); el.style.top=""; el.style.left=""; pose("present"); hop(); }
-addEventListener("scroll",function(){ if(perched){ var r=perched.getBoundingClientRect(); if(r.top<-40||r.top>innerHeight-60) unperch(); } },{passive:true});
-addEventListener("resize",unperch);
+function goHome(){ clearHL(); atTarget=null; var h=home(); walkTo(h.x,h.y); }
+addEventListener("scroll",function(){ if(atTarget && Math.abs(scrollY-arriveY)>140) goHome(); },{passive:true});
+addEventListener("resize",function(){ if(!walking){ var h=home(); setPos(h.x,h.y); } });
 
 /* تعليقات حسب القسم */
 var TIPS={
+  about:["<b>منذ 1442هـ</b> وإحنا نشتغل بثقة عملائنا 🤝","Building trust since 1442 AH 🤝"],
   services:["اضغط على أي <b>خدمة</b> وأشرح لك تفاصيلها 👇","Tap any <b>service</b> for details 👇"],
   journey:["هذي رحلتك معنا.. <b>من الأرض للمفتاح</b> 🗝️","Your journey: <b>land to keys</b> 🗝️"],
   feature:["اسحب الفاصل وشوف <b>المخطط يتحول لواقع</b> ✨","Drag the divider ✨"],
-  villa3d:["جرّب تغيّر <b>لون الرواشين</b> 😍 وشغّل وضع الليل 🌙<br>وبالجوال حرّك جهازك!","Change the <b>rawashin colour</b> and try night mode 🌙"],
   projects:["مشاريعنا هنا! اضغط أي صورة 😍 <br>تبغى أعرف <b>وش تقدر تبني في أرضك</b>؟","Our projects! Want to know <b>what you can build</b>?"],
+  portal:["عندك مشروع معنا؟ <b>تابعه من هنا</b> خطوة بخطوة 📍","Already a client? <b>Track your project</b> here 📍"],
   team:["هذا فريقنا.. ناس تعرف شغلها 💪","Meet the team 💪"],
   quote:["عندنا ميزة مختلفة: <b>أنت تحدد السعر</b> 😉 كلمني","Here, <b>you name the price</b> 😉"],
   contact:["وإذا تبغى مهندس على طول، أوصلك له 📞","Need an engineer now? I'll connect you 📞"]
 };
 var seen={};
 var obs=new IntersectionObserver(function(es){es.forEach(function(e){
-  if(!e.isIntersecting||chatOpen) return; var id=e.target.id; if(seen[id]) return; seen[id]=1;
-  var t=TIPS[id]; if(!t) return;
-  if(PERCH.indexOf(id)>-1) setTimeout(function(){ perchOn(e.target); say(t[AR()?0:1],6000); },500);
-  else { unperch(); hop(); pose("present",2600); say(t[AR()?0:1]); }
-});},{threshold:.3});
+  if(!e.isIntersecting||chatOpen) return; var id=e.target.id; if(seen[id]) return; var t=TIPS[id]; if(!t) return;
+  var h=e.target.querySelector(".h2,h2"); seen[id]=1;
+  setTimeout(function(){ if(MOB()||!h){ pose("point",2600); face(-1); say(t[AR()?0:1]); } else tour(h,t[AR()?0:1]); },450);
+});},{threshold:.35});
 Object.keys(TIPS).forEach(function(id){var s=document.getElementById(id); if(s) obs.observe(s);});
 
 /* كلام مختلف حسب العنصر الذي يمرّ عليه الماوس أو يلمسه الإصبع */
 var HOVER=[
   [".sv","think",["هذي خدمة مهمة 👌 اضغطها وأشرح لك <b>المدة والمتطلبات</b>","Tap it for <b>timeline & requirements</b>"]],
-  [".pc","wave",["مشروع جميل صح؟ 😍 <b>نسوي لك مثله</b> على أرضك","Beautiful, right? We can do <b>yours</b>"]],
-  [".sector","present",["نصمم كل الأنواع: <b>فلل، مجمعات، تجاري، حكومي</b>","Villas, complexes, commercial, government"]],
-  ["[data-wood]","wave",["لون الرواشين يغيّر روح الواجهة كلها ✨","Rawashin colour changes everything ✨"]],
-  ["[data-style]","think",["التقليدي فيه <b>شرفات ورواشين كاملة</b>، والمعاصر خطوط أبسط 👌","Traditional = full rawashin; contemporary = cleaner lines"]],
-  ["[data-time=night]","wave",["شوف <b>إنارة الواجهة</b> بالليل 🌙 تجنن","See the <b>night lighting</b> 🌙"]],
-  ["[data-act=share]","present",["أرسلها لأهلك <b>يصوّتون</b> على اللون 👨‍👩‍👧","Send it to family to <b>vote</b> 👨‍👩‍👧"]],
-  ["[data-act=walk]","wave",["ادخل <b>تمشّى</b> في الفناء 🚶‍♀️","Take a <b>walk</b> in the yard 🚶‍♀️"]],
+  [".pc","point",["مشروع جميل صح؟ 😍 <b>نسوي لك مثله</b> على أرضك","Beautiful, right? We can do <b>yours</b>"]],
+  [".sector","point",["نصمم كل الأنواع: <b>فلل، مجمعات، تجاري، حكومي</b>","Villas, complexes, commercial, government"]],
+  [".stat,.cnt-n,[data-count]","wave",["أرقام حقيقية من شغلنا 📈","Real numbers from our work 📈"]],
   [".cred,.trust-c,#trust .chip","present",["أرقامنا رسمية وموثقة ✅ تقدر تتحقق منها","Official, verifiable licences ✅"]],
   ["#quote .btn,.btn.mag","wave",["خطوة وحدة وتوصلك <b>عرض سعر</b> 🚀","One step to your <b>quote</b> 🚀"]],
+  ["#portal input,#portal .btn","point",["اكتب رقم مشروعك والرمز اللي وصلك من المكتب 🔐","Enter your project number and code 🔐"]],
   [".fab a,[href*='wa.me']","present",["واتساب المكتب، يردون بسرعة 💬","Office WhatsApp, quick replies 💬"]],
   [".tm","present",["فريق هندسي متكامل 💪","A full engineering team 💪"]]
 ];
 var lastHover=null,hovT=0;
 function onHover(t){
-  if(chatOpen||!t||!t.closest) return;
+  if(chatOpen||walking||!t||!t.closest) return;
   for(var i=0;i<HOVER.length;i++){ var m=t.closest(HOVER[i][0]); if(m){ if(m===lastHover||Date.now()-hovT<900) return; lastHover=m; hovT=Date.now();
-    pose(perched&&HOVER[i][1]!=="wave"?"sit":HOVER[i][1],3200); say(HOVER[i][2][AR()?0:1],3800); return; } }
+    var r=m.getBoundingClientRect(); face(r.left+r.width/2>pos.x+W()/2?1:-1);
+    pose(HOVER[i][1],3200); say(HOVER[i][2][AR()?0:1],3800); return; } }
 }
 document.addEventListener("mouseover",function(e){ onHover(e.target); });
 document.addEventListener("touchstart",function(e){ onHover(e.target); },{passive:true});
 
-/* لمس نوف نفسها */
-var pokes=0;
-el.addEventListener("mouseenter",function(){ if(!chatOpen){ pose(perched?"sit":"wave",2200); if(!el.classList.contains("talk")) say(AR()?"هلا! 👋 اضغط علي وأساعدك":"Hi! 👋 Click me",2400);} });
+el.addEventListener("mouseenter",function(){ if(!chatOpen&&!walking){ pose("wave",2200); if(!el.classList.contains("talk")) say(AR()?"هلا! 👋 اضغط علي وأساعدك":"Hi! 👋 Click me",2400);} });
 
-// دخول بعد التحميل
+// دخول: تمشي من طرف الشاشة لمكانها
+(function(){ var h=home(); setPos(document.documentElement.dir==="ltr"?-W():innerWidth+10,h.y); })();
 setTimeout(function(){
-  el.classList.add("enter"); pose("wave",5000);
-  say(AR()?"أهلاً وسهلاً 👋 أنا <b>نوف</b>، مهندستك الذكية في المرحلة الأولى.<br>اسألني عن رخصتك، أرضك، أو التكلفة!":"Hi 👋 I'm <b>Nouf</b>, your smart consultant. Ask me anything!",7000);
-},3200);
-setInterval(function(){ if(!chatOpen && !el.classList.contains("talk") && Math.random()<.5) pose(perched?"sit":(Math.random()<.5?"think":"wave"),2200); },9000);
+  el.classList.add("enter"); var h=home(); walkTo(h.x,h.y,function(){ pose("wave",4200);
+  say(AR()?"أهلاً وسهلاً 👋 أنا <b>نوف</b>، مهندستك الذكية في المرحلة الأولى.<br>اسألني عن رخصتك، أرضك، أو التكلفة!":"Hi 👋 I'm <b>Nouf</b>, your smart consultant. Ask me anything!",7000); });
+},2600);
+setInterval(function(){ if(!chatOpen && !walking && !atTarget && !el.classList.contains("talk") && Math.random()<.5) pose(Math.random()<.5?"think":"wave",2200); },9000);
 el.addEventListener("click",openChat);
 
 /* ---------- الصوت: نطق نوف + مؤثرات النقر ---------- */
@@ -113,25 +139,18 @@ function tone(f,d,v,type){ if(!SOUND) return; try{ AC=AC||new (window.AudioConte
 function sfxClick(){ tone(880,.12,.045); setTimeout(function(){tone(1320,.1,.025);},35); }
 function sfxMsg(){ tone(660,.16,.04); setTimeout(function(){tone(990,.2,.035);},90); }
 document.addEventListener("click",function(e){ if(e.target.closest("button,a,.sv,.pc,.sector,#nouf")) sfxClick(); },true);
-var VOICE=null;
-function pickVoice(){ var vs=(window.speechSynthesis&&speechSynthesis.getVoices())||[];
-  VOICE=vs.filter(function(v){return /ar-SA/i.test(v.lang)&&/Zariyah|Natural|Online/i.test(v.name);})[0]||vs.filter(function(v){return /ar-SA/i.test(v.lang);})[0]||vs.filter(function(v){return /^ar/i.test(v.lang);})[0]||null; }
-if(window.speechSynthesis){ pickVoice(); speechSynthesis.onvoiceschanged=pickVoice; }
-function speak(html){ if(!SOUND||!window.speechSynthesis||!VOICE) return;
-  var t=html.replace(/<[^>]+>/g," ").replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/gu,"").replace(/\s+/g," ").trim(); if(!t) return;
-  t=t.split(/(?<=[.!؟?])\s/).slice(0,2).join(" ");
-  try{ speechSynthesis.cancel(); var u=new SpeechSynthesisUtterance(t); u.voice=VOICE; u.lang=VOICE.lang; u.rate=1.02; u.pitch=1.08; speechSynthesis.speak(u);}catch(e){} }
+function speak(){} // الصوت الناطق أُلغي مبدئياً — الشات نصي مع مؤثرات نقر فقط
 
 /* ---------- لوحة المحادثة ---------- */
 var chat=document.createElement("div"); chat.id="nchat"; chat.setAttribute("role","dialog");
 var AVA='<img src="'+IMG+'face.webp" alt="نوف">';
-chat.innerHTML='<div class="nc-h"><div class="nc-av">'+AVA+'</div><div><b>نوف · مهندستك الذكية</b><small>متصلة الآن · ترد فوراً</small></div><button class="nc-snd" aria-label="الصوت" title="صوت نوف">🔊</button><button class="nc-x" aria-label="إغلاق">✕</button></div>'+
+chat.innerHTML='<div class="nc-h"><div class="nc-av">'+AVA+'</div><div><b>نوف · مهندستك الذكية</b><small>متصلة الآن · ترد فوراً</small></div><button class="nc-snd" aria-label="الصوت" title="مؤثرات الصوت">🔊</button><button class="nc-x" aria-label="إغلاق">✕</button></div>'+
  '<div class="nc-body" id="ncb"></div><div class="nc-note">نوف مساعدة ذكاء اصطناعي — إجاباتها استشارة أولية غير ملزمة، ويؤكدها مهندس المكتب.</div>'+
  '<form class="nc-in" id="ncf"><input id="nci" placeholder="اكتب سؤالك هنا…" autocomplete="off"><button aria-label="إرسال">➤</button></form>';
 document.body.appendChild(chat);
 var body=$("#ncb"), chatOpen=false, started=false, LOG=[];
 var sb=chat.querySelector(".nc-snd"); sb.textContent=SOUND?"🔊":"🔇";
-sb.onclick=function(){ SOUND=!SOUND; sb.textContent=SOUND?"🔊":"🔇"; try{localStorage.setItem("nouf_snd",SOUND?"1":"0");}catch(e){} if(!SOUND&&window.speechSynthesis) speechSynthesis.cancel(); };
+sb.onclick=function(){ SOUND=!SOUND; sb.textContent=SOUND?"🔊":"🔇"; try{localStorage.setItem("nouf_snd",SOUND?"1":"0");}catch(e){} };
 chat.querySelector(".nc-x").onclick=function(){chat.classList.remove("open");chatOpen=false;el.style.visibility="visible";};
 function openChat(){
   chat.classList.add("open"); chatOpen=true; el.classList.add("opened"); el.classList.remove("talk"); el.style.visibility="hidden";

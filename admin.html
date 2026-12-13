@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>إدارة مشاريع العملاء — المرحلة الأولى</title>
+<style>
+@font-face{font-family:P;src:url(assets/fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2)}
+@font-face{font-family:P;font-weight:700;src:url(assets/fonts/ibm-plex-sans-arabic-arabic-700-normal.woff2)}
+:root{--o:#F07F2C;--ink:#0e0f11;--sand:#f4efe7;--line:#e4dccf}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.6 P,system-ui,sans-serif;background:var(--sand);color:var(--ink)}
+header{background:var(--ink);color:#fff;padding:18px 5vw;display:flex;align-items:center;gap:14px}
+header img{height:34px}header b{font-size:1.1rem}header small{color:#aaa;display:block}
+main{max-width:1040px;margin:0 auto;padding:24px 16px 80px}
+.card{background:#fff;border-radius:18px;padding:20px;margin-bottom:18px;box-shadow:0 10px 30px -20px rgba(0,0,0,.3)}
+h2{font-size:1.15rem;margin:0 0 12px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+label{display:grid;gap:4px;font-size:.82rem;color:#6f685e}
+input,select,textarea{font:inherit;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fcfaf7;outline:none;min-height:44px}
+input:focus,select:focus,textarea:focus{border-color:var(--o)}
+textarea{min-height:70px}
+.btn{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px;border-radius:40px;border:0;background:var(--o);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.btn.l{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.row{display:grid;grid-template-columns:1fr 150px 130px 1fr 40px;gap:8px;align-items:center;margin-bottom:8px}
+.row2{display:grid;grid-template-columns:130px 1fr 40px;gap:8px;margin-bottom:8px}
+.row3{display:grid;grid-template-columns:1fr 1fr 40px;gap:8px;margin-bottom:8px}
+.x{background:#fff;border:1.5px solid var(--line);border-radius:10px;height:44px;cursor:pointer}
+pre{white-space:pre-wrap;word-break:break-all;background:#0e0f11;color:#d6f5d0;padding:14px;border-radius:12px;max-height:260px;overflow:auto;font-size:12px;direction:ltr;text-align:left}
+.note{background:#fff6ec;border:1px solid #f6d3b2;border-radius:12px;padding:12px 14px;font-size:.88rem}
+ol.steps{margin:0;padding-inline-start:20px}
+@media(max-width:700px){.row{grid-template-columns:1fr 1fr}.row input:last-of-type{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<header><img src="assets/logo.svg" alt=""><div><b>إدارة مشاريع العملاء</b><small>صفحة داخلية لموظفي المكتب — غير مرتبطة بالموقع العام</small></div></header>
+<main>
+<div class="card note">
+  <b>كيف تعمل؟</b> كل مشروع يُشفَّر برقم المشروع + رمز دخول تعطيه للعميل. البيانات تُحفظ في ملف <code>data/portal.json</code> داخل مستودع الموقع على GitHub، ولا يستطيع أحد قراءتها بدون الرمز.
+  <ol class="steps"><li>عبّئ بيانات المشروع واضغط «تجهيز التحديث».</li><li>اضغط «نسخ الملف كاملاً».</li><li>اضغط «فتح الملف في GitHub للتعديل»، الصق المحتوى مكان القديم، ثم <b>Commit changes</b>. يظهر للعميل خلال دقيقة.</li></ol>
+</div>
+
+<div class="card">
+  <h2>فتح مشروع موجود للتعديل</h2>
+  <div class="g"><label>رقم المشروع<input id="oNo" placeholder="FP-2026-014"></label><label>رمز الدخول<input id="oCode"></label><div style="align-self:end"><button class="btn l" id="oBtn">فتح وتعبئة النموذج</button></div></div>
+  <p id="oMsg"></p>
+</div>
+
+<div class="card">
+  <h2>بيانات المشروع</h2>
+  <div class="g">
+    <label>رقم المشروع *<input id="no" placeholder="FP-2026-015"></label>
+    <label>رمز الدخول للعميل *<input id="code" placeholder="4 أرقام أو أكثر"></label>
+    <label>اسم المشروع *<input id="title" placeholder="فيلا سكنية — دوران وملحق"></label>
+    <label>اسم العميل<input id="client"></label>
+    <label>الموقع<input id="loc" placeholder="حي ...، جدة"></label>
+    <label>مهندس المشروع<input id="eng"></label>
+    <label>واتساب المهندس<input id="engWa" placeholder="9665xxxxxxxx"></label>
+    <label>الخطوة القادمة<input id="next"></label>
+  </div>
+</div>
+
+<div class="card"><h2>المراحل</h2><div id="stages"></div><button class="btn l" data-add="stage">+ مرحلة</button> <button class="btn l" id="tpl">تعبئة المراحل الافتراضية</button></div>
+<div class="card"><h2>التحديثات (الأحدث أولاً)</h2><div id="updates"></div><button class="btn l" data-add="update">+ تحديث</button></div>
+<div class="card"><h2>الملفات (روابط)</h2><div id="files"></div><button class="btn l" data-add="file">+ ملف</button></div>
+<div class="card"><h2>الدفعات</h2><div id="pays"></div><button class="btn l" data-add="pay">+ دفعة</button></div>
+
+<div class="card">
+  <button class="btn" id="build">تجهيز التحديث</button>
+  <p id="bMsg"></p>
+  <pre id="outFile" hidden></pre>
+  <div id="acts" hidden><button class="btn" id="copy">نسخ الملف كاملاً</button> <a class="btn l" href="https://github.com/almarhala-aloula/almarhala-aloula.github.io/edit/main/data/portal.json" target="_blank" rel="noopener">فتح الملف في GitHub للتعديل</a></div>
+</div>
+</main>
+<script>
+{
+const $=s=>document.querySelector(s), enc=new TextEncoder(), dec=new TextDecoder();
+const norm=s=>String(s||"").trim().toUpperCase().replace(/\s+/g,"").replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d));
+const b64=a=>btoa(String.fromCharCode(...new Uint8Array(a))), unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");
+const ITER=150000;
+const DEF=["توقيع العقد واستلام المستندات","الرفع المساحي وتقرير التربة","التصميم المبدئي والمقترحات","اعتماد العميل للتصميم","المخططات التنفيذية (معماري، إنشائي، كهرباء، صحي، تكييف)","ملف الهوية العمرانية والواجهات","الرفع على بلدي ومنصة معتمد","إصدار رخصة البناء","الإشراف الهندسي على التنفيذ","شهادة إتمام البناء"];
+const ROWS={
+  stage:{box:"#stages",cls:"row",html:v=>`<input placeholder="اسم المرحلة" value="${v.n||""}"><select>${[["done","مكتملة"],["now","جارية الآن"],["hold","بانتظار العميل"],["wait","قادمة"]].map(o=>`<option value="${o[0]}" ${v.st===o[0]?"selected":""}>${o[1]}</option>`).join("")}</select><input placeholder="التاريخ" value="${v.d||""}"><input placeholder="ملاحظة" value="${v.note||""}">`},
+  update:{box:"#updates",cls:"row2",html:v=>`<input placeholder="التاريخ" value="${v.d||""}"><input placeholder="نص التحديث" value="${v.t||""}">`},
+  file:{box:"#files",cls:"row3",html:v=>`<input placeholder="اسم الملف" value="${v.n||""}"><input placeholder="الرابط (Google Drive مثلاً)" value="${v.u||""}" dir="ltr">`},
+  pay:{box:"#pays",cls:"row3",html:v=>`<input placeholder="الدفعة" value="${v.n||""}"><select><option value="0">مستحقة</option><option value="1" ${v.ok?"selected":""}>مسددة</option></select>`}
+};
+const q=s=>String(s).replace(/"/g,"&quot;");
+function add(type,v={}){ const r=document.createElement("div"); r.className=ROWS[type].cls; r.dataset.t=type; const vv={}; for(const k in v) vv[k]=typeof v[k]==="string"?q(v[k]):v[k]; r.innerHTML=ROWS[type].html(vv)+'<button class="x" title="حذف">✕</button>'; r.querySelector(".x").onclick=()=>r.remove(); $(ROWS[type].box).appendChild(r); }
+document.querySelectorAll("[data-add]").forEach(b=>b.onclick=()=>add(b.dataset.add));
+$("#tpl").onclick=()=>{ $("#stages").innerHTML=""; DEF.forEach((n,i)=>add("stage",{n,st:i?"wait":"now"})); };
+function collect(){ const vals=t=>[...document.querySelectorAll(`[data-t=${t}]`)].map(r=>[...r.querySelectorAll("input,select")].map(i=>i.value.trim()));
+  return {no:norm($("#no").value),title:$("#title").value.trim(),client:$("#client").value.trim(),loc:$("#loc").value.trim(),eng:$("#eng").value.trim(),engWa:$("#engWa").value.trim(),next:$("#next").value.trim(),
+    stages:vals("stage").filter(r=>r[0]).map(r=>({n:r[0],st:r[1],d:r[2],note:r[3]})),updates:vals("update").filter(r=>r[1]).map(r=>({d:r[0],t:r[1]})),
+    files:vals("file").filter(r=>r[0]&&r[1]).map(r=>({n:r[0],u:r[1]})),pay:vals("pay").filter(r=>r[0]).map(r=>({n:r[0],ok:r[1]==="1"}))}; }
+function fill(p){ for(const k of ["no","title","client","loc","eng","engWa","next"]) $("#"+k).value=p[k]||""; ["#stages","#updates","#files","#pays"].forEach(s=>$(s).innerHTML="");
+  (p.stages||[]).forEach(v=>add("stage",v)); (p.updates||[]).forEach(v=>add("update",v)); (p.files||[]).forEach(v=>add("file",v)); (p.pay||[]).forEach(v=>add("pay",v)); }
+async function key(no,code,salt,use){ const k=await crypto.subtle.importKey("raw",enc.encode(no+":"+code),"PBKDF2",false,["deriveKey"]); return crypto.subtle.deriveKey({name:"PBKDF2",salt,iterations:ITER,hash:"SHA-256"},k,{name:"AES-GCM",length:256},false,[use]); }
+const id=async no=>hex(await crypto.subtle.digest("SHA-256",enc.encode("fp|"+no)));
+async function db(){ try{ return await (await fetch("data/portal.json?v="+Date.now())).json(); }catch(e){ return {v:1,iter:ITER,projects:{}}; } }
+$("#oBtn").onclick=async()=>{ const no=norm($("#oNo").value), code=norm($("#oCode").value); $("#oMsg").textContent="جاري الفتح…";
+  try{ const d=await db(), rec=d.projects[await id(no)]; if(!rec) throw 0; const k=await key(no,code,unb64(rec.s),"decrypt");
+    const p=JSON.parse(dec.decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:unb64(rec.iv)},k,unb64(rec.ct)))); fill(p); $("#code").value=code; $("#oMsg").textContent="تم فتح المشروع ✅ عدّل ثم اضغط «تجهيز التحديث»."; }
+  catch(e){ $("#oMsg").textContent="لم يُفتح: الرقم غير موجود أو الرمز غير صحيح."; } };
+$("#build").onclick=async()=>{ const p=collect(), code=norm($("#code").value); if(!p.no||!code||!p.title){ $("#bMsg").textContent="رقم المشروع ورمز الدخول واسم المشروع مطلوبة."; return; }
+  const salt=crypto.getRandomValues(new Uint8Array(16)), iv=crypto.getRandomValues(new Uint8Array(12)), k=await key(p.no,code,salt,"encrypt");
+  const ct=await crypto.subtle.encrypt({name:"AES-GCM",iv},k,enc.encode(JSON.stringify(p))); const d=await db(); d.iter=ITER; d.projects=d.projects||{};
+  const h=await id(p.no), isNew=!d.projects[h]; d.projects[h]={s:b64(salt),iv:b64(iv),ct:b64(ct)};
+  $("#outFile").textContent=JSON.stringify(d,null,1); $("#outFile").hidden=false; $("#acts").hidden=false;
+  $("#bMsg").textContent=(isNew?"مشروع جديد جاهز":"تحديث المشروع جاهز")+" — أعطِ العميل: رقم المشروع "+p.no+" ورمز الدخول "+code; };
+$("#copy").onclick=async()=>{ try{ await navigator.clipboard.writeText($("#outFile").textContent); $("#copy").textContent="تم النسخ ✓"; }catch(e){ $("#copy").textContent="انسخ يدوياً من المربع"; } };
+$("#tpl").click();
+}
+</script>
+</body>
+</html>

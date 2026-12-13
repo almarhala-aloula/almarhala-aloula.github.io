@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>المرحلة الأولى للاستشارات الهندسية | ALMARHALA ALOULA — جدة</title>
-<meta name="claude:search" content="Arabic website for an engineering consultancy in Jeddah, with services, project gallery, a smart assistant chat and an interactive 3D classical palace you can walk through and recolour. Visitors browse projects, estimate costs and request quotes. Dark and sand tones with orange accents; architecture firm site.">
+<meta name="claude:search" content="Arabic website for an engineering consultancy in Jeddah, with services, project gallery, a smart assistant chat and a cinematic palace story. Visitors browse projects, estimate costs and request quotes. Dark and sand tones with orange accents; architecture firm site.">
 <meta name="description" content="مكتب المرحلة الأولى للاستشارات الهندسية بجدة: تصميم معماري وداخلي، رخص البناء عبر بلدي، الإشراف الهندسي، شهادات الإشغال والامتثال، الأعمال المساحية وفرز الوحدات العقارية. مرخص من الهيئة السعودية للمهندسين.">
 <meta name="theme-color" content="#0e0f11">
 <meta property="og:title" content="المرحلة الأولى للاستشارات الهندسية — جدة">
@@ -41,8 +41,8 @@
     <a href="#about" data-i18n="n_about">من نحن</a>
     <a href="#services" data-i18n="n_services">خدماتنا</a>
     <a href="#journey" data-i18n="n_journey">رحلة مشروعك</a>
-    <a href="#villa3d" data-i18n="n_3d">جرّب 3D</a>
     <a href="#projects" data-i18n="n_projects">أعمالنا</a>
+    <a href="#portal" class="nav-pt">متابعة مشروعي</a>
     <a href="#team" data-i18n="n_team">فريقنا</a>
     <a href="#contact" data-i18n="n_contact">تواصل</a>
   </nav>
@@ -67,7 +67,15 @@
     <div class="hero-cta">
       <a href="#quote" class="btn mag" data-i18n="h_cta1">ابدأ مشروعك الآن</a>
       <a href="#projects" class="btn line mag" data-i18n="h_cta2">شاهد أعمالنا</a>
+      <a href="#portal" class="btn ghost mag">متابعة مشروعي</a>
     </div>
+    <div class="hero-badges"><span>✓ مرخّص من الهيئة السعودية للمهندسين</span><span>✓ معتمد على منصة بلدي</span><span>✓ مطابقة كود البناء السعودي</span></div>
+  </div>
+  <div class="hero-stats wrap" aria-label="أرقامنا">
+    <div><b data-count="65" data-plus>0</b><span>مشروع منجز</span></div>
+    <div><b data-count="470" data-plus>0</b><span>عميل وثق بنا</span></div>
+    <div><b data-count="16">0</b><span>خدمة هندسية</span></div>
+    <div><b data-count="100">0</b><span>% التزام بالأنظمة</span></div>
   </div>
   <div class="hero-foot wrap">
     <div class="hero-cap"><small data-i18n="h_now">المشروع المعروض</small><b id="heroCap"></b><span id="heroLoc"></span></div>
@@ -181,46 +189,10 @@
         <div><h3 data-i18n="st1">البوابة الكبرى</h3><p data-i18n="st1p">حديد مشغول بلمسات ذهبية، يفتح على ساحة حجرية ونافورة كلاسيكية.</p></div>
         <div><h3 data-i18n="st2">صالة الاستقبال</h3><p data-i18n="st2p">أعمدة كورنثية بارتفاع مزدوج، ثريات كريستال، ودرج رخامي إمبراطوري.</p></div>
         <div><h3 data-i18n="st3">المجلس</h3><p data-i18n="st3p">ضيافة سعودية بالعاجي والذهبي، ألواح منحوتة وإضاءة نهار ناعمة.</p></div>
-        <div><h3 data-i18n="st4">جماله في الليل</h3><p data-i18n="st4p">إنارة مدروسة تكشف كل تفصيلة منحوتة في الواجهة.</p><a href="#villa3d" class="btn mag" data-i18n="st_cta">ادخل القصر ثلاثي الأبعاد</a></div>
+        <div><h3 data-i18n="st4">جماله في الليل</h3><p data-i18n="st4p">إنارة مدروسة تكشف كل تفصيلة منحوتة في الواجهة.</p><a href="#quote" class="btn mag" data-i18n="st_cta">ابدأ تصميم مشروعك</a></div>
       </div>
       <div class="st-dots"><i class="on"></i><i></i><i></i><i></i><i></i></div>
     </div>
-  </div>
-</section>
-
-<!-- ============ 3D HEJAZI VILLA ============ -->
-<section id="villa3d" class="sec">
-  <div class="wrap">
-    <div class="sec-head row">
-      <div>
-        <p class="eyebrow" data-i18n="v_eye">جرّبها بنفسك · ثلاثي الأبعاد</p>
-        <h2 class="h2 split" data-i18n="v_h">ادخل القصر… وصمّمه على ذوقك</h2>
-      </div>
-      <p class="sec-p" data-i18n="v_p">تجوّل من البوابة إلى صالة الاستقبال، غيّر لون الحجر والتفاصيل ووقت اليوم، وفي الجوال حرّك جهازك. ثم شارك اختيارك مع العائلة ليصوّتوا.</p>
-    </div>
-    <div id="v3d">
-      <canvas aria-label="نموذج قصر ثلاثي الأبعاد"></canvas>
-      <div class="v3-load"><i></i><span data-i18n="v_load">جاري تجهيز القصر…</span></div>
-      <span class="v3-tag">الطراز الحجازي التقليدي</span>
-      <div class="v3-ui">
-        <div class="v3-g"><small data-i18n="v_md">المشروع</small><button data-model="palace" data-i18n="v_m1">القصر</button><button data-model="hejazi" data-i18n="v_m2">فيلا حجازية</button></div>
-        <div class="v3-g v3-style"><small data-i18n="v_st">الطراز</small>
-          <button data-style="trad" data-i18n="v_s1">تقليدي</button><button data-style="tran" data-i18n="v_s2">انتقالي</button><button data-style="mod" data-i18n="v_s3">معاصر</button></div>
-        <div class="v3-g"><small data-i18n="v_wl">الواجهة</small>
-          <button class="sw" data-wall="#f3efe6" title="أبيض لؤلؤي" style="--c:#f3efe6"></button><button class="sw" data-wall="#e6d3b0" title="رملي حجازي" style="--c:#e6d3b0"></button><button class="sw" data-wall="#d9c2a0" title="حجر منقبي" style="--c:#d9c2a0"></button><button class="sw" data-wall="#dcd8d0" title="رمادي حجري" style="--c:#dcd8d0"></button></div>
-        <div class="v3-g"><small data-i18n="v_wd">الخشب</small>
-          <button class="sw" data-wood="#8a5a35" title="خشب طبيعي" style="--c:#8a5a35"></button><button class="sw" data-wood="#4a2e1c" title="بني داكن" style="--c:#4a2e1c"></button><button class="sw" data-wood="#2f5d50" title="أخضر حجازي" style="--c:#2f5d50"></button><button class="sw" data-wood="#2e5a7a" title="أزرق تراثي" style="--c:#2e5a7a"></button><button class="sw" data-wood="#efeae0" title="أبيض" style="--c:#efeae0"></button></div>
-        <div class="v3-g"><small data-i18n="v_tm">الوقت</small>
-          <button data-time="day">☀️</button><button data-time="sunset">🌇</button><button data-time="night">🌙</button></div>
-        <div class="v3-g v3-acts">
-          <button data-act="rotate" title="دوران">⟳</button><button data-act="walk" title="تجوّل">🚶</button><button data-act="inside" title="ادخل المجلس" data-i18n="v_in">🛋️ ادخل</button><button data-act="gyro" title="الجيروسكوب">📱</button><button data-act="full" title="ملء الشاشة">⛶</button>
-          <button data-act="share" class="v3-sh" data-i18n="v_sh">👨‍👩‍👧 شارك العائلة</button><button data-act="order" class="v3-or" data-i18n="v_or">اطلب هذا التصميم</button></div>
-      </div>
-      <div class="v3-pad"><button data-mv="1">▲</button><button data-mv="-1">▼</button></div>
-      <div class="v3-toast"></div>
-      <p class="v3-hint" data-i18n="v_hint">اسحب للدوران · قرّب بالعجلة أو بإصبعين</p>
-    </div>
-    <p class="v3-note" data-i18n="v_note">نموذج توضيحي مستوحى من موجّهات العمارة الحجازية — التصميم الفعلي يُعدّ لأرضك ويُعتمد من الأمانة.</p>
   </div>
 </section>
 
@@ -242,6 +214,30 @@
       </div>
     </div>
     <div class="p-grid" id="pGrid"></div>
+  </div>
+</section>
+
+
+<!-- ============ CLIENT PORTAL ============ -->
+<section id="portal" class="sec dark">
+  <div class="wrap">
+    <div class="pt-intro">
+      <div>
+        <p class="eyebrow">بوابة العملاء</p>
+        <h2 class="h2 split">تابع مشروعك… لحظة بلحظة</h2>
+        <p class="sub">أدخل رقم مشروعك ورمز الدخول اللي وصلك من المكتب، وشوف وين وصل مشروعك: المراحل المنجزة، آخر التحديثات، الملفات، والدفعات — في مكان واحد.</p>
+        <ul class="pt-feats"><li>🔒 بياناتك مشفّرة ولا تُفتح إلا برمزك</li><li>📍 مراحل المشروع من العقد حتى شهادة الإتمام</li><li>💬 تواصل مباشر مع مهندس مشروعك</li></ul>
+      </div>
+      <form id="ptForm" class="pt-form" autocomplete="on">
+        <label>رقم المشروع<input name="no" required placeholder="مثال: FP-2026-014" autocomplete="username"></label>
+        <label>رمز الدخول<input name="code" required type="password" inputmode="numeric" placeholder="••••" autocomplete="current-password"></label>
+        <label class="pt-rem"><input type="checkbox" name="rem"> تذكّرني على هذا الجهاز</label>
+        <button class="btn mag" type="submit">افتح مشروعي</button>
+        <p id="ptMsg" class="pt-msg" role="status"></p>
+        <button type="button" class="pt-demo-btn" id="ptDemo">جرّب بمشروع تجريبي ←</button>
+      </form>
+    </div>
+    <div id="ptOut"></div>
   </div>
 </section>
 
@@ -416,8 +412,7 @@
 
 <script src="assets/data.js"></script>
 <script src="assets/app.js"></script>
-<script type="importmap">{"imports":{"three":"./assets/vendor/three.module.min.js"}}</script>
 <script src="assets/nouf.js"></script>
-<script type="module" src="assets/villa3d.js"></script>
+<script src="assets/portal.js"></script>
 </body>
 </html>

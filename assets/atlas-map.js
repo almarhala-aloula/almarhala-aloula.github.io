@@ -8,10 +8,10 @@ var BOUNDS=L.latLngBounds([20.935,38.92],[22.355,39.545]);
 var map=L.map("map",{zoomControl:true,minZoom:9,maxZoom:18,maxBounds:BOUNDS.pad(.3),zoomSnap:.5,attributionControl:true}).setView([21.54,39.17],11);
 map.attributionControl.setPrefix(false);
 var base=L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'}).addTo(map);
-var atlas=L.tileLayer("img/atlas1430/tiles/{z}/{x}/{y}.webp?d=aea",{minZoom:9,maxNativeZoom:16,maxZoom:18,bounds:BOUNDS,opacity:.85,attribution:"أطلس المخطط المحلي لجدة 1430هـ — أمانة محافظة جدة",errorTileUrl:"data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="}).addTo(map);
+var atlas=L.tileLayer("img/atlas1430/tiles/{z}/{x}/{y}.webp?d=aea2",{minZoom:9,maxNativeZoom:16,maxZoom:18,bounds:BOUNDS,opacity:.85,attribution:"أطلس المخطط المحلي لجدة 1430هـ — أمانة محافظة جدة",errorTileUrl:"data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="}).addTo(map);
 var grid=L.layerGroup(), PANELS=[], marker=null;
 
-fetch("assets/atlas1430-panels.json?v=1797268440").then(function(r){return r.json();}).then(function(P){
+fetch("assets/atlas1430-panels.json?v=1797269373").then(function(r){return r.json();}).then(function(P){
   PANELS=P;
   P.forEach(function(p){
     L.polygon(p.poly,{color:"#F07F2C",weight:1.5,fill:false,dashArray:"6 4",interactive:false}).addTo(grid);
@@ -21,8 +21,8 @@ fetch("assets/atlas1430-panels.json?v=1797268440").then(function(r){return r.jso
   route();
 });
 function label(p){ return p.n==="0000"?"لوحة 0":"لوحة \u2066"+p.n.replace(/_\d+$/,"").replace(/-/g,"–")+"\u2069"; }
-/* اللوحات مطبوعة على مرجع عين العبد 1970 (EPSG:20437)؛ الفرق عن WGS84 في جدة ثابت تقريباً: +93.4 م شرقاً و−9.0 م شمالاً (تحويل EPSG «Ain el Abd to WGS 84 (2)»، دقته نحو 18 م) */
-function panelAt(lat,lng){ var u=UTM.toUTM(lat,lng,37), E=u.E+93.4, N=u.N-9.0; for(var i=0;i<PANELS.length;i++){ var p=PANELS[i]; if(E>=p.E&&E<p.E+16000&&N<=p.N&&N>p.N-12000) return p; } return null; }
+/* اللوحات مطبوعة على مرجع عين العبد 1970 (EPSG:20437)؛ الفرق عن WGS84 في جدة ثابت تقريباً: +93.4 م شرقاً و−9.0 م شمالاً (تحويل EPSG «Ain el Abd to WGS 84 (2)»، دقته نحو 18 م)، ثم تصحيح تجريبي 100 م غرباً من نقاط مقارنة مع OpenStreetMap */
+function panelAt(lat,lng){ var u=UTM.toUTM(lat,lng,37), E=u.E+93.4+100, N=u.N-9.0; for(var i=0;i<PANELS.length;i++){ var p=PANELS[i]; if(E>=p.E&&E<p.E+16000&&N<=p.N&&N>p.N-12000) return p; } return null; }
 
 /* ===== مؤشر الدقة ===== */
 function zlbl(){ var c=map.getCenter(), m=156543.034*Math.cos(c.lat*Math.PI/180)/Math.pow(2,map.getZoom()), r=NATIVE/m*100, el=$("#zlbl");

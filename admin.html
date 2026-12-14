@@ -16,7 +16,7 @@ header img{height:34px}header b{font-size:1.1rem}header small{color:#aaa;display
 main{max-width:1040px;margin:0 auto;padding:24px 16px 80px}
 .card{background:#fff;border-radius:18px;padding:20px;margin-bottom:18px;box-shadow:0 10px 30px -20px rgba(0,0,0,.3)}
 h2{font-size:1.15rem;margin:0 0 12px}
-.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:12px}
 label{display:grid;gap:4px;font-size:.82rem;color:#6f685e}
 input,select,textarea{font:inherit;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fcfaf7;outline:none;min-height:44px}
 input:focus,select:focus,textarea:focus{border-color:var(--o)}
@@ -30,7 +30,7 @@ textarea{min-height:70px}
 pre{white-space:pre-wrap;word-break:break-all;background:#0e0f11;color:#d6f5d0;padding:14px;border-radius:12px;max-height:260px;overflow:auto;font-size:12px;direction:ltr;text-align:left}
 .note{background:#fff6ec;border:1px solid #f6d3b2;border-radius:12px;padding:12px 14px;font-size:.88rem}
 ol.steps{margin:0;padding-inline-start:20px}
-@media(max-width:700px){.row{grid-template-columns:1fr 1fr}.row input:last-of-type{grid-column:1/-1}}
+@media(max-width:700px){header{flex-wrap:wrap}.row2{grid-template-columns:100px 1fr 40px}.row3{grid-template-columns:1fr 40px}.row3 input:first-child{grid-column:1/-1}main{padding-inline:10px}.row{grid-template-columns:minmax(0,1fr);padding-bottom:10px;border-bottom:1px solid var(--line)}.row>*,input,select,textarea{min-width:0;max-width:100%}}
 </style>
 </head>
 <body>
@@ -51,7 +51,7 @@ ol.steps{margin:0;padding-inline-start:20px}
   <h2>بيانات المشروع</h2>
   <div class="g">
     <label>رقم المشروع *<input id="no" placeholder="FP-2026-015"></label>
-    <label>رمز الدخول للعميل *<input id="code" placeholder="4 أرقام أو أكثر"></label>
+    <label>رمز الدخول للعميل * <small>(12 حرفاً على الأقل)</small><span style="display:flex;gap:6px"><input id="code" placeholder="اضغط «توليد»" style="flex:1;min-width:0;direction:ltr"><button type="button" class="btn l" id="genCode" style="padding:0 12px">توليد</button></span></label>
     <label>اسم المشروع *<input id="title" placeholder="فيلا سكنية — دوران وملحق"></label>
     <label>اسم العميل<input id="client"></label>
     <label>الموقع<input id="loc" placeholder="حي ...، جدة"></label>
@@ -105,6 +105,7 @@ $("#oBtn").onclick=async()=>{ const no=norm($("#oNo").value), code=norm($("#oCod
     const p=JSON.parse(dec.decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:unb64(rec.iv)},k,unb64(rec.ct)))); fill(p); $("#code").value=code; $("#oMsg").textContent="تم فتح المشروع ✅ عدّل ثم اضغط «تجهيز التحديث»."; }
   catch(e){ $("#oMsg").textContent="لم يُفتح: الرقم غير موجود أو الرمز غير صحيح."; } };
 $("#build").onclick=async()=>{ const p=collect(), code=norm($("#code").value); if(!p.no||!code||!p.title){ $("#bMsg").textContent="رقم المشروع ورمز الدخول واسم المشروع مطلوبة."; return; }
+  if(p.no!=="FP-2026-014"&&code.replace(/[^A-Z0-9]/g,"").length<12){ $("#bMsg").textContent="رمز الدخول ضعيف: لازم 12 حرفاً/رقماً على الأقل. اضغط «توليد» لرمز قوي."; return; }
   const salt=crypto.getRandomValues(new Uint8Array(16)), iv=crypto.getRandomValues(new Uint8Array(12)), k=await key(p.no,code,salt,"encrypt");
   const ct=await crypto.subtle.encrypt({name:"AES-GCM",iv},k,enc.encode(JSON.stringify(p))); const d=await db(); d.iter=ITER; d.projects=d.projects||{};
   const h=await id(p.no), isNew=!d.projects[h]; d.projects[h]={s:b64(salt),iv:b64(iv),ct:b64(ct)};
@@ -112,6 +113,7 @@ $("#build").onclick=async()=>{ const p=collect(), code=norm($("#code").value); i
   $("#bMsg").textContent=(isNew?"مشروع جديد جاهز":"تحديث المشروع جاهز")+" — أعطِ العميل: رقم المشروع "+p.no+" ورمز الدخول "+code; };
 $("#copy").onclick=async()=>{ try{ await navigator.clipboard.writeText($("#outFile").textContent); $("#copy").textContent="تم النسخ ✓"; }catch(e){ $("#copy").textContent="انسخ يدوياً من المربع"; } };
 $("#tpl").click();
+$("#genCode").onclick=()=>{ const A="ABCDEFGHJKMNPQRSTUVWXYZ23456789", r=crypto.getRandomValues(new Uint8Array(12)); let c=""; r.forEach((x,i)=>{ c+=A[x%A.length]; if(i===3||i===7) c+="-"; }); $("#code").value=c; };
 }
 </script>
 </body>

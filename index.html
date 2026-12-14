@@ -10,7 +10,7 @@
 <script>(function(){var m=null;try{m=localStorage.getItem("fp_theme")}catch(e){}var hr=+new Date().toLocaleString("en-US",{timeZone:"Asia/Riyadh",hour:"numeric",hour12:false});if(m==="night"||(!m&&(hr>=18||hr<6)))document.documentElement.classList.add("night")})();</script>
 <meta property="og:title" content="المرحلة الأولى للاستشارات الهندسية — جدة">
 <meta property="og:description" content="المصداقية عنوان.. والإبداع غاية. تصميم، رخص، إشراف، ومساحة — تحت سقف واحد.">
-<meta property="og:image" content="img/og.jpg">
+<meta property="og:image" content="https://almarhala-aloula.github.io/img/og.jpg">
 <meta property="og:type" content="website">
 <link rel="icon" href="assets/logo.svg">
 <link rel="manifest" href="manifest.webmanifest">
@@ -20,8 +20,8 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"مكتب المرحلة الأولى للاستشارات الهندسية","alternateName":"ALMARHALA ALOULA Engineering Consultants","url":"https://almarhala-aloula.github.io/","logo":"https://almarhala-aloula.github.io/img/logo.png","image":"https://almarhala-aloula.github.io/img/og.jpg","telephone":"+966126124414","email":"office@firstphase.net","address":{"@type":"PostalAddress","addressLocality":"جدة","addressRegion":"منطقة مكة المكرمة","postalCode":"23763","streetAddress":"حي الرحمانية","addressCountry":"SA"},"areaServed":"جدة","foundingDate":"2021","contactPoint":{"@type":"ContactPoint","telephone":"+966507766852","contactType":"customer service","availableLanguage":["ar","en"]},"knowsAbout":["التصميم المعماري","رخص البناء","منصة بلدي","الإشراف الهندسي","التصميم الداخلي","الأعمال المساحية"]}</script>
 
 <link rel="preload" href="assets/fonts/ibm-plex-sans-arabic-arabic-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=1797258855">
-<link rel="stylesheet" href="assets/nouf.css?v=1797258855">
+<link rel="stylesheet" href="assets/style.css?v=1797262020">
+<link rel="stylesheet" href="assets/nouf.css?v=1797262020">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfessionalService","name":"المرحلة الأولى للاستشارات الهندسية","alternateName":"ALMARHALA ALOULA Engineering Consultants","url":"https://firstphase.net","telephone":"+966126124414","email":"office@firstphase.net","address":{"@type":"PostalAddress","streetAddress":"عمرو بن أبي وقاص، حي الرحمانية","addressLocality":"جدة","postalCode":"23763","addressCountry":"SA"},"areaServed":"SA","founder":{"@type":"Person","name":"م. يونس أسعد الفيفي"}}
 </script>
@@ -129,11 +129,12 @@
     </div>
   </div>
   <div class="wrap stats">
-    <div class="stat"><b data-count="65">0</b><span data-i18n="s1">مشروعاً منجزاً</span></div>
-    <div class="stat"><b data-count="470" data-plus>0</b><span data-i18n="s2">عميلاً وثق بنا</span></div>
-    <div class="stat"><b data-count="16">0</b><span data-i18n="s3">خدمة هندسية</span></div>
-    <div class="stat"><b data-count="7">0</b><span data-i18n="s4">خدمات إشراف</span></div>
+    <div class="stat"><b data-count="65">65</b><span data-i18n="s1">مشروعاً منفّذاً</span></div>
+    <div class="stat"><b data-count="470">470</b><span data-i18n="s2">عميلاً</span></div>
+    <div class="stat"><b data-count="3">3</b><span data-i18n="s3">مشاريع حالية</span></div>
+    <div class="stat"><b data-count="7">7</b><span data-i18n="s4">إشراف هندسي</span></div>
   </div>
+  <p class="wrap stats-src" data-i18n="s_src">الأرقام كما يعلنها المكتب في موقعه الرسمي firstphase.net</p>
 </section>
 
 <!-- ============ SERVICES ============ -->
@@ -296,7 +297,7 @@
       </div>
       <form id="ptForm" class="pt-form" autocomplete="on">
         <label>رقم المشروع<input name="no" required placeholder="مثال: FP-2026-014" autocomplete="username"></label>
-        <label>رمز الدخول<input name="code" required type="password" inputmode="numeric" placeholder="••••" autocomplete="current-password"></label>
+        <label>رمز الدخول<input name="code" required type="password" placeholder="الرمز اللي وصلك من المكتب" autocomplete="current-password" dir="ltr"></label>
         <label class="pt-rem"><input type="checkbox" name="rem"> تذكّرني على هذا الجهاز</label>
         <button class="btn" type="submit">افتح مشروعي</button>
         <p id="ptMsg" class="pt-msg" role="status"></p>
@@ -473,7 +474,7 @@
           <label><span>عدد الأدوار</span><input type="number" id="asFl" min="1" placeholder="2"></label>
           <label><span>نسبة البناء المسموحة (%)</span><input type="number" id="asCov" min="0" max="100" placeholder="60"></label>
         </div>
-        <div class="drop" id="asDrop"><input type="file" id="asFile" multiple accept=".pdf,.dwg,.dxf,.rvt,.ifc,.jpg,.png"><b>ارفع مخططاتك هنا (PDF / DWG / RVT / IFC)</b><span>تبقى الملفات على جهازك — لا تُرسل لأي خادم. ستُرفق أسماؤها في طلب المراجعة، وترسل الملفات نفسها في واتساب.</span><ul id="asFiles"></ul></div>
+        <div class="drop" id="asDrop"><input type="file" id="asFile" aria-label="ارفع مخططاتك" multiple accept=".pdf,.dwg,.dxf,.rvt,.ifc,.jpg,.png"><b>ارفع مخططاتك هنا (PDF / DWG / RVT / IFC)</b><span>تبقى الملفات على جهازك — لا تُرسل لأي خادم. ستُرفق أسماؤها في طلب المراجعة، وترسل الملفات نفسها في واتساب.</span><ul id="asFiles"></ul></div>
       </form>
       <div class="as-out" id="asOut"></div>
     </div>
@@ -498,6 +499,7 @@
   </div>
 
   <div class="pane" id="pane-tools">
+    <p class="note">⚠️ نتائج الحاسبات <b>تقديرية للاستئناس</b>، ولا تُعد اعتماداً أو موافقة نظامية. القيم الملزمة لأرضك تؤخذ من القرار المساحي ووثيقة الأمانة، ويعتمدها المهندس.</p>
     <div class="tools-grid">
       <div class="tool card">
         <h3>حاسبة مسطحات البناء</h3>
@@ -790,17 +792,17 @@
   <div class="lb-count" id="lbCount"></div>
 </div>
 
-<script src="assets/data.js?v=1797258855"></script>
-<script src="assets/app.js?v=1797258855"></script>
+<script src="assets/data.js?v=1797262020"></script>
+<script src="assets/app.js?v=1797262020"></script>
 <script>window.ATLAS=[{"ar": "أبحر الشمالية", "id": "abhur-n", "w": 1026, "h": 1600}, {"ar": "أبحر", "id": "abhur", "w": 1253, "h": 1600}, {"ar": "ابرق الرغامة", "id": "abraq", "w": 1600, "h": 788}, {"ar": "البلد", "id": "balad", "w": 1332, "h": 1600}, {"ar": "الجامعة", "id": "jamiah", "w": 1600, "h": 1221}, {"ar": "الجنوب", "id": "south", "w": 1600, "h": 1005}, {"ar": "الشرفية", "id": "sharafiyah", "w": 1600, "h": 825}, {"ar": "العزيزية", "id": "aziziyah", "w": 1600, "h": 833}, {"ar": "المطار", "id": "matar", "w": 1534, "h": 1600}, {"ar": "المليساء", "id": "mulaysa", "w": 870, "h": 1600}, {"ar": "ام السلم", "id": "umm-salam", "w": 1600, "h": 1081}, {"ar": "بريمان", "id": "briman", "w": 1505, "h": 1600}, {"ar": "ثول", "id": "thuwal", "w": 1600, "h": 1538}, {"ar": "جدة الجديدة", "id": "new-jeddah", "w": 1470, "h": 1600}, {"ar": "ذهبان", "id": "dhahban", "w": 1600, "h": 1299}, {"ar": "طيبة", "id": "taibah", "w": 1600, "h": 1005}];</script>
-<script src="assets/atlas.js?v=1797258855"></script>
-<script src="assets/nouf-regs.js?v=1797258855"></script>
-<script src="assets/nouf.js?v=1797258855"></script>
-<script src="assets/land.js?v=1797258855"></script>
-<script src="assets/hub-data.js?v=1797258855"></script>
-<script src="assets/hub.js?v=1797258855"></script>
-<script src="assets/case.js?v=1797258855"></script>
-<script src="assets/tools.js?v=1797258855"></script>
-<script src="assets/portal.js?v=1797258855"></script>
+<script src="assets/atlas.js?v=1797262020"></script>
+<script src="assets/nouf-regs.js?v=1797262020"></script>
+<script src="assets/nouf.js?v=1797262020"></script>
+<script src="assets/land.js?v=1797262020"></script>
+<script src="assets/hub-data.js?v=1797262020"></script>
+<script src="assets/hub.js?v=1797262020"></script>
+<script src="assets/case.js?v=1797262020"></script>
+<script src="assets/tools.js?v=1797262020"></script>
+<script src="assets/portal.js?v=1797262020"></script>
 </body>
 </html>

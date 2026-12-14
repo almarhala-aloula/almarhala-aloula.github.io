@@ -232,6 +232,9 @@ function show(it){
   bot(html,function(){
     var L=[];
     if(it.action==="calc") L.push(["📐 احسب أرضي الآن",calc]);
+    else if(it.action==="land") L.push(["🗺️ افتح خريطة أرضك",function(){ chat.querySelector(".nc-x").click(); var t=document.getElementById("land"); if(t) t.scrollIntoView({behavior:"smooth"}); }]);
+    else if(it.action==="book") L.push(["📅 احجز موعدك",function(){ chat.querySelector(".nc-x").click(); var t=document.getElementById("book"); if(t) t.scrollIntoView({behavior:"smooth"}); }]);
+    else if(it.action==="human") L.push(["👷 أكلم مهندس الحين",human]);
     else if(it.action==="price") L.push(["💰 يلا نجرب",price]);
     else if(it.action==="projects") L.push(["🏛️ شوف أعمالنا",function(){ var t=document.getElementById("projects"); if(t){ t.scrollIntoView({behavior:"smooth"}); if(MOB()) chat.querySelector(".nc-x").click(); } }]);
     related(it).forEach(function(r){ L.push([r.q,function(){ show(r); }]); });
@@ -250,7 +253,7 @@ function review(rq){
       var msg="📐 طلب مراجعة هندسية — من نوف\n\nسؤال العميل: "+rq.q+"\n\nبيانات الأرض:\n• الحي/المخطط: "+(d||"—")+"\n• نوع المبنى: "+t+"\n• المساحة: "+(a?a+" م²":"—")+"\n• عرض الشارع: "+(w?w+" م":"—")+(n?"\n• ملاحظات: "+n:"")+
         "\n\nرد نوف المبدئي (غير معتمد):\n"+rq.a.replace(/\*\*/g,"")+"\n\nالمراجع:\n"+R.map(function(r){return "• "+srcShort(SRCM[r.source]||{})+" — "+r.clause+" — ص"+r.page;}).join("\n")+"\n\nالحالة: بانتظار مراجعة مهندس";
       try{ var Q=JSON.parse(localStorage.getItem("nouf_review_queue")||"[]"); Q.push({q:rq.q,at:new Date().toISOString(),d:d,t:t,a:a,w:w,n:n,reqs:rq.reqs,status:"pending"}); localStorage.setItem("nouf_review_queue",JSON.stringify(Q.slice(-20))); }catch(e){}
-      notify("📐 طلب مراجعة اشتراطات: "+rq.q);
+      notify("📐 طلب مراجعة اشتراطات: "+rq.q); if(window.trackEvent) window.trackEvent("nouf_review");
       bot("جهّزت طلبك مع المراجع النظامية ✅ اضغط وأرسله، ويرد عليك مهندس المكتب. لاحظ إن ردّي كان <b>مبدئي</b> لين يعتمده المهندس.",function(){
         card('<a class="btn" style="width:100%" target="_blank" rel="noopener" href="https://wa.me/'+S.wa+'?text='+encodeURIComponent(msg)+'">📨 إرسال طلب المراجعة على واتساب</a>');
       });

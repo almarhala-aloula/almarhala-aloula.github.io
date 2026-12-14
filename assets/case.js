@@ -103,7 +103,7 @@ if(bk){
     function f(x){return x.getFullYear()+String(x.getMonth()+1).padStart(2,"0")+String(x.getDate()).padStart(2,"0")+"T"+String(x.getHours()).padStart(2,"0")+"0000";}
     var ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//ALMARHALA ALOULA//AR","BEGIN:VEVENT","UID:"+Date.now()+"@almarhala-aloula","DTSTAMP:"+f(new Date()),"DTSTART;TZID=Asia/Riyadh:"+f(st),"DTEND;TZID=Asia/Riyadh:"+f(en_),"SUMMARY:موعد استشارة — المرحلة الأولى للاستشارات الهندسية","LOCATION:"+(sel.k==="زيارة للمكتب"?"الرحمانية، جدة":sel.k),"DESCRIPTION:"+tp+" — بانتظار تأكيد المكتب. هاتف 0126124414","BEGIN:VALARM","TRIGGER:-PT1H","ACTION:DISPLAY","DESCRIPTION:تذكير بالموعد","END:VALARM","END:VEVENT","END:VCALENDAR"].join("\r\n");
     var a=$("#bkIcs"); a.href=URL.createObjectURL(new Blob([ics],{type:"text/calendar"})); a.hidden=false;
-    $("#bkDone").hidden=false;
+    $("#bkDone").hidden=false; if(window.trackEvent) window.trackEvent("booking_submit");
   });
 }
 

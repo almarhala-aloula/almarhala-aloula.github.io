@@ -970,3 +970,4 @@ html.night .at-c{background:#1c2026;color:#eee}html.night .at-tools input{backgr
 #ldNouf{background:var(--o);border-color:var(--o)}
 @media(max-width:860px){.ld-g{grid-template-columns:1fr 1fr}.ld-card{padding:18px}.ld-r{grid-template-columns:1fr;gap:2px}.ld-r em{justify-self:start}.ld-map{height:300px}.ld-steps li{min-width:0;font-size:.74rem;padding:8px}}
 @media(max-width:520px){.ld-g{grid-template-columns:1fr}.ld-act .btn{flex:1 1 100%;text-align:center}.ld-steps li{flex:1 1 45%}}
+.stats-src{font-size:.74rem;opacity:.6;margin-top:10px;text-align:center}

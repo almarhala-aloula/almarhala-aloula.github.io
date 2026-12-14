@@ -1,3 +1,5 @@
+/* تتبع التحويلات — اسم الحدث فقط، بلا أسماء ولا أرقام ولا بيانات أرض */
+window.trackEvent=function(name){ try{ var g=(window.SITE||{}).goatcounter; if(!g||!/^[a-z0-9-]+$/.test(g)) return; var u="https://"+g+".goatcounter.com/count?e=true&p="+encodeURIComponent(String(name).replace(/[^a-z0-9_-]/gi,""))+"&rnd="+Math.random().toString(36).slice(2); if(navigator.sendBeacon) navigator.sendBeacon(u); else new Image().src=u; }catch(e){} };
 (function(){
 "use strict";
 var $=function(s,c){return (c||document).querySelector(s)}, $$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
@@ -11,7 +13,7 @@ brand:"Almarhala Aloula",brand_s:"ENGINEERING CONSULTANTS",n_about:"About",n_ser
 h_kick:"Licensed engineering office · Jeddah · Since 2021",h_t1:"Credibility is our title.",h_t2:"Creativity, our goal.",h_p:"From the first idea to the keys of your building: design, permits, supervision and surveying — under one roof, delivered by a specialised Saudi team.",h_cta1:"Start your project",h_cta2:"View our work",h_now:"Now showing",
 a_eye:"About us",a_h:"A fresh start, built on major-project experience",a_p1:"Almarhala Aloula Engineering Consultants is a Saudi office licensed by the Saudi Council of Engineers, offering integrated engineering solutions for individuals and companies — from architectural and interior design to building permits, supervision, certificates and surveying.",a_p2:"We believe the first phase of any project is what makes it succeed. So we start with the right study and precise design — and stay with you until the building becomes reality.",
 v1:"Client satisfaction first",v1d:"We measure success by our clients' trust and return.",v2:"Smart use of resources",v2d:"Intelligent design that saves cost without cutting quality.",v3:"Fixed, fair prices",v3d:"Clear offers from day one, no surprises.",v4:"National talent",v4d:"A specialised Saudi technical and admin team.",a_since:"AH · Founded",
-s1:"Completed projects",s2:"Clients who trusted us",s3:"Engineering services",s4:"Supervision services",
+s1:"Executed projects",s2:"Clients",s3:"Current projects",s4:"Engineering supervision",s_src:"Figures as published by the office on its official website firstphase.net",
 sv_eye:"Our services",sv_h:"Everything your property needs — in one office",t_all:"All",t_design:"Design",t_permits:"Permits & certificates",t_site:"Supervision & build",t_survey:"Survey & real estate",
 j_eye:"Your project journey",j_h:"From empty land to the front-door key",j_p:"Scroll to see how we stay with you at every stage — no other party needed.",
 f_eye:"From plan to reality",f_h:"An integrated mixed-use residential complex",f_p:"Drag the divider to see how a carefully studied master plan becomes a living project: stepped residential blocks, green courtyards and safe pedestrian paths.",f_c1:"Urban planning",f_c2:"Architecture",f_c3:"Landscape",f_c4:"3D visualisation",f_l1:"Plan",f_l2:"Reality",
@@ -120,7 +122,7 @@ function observe(){
   $$(".rv,.split,.pc.reveal,[data-count]").forEach(function(el,i){ if(el.classList.contains("rv")||el.classList.contains("reveal")) el.style.transitionDelay=((i%4)*80)+"ms"; io.observe(el); });
 }
 function countUp(el){
-  var end=+el.dataset.count, st=null, d=1800; el.dataset.suffix=el.hasAttribute("data-plus")?"+":"";
+  var end=+el.dataset.count, st=null, d=1800; if(matchMedia("(prefers-reduced-motion: reduce)").matches){ el.textContent=end; return; }
   function f(ts){ if(!st) st=ts; var p=Math.min((ts-st)/d,1), e=1-Math.pow(1-p,4); el.textContent=Math.round(end*e); if(p<1) requestAnimationFrame(f); }
   setTimeout(function(){requestAnimationFrame(f);}, el.closest('#hero')?1400:0);
 }
@@ -192,7 +194,8 @@ document.addEventListener("keydown",function(e){
 })();
 
 /* ---------------- sectors accordion ---------------- */
-$$(".sector").forEach(function(s){ s.style.backgroundImage="url("+s.dataset.bg+")"; var on=function(){ $$(".sector").forEach(function(x){x.classList.remove("on");}); s.classList.add("on"); }; s.addEventListener("mouseenter",on); s.addEventListener("click",on); });
+var secIO=("IntersectionObserver" in window)?new IntersectionObserver(function(es){es.forEach(function(e){ if(e.isIntersecting){ e.target.style.backgroundImage="url("+e.target.dataset.bg+")"; secIO.unobserve(e.target);} });},{rootMargin:"300px"}):null;
+$$(".sector").forEach(function(s){ if(secIO) secIO.observe(s); else s.style.backgroundImage="url("+s.dataset.bg+")"; var on=function(){ $$(".sector").forEach(function(x){x.classList.remove("on");}); s.classList.add("on"); }; s.addEventListener("mouseenter",on); s.addEventListener("click",on); });
 
 /* ---------------- wizard ---------------- */
 var wizStep=1;
@@ -209,7 +212,7 @@ $("#wNext").onclick=function(){
   var f=$("#wiz"), name=f.name.value.trim(); if(!name){ f.name.focus(); f.name.classList.add("shake"); return; }
   var type=$('.opts[data-name=type] button.on').dataset.v, svcs=$$("#wSvc button.on").map(function(b){return "• "+b.dataset.v;}).join("\n");
   var msg="السلام عليكم، أرغب في عرض سعر من مكتب المرحلة الأولى:\n\nنوع العقار: "+type+"\nالخدمات المطلوبة:\n"+svcs+"\n\nالاسم: "+name+(f.dist.value?"\nالموقع: "+f.dist.value:"")+(f.note.value?"\nتفاصيل: "+f.note.value:"");
-  (function(u){var a=document.createElement("a");a.href=u;a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove();})("https://wa.me/"+S.wa+"?text="+encodeURIComponent(msg));
+  (function(u){var a=document.createElement("a");a.href=u;a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove();})("https://wa.me/"+S.wa+"?text="+encodeURIComponent(msg)); window.trackEvent("quote_submit");
 };
 
 /* ---------------- copy licence numbers ---------------- */

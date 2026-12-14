@@ -81,7 +81,7 @@ f3.addEventListener("submit",function(e){
   alertMsg(f3,"");
   LAND.link=L.url; LAND.muni=f3.muni.value.trim(); LAND.dist2=f3.dist2.value.trim(); LAND.use1=f3.use1.value.trim(); LAND.use2=f3.use2.value.trim(); LAND.use3=f3.use3.value.trim();
   LAND.bsys=f3.bsys.value.trim(); LAND.parea=num(pa); LAND.stat=f3.stat.value.trim(); LAND.blk=digits(f3.blk.value);
-  LAND.at=new Date().toISOString(); save(); render(); step(4);
+  LAND.at=new Date().toISOString(); save(); render(); step(4); if(window.trackEvent) window.trackEvent("land_profile");
 });
 function alertMsg(f,t){ var p=$(".ld-err",f); if(!p){ p=document.createElement("p"); p.className="ld-err"; p.setAttribute("role","alert"); f.querySelector(".ld-act").before(p); } p.textContent=t; }
 
@@ -203,9 +203,9 @@ function landText(){
 $("#ldReview").onclick=function(){
   var wa=(window.SITE&&window.SITE.wa)||"966507766852";
   try{ var Q=JSON.parse(localStorage.getItem("nouf_review_queue")||"[]"); Q.push({q:"مراجعة ملف أرض "+LAND.ref,at:new Date().toISOString(),land:LAND,status:"pending"}); localStorage.setItem("nouf_review_queue",JSON.stringify(Q.slice(-20))); }catch(e){}
-  window.open("https://wa.me/"+wa+"?text="+encodeURIComponent("السلام عليكم، أبغى مراجعة هندسية لأرضي 👇\n\n"+landText()),"_blank","noopener");
+  if(window.trackEvent) window.trackEvent("land_review"); window.open("https://wa.me/"+wa+"?text="+encodeURIComponent("السلام عليكم، أبغى مراجعة هندسية لأرضي 👇\n\n"+landText()),"_blank","noopener");
 };
-$("#ldNouf").onclick=function(){ if(window.noufLand) window.noufLand(LAND,checklist()); };
+$("#ldNouf").onclick=function(){ if(window.trackEvent) window.trackEvent("land_nouf"); if(window.noufLand) window.noufLand(LAND,checklist()); };
 
 window.ALD_LAND={get:function(){return LAND;},text:landText,checklist:checklist};
 

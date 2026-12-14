@@ -66,7 +66,7 @@ var L={day:{exp:1.05,env:"neutral",bg:"linear-gradient(#cfe3f3,#f3efe7)",sh:1},d
 function light(k){ if(!mv) return; var x=L[k]; mv.exposure=x.exp; mv.shadowIntensity=x.sh; view.style.background=x.bg; $$(".st-ctrl [data-l]").forEach(function(b){b.classList.toggle("on",b.dataset.l===k);}); }
 function load(){
   if(mv) return; $("#stGo").textContent="جاري التحميل…";
-  var s=document.createElement("script"); s.type="module"; s.src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js";
+  var s=document.createElement("script"); s.type="module"; s.src="assets/vendor/model-viewer.min.js";
   document.head.appendChild(s);
   mv=document.createElement("model-viewer");
   mv.setAttribute("src",GLB); mv.setAttribute("alt","نموذج ثلاثي الأبعاد لفيلا من تصميم المكتب");

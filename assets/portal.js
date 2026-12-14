@@ -37,7 +37,7 @@ function render(p){
    '<div class="pt-ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="bg"/><circle cx="60" cy="60" r="52" class="fg" style="stroke-dasharray:'+C+';stroke-dashoffset:'+C+'" data-off="'+(C*(1-pct/100))+'"/></svg><b data-pct="'+pct+'">0%</b><span>الإنجاز</span></div></div>'+
    '<div class="pt-now"><span>المرحلة الحالية</span><b>'+esc(now.n)+'</b>'+(p.next?'<p>الخطوة القادمة: '+esc(p.next)+'</p>':'')+'</div>'+
    '<div class="pt-grid">'+
-    '<div class="pt-tl"><h4>مراحل المشروع</h4><ol>'+stages.map(function(s){return '<li class="'+s.st+'"><i></i><div><b>'+esc(s.n)+'</b><span>'+(ST[s.st]||"")+(s.d?' · '+esc(s.d):'')+'</span>'+(s.note?'<p>'+esc(s.note)+'</p>':'')+'</div></li>';}).join("")+'</ol></div>'+
+    '<div class="pt-tl"><h4>مراحل المشروع</h4><ol>'+stages.map(function(s){return '<li class="'+s.st+'"><i></i><div><b>'+esc(s.n)+'</b><span><em>'+(ST[s.st]||"")+'</em>'+(s.d?esc(s.d):'')+'</span>'+(s.note?'<p>'+esc(s.note)+'</p>':'')+'</div></li>';}).join("")+'</ol></div>'+
     '<div class="pt-side">'+
      '<div class="pt-box"><h4>آخر التحديثات</h4><ul class="pt-up">'+(p.updates||[]).map(function(u){return '<li><time>'+esc(u.d)+'</time><p>'+esc(u.t)+'</p></li>';}).join("")+'</ul></div>'+
      ((p.files||[]).length?'<div class="pt-box"><h4>ملفات المشروع</h4><ul class="pt-files">'+p.files.map(function(f){return '<li><a href="'+esc(f.u)+'" target="_blank" rel="noopener">📄 '+esc(f.n)+'</a></li>';}).join("")+'</ul></div>':'')+

@@ -59,4 +59,18 @@ $$("#pane-tools .tool").forEach(function(t){
 /* Pillar "tools" link opens the tools tab */
 $$('.pl-i[data-tab]').forEach(function(a){ a.addEventListener("click",function(){ var b=document.querySelector('#hub .tabs [data-tab="'+a.dataset.tab+'"]'); if(b) setTimeout(function(){b.click();},50); }); });
 
+
+/* حاسبة خدمات المخطط — المعايير التخطيطية للخدمات 1437 */
+if($("#v_a")){ var vt=$("#v_t"); function svc(){
+  var a=n("v_a"), d=+vt.value, pop=Math.round(a/10000*d), fam=d===60?5.8:4.6;
+  function rng(lo,hi){ var x=Math.max(pop?1:0,Math.floor(pop/hi)), y=Math.max(pop?1:0,Math.ceil(pop/lo)); return x===y?String(x):x+"–"+y; }
+  var share=d===60?[3.2,2.2]:d===110?[6.1,3.7]:[11.1,6.5];
+  box("v_out",[["عدد السكان التقريبي",f(pop,0)+" نسمة"],["عدد الأسر / الوحدات",f(Math.round(pop/fam),0)],
+   ["مسجد محلي (750–2800 م²)",rng(1500,4000)],["مسجد جامع (2000–6000 م²)",pop>=5000?rng(5000,20000):"غير مطلوب (أقل من 5 آلاف)"],
+   ["روضة أطفال (900–3600 م²)",rng(2000,3000)],["ابتدائية بنين + بنات (3600–6800 م²)",rng(3200,4000)+" لكل منهما"],
+   ["متوسطة (4000–9000 م²)",pop>=6000?rng(6000,8000):"غالباً تُخدم من حي مجاور"],["ثانوية (7000–14000 م²)",pop>=11000?rng(11000,13000):"غالباً تُخدم من حي مجاور"],
+   ["حديقة مجاورة (2700–6000 م²)",rng(3000,5000)],["ملعب أطفال (500–900 م²)",rng(1500,4000)],
+   ["مركز صحي (ب) (2000–3000 م²)",pop>=10000?rng(10000,25000):"غالباً يُخدم من حي مجاور"],
+   ["نسبة الخدمات الحكومية المقتطعة",share[0]+"% (مستوى مجاورة) · "+share[1]+"% (مستوى حي)"]]);
+ } bind(["v_a"],svc); vt.addEventListener("change",svc); }
 })();

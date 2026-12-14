@@ -172,10 +172,10 @@ var CATS=window.KB_CATS||[];
 var RG=window.NOUF_REGS||{sources:[],reqs:[],questions:[]}, REQM={}, SRCM={};
 RG.reqs.forEach(function(r){REQM[r.id]=r;}); RG.sources.forEach(function(x){SRCM[x.id]=x;});
 var RQ=RG.questions.map(function(x){ x.reg=true; return x; });
-var REGCATS=[["setback","↔️ الارتدادات"],["coverage","📊 نسب البناء"],["height","🏢 الأدوار والارتفاعات"],["annex","🏠 الملاحق"],["basement","⬇️ القبو"],["parking","🚗 المواقف"],["villa","🏡 الفلل والوحدات"],["facade","🪟 الواجهات والفتحات"],["fence","🧱 الأسوار"],["safety","🛡️ الدرج والسلامة والإنشائي"],["mixed","🏬 العمائر السكنية التجارية"],["existing","📜 المباني القائمة وأولوية الأنظمة"]];
+var REGCATS=[["setback","↔️ الارتدادات"],["coverage","📊 نسب البناء"],["height","🏢 الأدوار والارتفاعات"],["annex","🏠 الملاحق"],["basement","⬇️ القبو"],["parking","🚗 المواقف"],["villa","🏡 الفلل والوحدات"],["facade","🪟 الواجهات والفتحات"],["fence","🧱 الأسوار"],["safety","🛡️ الدرج والسلامة والإنشائي"],["mixed","🏬 العمائر السكنية التجارية"],["existing","📜 المباني القائمة وأولوية الأنظمة"],["planning","🏙️ تخطيط الخدمات وتقسيم الأراضي"]];
 function cats(){ bot("اختر الموضوع اللي يهمك 👇",function(){ chips(CATS.map(function(c){ return [c[1],function(){ qs(c[0]); }]; }).concat([["📐 اشتراطات البناء",regCats],["↩️ القائمة",menu]])); },500); }
 function qs(c){ var L=KB.filter(function(it){return it.c===c&&it.q;}); bot("هذي أكثر الأسئلة اللي تجينا 👇 اختر سؤالك أو اكتبه بأسلوبك",function(){ chips(L.map(function(it){ return [it.q,function(){ show(it); }]; }).concat([["📚 موضوع ثاني",cats]])); },500); }
-function regCats(){ bot("إجاباتي في الاشتراطات من <b>وثيقة أنظمة وضوابط البناء للمخطط المحلي لجدة 1447هـ (2025)</b> واشتراطات الوزارة 1446هـ، مع رقم المادة والصفحة 📐\nاختر الموضوع:",function(){ chips(REGCATS.map(function(c){ return [c[1],function(){ regQs(c[0]); }]; }).concat([["↩️ القائمة",menu]])); },500); }
+function regCats(){ bot("إجاباتي من <b>أنظمة البناء للمخطط المحلي لجدة 1447</b>، و<b>اشتراطات الوزارة 1446</b>، و<b>المعايير التخطيطية للخدمات 1437</b>، و<b>موجهات العمارة الحجازية الساحلية</b>، مع رقم المادة والصفحة 📐\nاختر الموضوع:",function(){ chips(REGCATS.map(function(c){ return [c[1],function(){ regQs(c[0]); }]; }).concat([["↩️ القائمة",menu]])); },500); }
 function regQs(c){ var L=RQ.filter(function(x){return x.c===c;}); bot("اختر سؤالك، أو اكتبه بأسلوبك 👇",function(){ chips(L.map(function(x){ return [x.q,function(){ show(x); }]; }).concat([["📐 موضوع ثاني",regCats]])); },400); }
 function greet(){
   var h=new Date().getHours(), g=h<12?"صباح الخير":"مساء الخير";
@@ -197,8 +197,8 @@ function scoreOf(it,q){ var nq=norm(q),s=0; if(it.q){ var lq=norm(it.q); if(lq&&
 function related(it){ var P=it.reg?RQ:KB; return P.filter(function(x){ return x!==it&&x.q&&x.c===it.c; }).slice(0,2); }
 var LV={1:["l1","معلومة نظامية موثّقة","إجابة عامة من نص الوثيقة الرسمية، ولا تعتمد على بيانات أرضك."],2:["l2","إرشاد مبدئي","تطبيقها على أرضك يحتاج بياناتها، وهي إجابة استرشادية وليست قراراً هندسياً معتمداً."],3:["l3","يحتاج اعتماد مهندس","هذي الحالة فيها موافقات أو تفسير أو سلامة، فلازم يراجعها مهندس المكتب قبل أي قرار."]};
 function esc(t){ return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
-function srcShort(x){ return x.id==="JED-LP-1447"?"المخطط المحلي لجدة 1447":"اشتراطات الوزارة 1446"; }
-function srcHref(x,r){ return x.id==="MOMAH-RES-1446"?x.url+"#page="+r.pdf_page:x.url; }
+function srcShort(x){ return x.short||x.title||""; }
+function srcHref(x,r){ return (/\.pdf$/i.test(x.url)&&r.pdf_page)?x.url+"#page="+r.pdf_page:x.url; }
 function regCard(rq){
   var R=rq.reqs.map(function(id){return REQM[id];}).filter(Boolean), lv=LV[rq.level]||LV[2], N=0;
   function I(){ return '<i>'+(++N)+'</i>'; }
@@ -215,15 +215,15 @@ function regCard(rq){
    (conds.length?'<div class="nrg-s">'+I()+'<div><b>شروط وتنبيهات</b><ul>'+conds.map(function(c){return '<li>'+esc(c)+'</li>';}).join("")+'</ul></div></div>':'')+
    (rq.needs&&rq.needs.length?'<div class="nrg-s">'+I()+'<div><b>لتطبيقها على أرضك أحتاج</b><p>'+rq.needs.map(esc).join(" · ")+'</p></div></div>':'')+
    '<div class="nrg-s">'+I()+'<div><b>المراجعة المهنية</b><p>'+lv[2]+'</p></div></div>'+
-   '<details class="nrg-t"><summary>📜 نص البنود</summary>'+texts+(anySum?'<p class="nrg-note">بنود المخطط المحلي لجدة معروضة كملخص، لأن حق النشر والنسخ محفوظ لأمانة محافظة جدة. النص الكامل لدى الأمانة.</p>':'')+'</details>'+
-   '<div class="nrg-f">'+SS.map(function(x){ return '<a target="_blank" rel="noopener" href="'+(x.id==="MOMAH-RES-1446"?x.url+"#page="+((R.filter(function(r){return r.source===x.id;})[0]||{}).pdf_page||1):x.url)+'">📄 '+srcShort(x)+'</a>'; }).join("")+'<small>آخر تحقق من النص: '+esc((SS[0]||{}).last_verified||"")+' · بانتظار مراجعة مهندس المكتب</small></div></div>';
+   '<details class="nrg-t"><summary>📜 نص البنود</summary>'+texts+(anySum?'<p class="nrg-note">البنود المعلّمة «ملخّص» معروضة بصياغة مختصرة مع رقم المادة والصفحة، والنص الكامل في الوثيقة الأصلية لدى الجهة المصدرة.</p>':'')+'</details>'+
+   '<div class="nrg-f">'+SS.map(function(x){ return '<a target="_blank" rel="noopener" href="'+srcHref(x,R.filter(function(r){return r.source===x.id;})[0]||{})+'">📄 '+srcShort(x)+'</a>'; }).join("")+'<small>آخر تحقق من النص: '+esc((SS[0]||{}).last_verified||"")+' · بانتظار مراجعة مهندس المكتب</small></div></div>';
 }
 function srcLinks(it){ return (it.src||[]).map(function(x){ return '<a target="_blank" rel="noopener" href="'+x[1]+'">'+esc(x[0])+' ↗</a>'; }).join("<br>"); }
 function show(it){
   if(it.reg){
     var t=document.createElement("div"); t.className="msg bot typing"; t.innerHTML="<i></i><i></i><i></i>"; body.appendChild(t); scroll();
     return setTimeout(function(){ t.remove(); var m=add(regCard(it)); m.classList.add("msg-rg"); LOG.push("نوف (اشتراطات): "+it.q); sfxMsg();
-      var L=[]; if(/setback|coverage/.test(it.c)) L.push(["📐 احسب أرضي",calc]);
+      var L=[]; if(it.reqs&&it.reqs.indexOf("JED-ZONES")>-1&&window.openAtlas) L.push(["🗺️ افتح أطلس المخطط المحلي",function(){ chat.querySelector(".nc-x").click(); window.openAtlas(); }]); if(/setback|coverage/.test(it.c)) L.push(["📐 احسب أرضي",calc]); if(it.c==="planning") L.push(["🧮 حاسبة خدمات المخطط",function(){ chat.querySelector(".nc-x").click(); var h=document.getElementById("svcCalc")||document.getElementById("hub"); if(h) h.scrollIntoView({behavior:"smooth"}); }]);
       if(it.level>=2) L.push(["📨 أرسل سؤالي لمهندس للمراجعة",function(){ review(it); }]);
       related(it).forEach(function(r){ L.push([r.q,function(){ show(r); }]); });
       L.push(["📐 اشتراطات ثانية",regCats]); chips(L); }, 700);

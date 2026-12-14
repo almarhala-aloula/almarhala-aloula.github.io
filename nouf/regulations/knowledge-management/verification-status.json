@@ -448,5 +448,95 @@
   "verification_status": "transcribed_from_official_pdf",
   "review_status": "pending_engineer_review",
   "last_verified": "2026-12-14"
+ },
+ "PS-MOSQ-L": {
+  "verification_status": "transcribed_from_official_pdf",
+  "review_status": "pending_engineer_review",
+  "last_verified": "2026-12-14"
+ },
+ "PS-MOSQ-J": {
+  "verification_status": "transcribed_from_official_pdf",
+  "review_status": "pending_engineer_review",
+  "last_verified": "2026-12-14"
+ },
+ "PS-EID": {
+  "verification_status": "transcribed_from_official_pdf",
+  "review_status": "pending_engineer_review",
+  "last_verified": "2026-12-14"
+ },
+ "PS-KG": {
+  "verification_status": "transcribed_from_official_pdf",
+  "review_status": "pending_engineer_review",
+  "last_verified": "2026-12-14"
+ },
+ "PS-PRIM": {
+  "verification_status": "transcribed_from_official_pdf",
+  "review_status": "pending_engineer_review",
+  "last_verified": "2026-12-14"
+ },
+ "PS-INT": {
+  "verification_status": "transcribed_from_official_pdf",
+  "review_status": "pending_engineer_review",
+  "last_verified": "2026-12-14"
+ },
+ "PS-SEC": {
+  "verification_status": "transcribed_from_official_pdf",
+  "review_status": "pending_engineer_review",
+  "last_verified": "2026-12-14"
+ },
+ "PS-PHC": {
+  "verification_status": "transcribed_from_official_pdf",
+  "review_status": "pending_engineer_review",
+  "last_verified": "2026-12-14"
+ },
+ "PS-PARKS": {
+  "verification_status": "transcribed_from_official_pdf",
+  "review_status": "pending_engineer_review",
+  "last_verified": "2026-12-14"
+ },
+ "PS-PLAY": {
+  "verification_status": "transcribed_from_official_pdf",
+  "review_status": "pending_engineer_review",
+  "last_verified": "2026-12-14"
+ },
+ "PS-SQUARE": {
+  "verification_status": "transcribed_from_official_pdf",
+  "review_status": "pending_engineer_review",
+  "last_verified": "2026-12-14"
+ },
+ "PS-DENS": {
+  "verification_status": "transcribed_from_official_pdf",
+  "review_status": "pending_engineer_review",
+  "last_verified": "2026-12-14"
+ },
+ "PS-SHARE": {
+  "verification_status": "transcribed_from_official_pdf",
+  "review_status": "pending_engineer_review",
+  "last_verified": "2026-12-14"
+ },
+ "PS-HIER": {
+  "verification_status": "transcribed_from_official_pdf",
+  "review_status": "pending_engineer_review",
+  "last_verified": "2026-12-14"
+ },
+ "PS-MPARK": {
+  "verification_status": "transcribed_from_official_pdf",
+  "review_status": "pending_engineer_review",
+  "last_verified": "2026-12-14"
+ },
+ "ADG-FEAT": {
+  "verification_status": "transcribed_from_official_pdf",
+  "review_status": "pending_engineer_review",
+  "last_verified": "2026-12-14"
+ },
+ "ADG-RATIO": {
+  "verification_status": "transcribed_from_official_pdf",
+  "review_status": "pending_engineer_review",
+  "last_verified": "2026-12-14"
+ },
+ "ADG-COLOR": {
+  "verification_status": "transcribed_from_official_pdf",
+  "review_status": "pending_engineer_review",
+  "last_verified": "2026-12-14"
  }
 }

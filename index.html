@@ -20,8 +20,8 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"مكتب المرحلة الأولى للاستشارات الهندسية","alternateName":"ALMARHALA ALOULA Engineering Consultants","url":"https://almarhala-aloula.github.io/","logo":"https://almarhala-aloula.github.io/img/logo.png","image":"https://almarhala-aloula.github.io/img/og.jpg","telephone":"+966126124414","email":"office@firstphase.net","address":{"@type":"PostalAddress","addressLocality":"جدة","addressRegion":"منطقة مكة المكرمة","postalCode":"23763","streetAddress":"حي الرحمانية","addressCountry":"SA"},"areaServed":"جدة","foundingDate":"2021","contactPoint":{"@type":"ContactPoint","telephone":"+966507766852","contactType":"customer service","availableLanguage":["ar","en"]},"knowsAbout":["التصميم المعماري","رخص البناء","منصة بلدي","الإشراف الهندسي","التصميم الداخلي","الأعمال المساحية"]}</script>
 
 <link rel="preload" href="assets/fonts/ibm-plex-sans-arabic-arabic-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=1797254599">
-<link rel="stylesheet" href="assets/nouf.css?v=1797254599">
+<link rel="stylesheet" href="assets/style.css?v=1797257731">
+<link rel="stylesheet" href="assets/nouf.css?v=1797257731">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfessionalService","name":"المرحلة الأولى للاستشارات الهندسية","alternateName":"ALMARHALA ALOULA Engineering Consultants","url":"https://firstphase.net","telephone":"+966126124414","email":"office@firstphase.net","address":{"@type":"PostalAddress","streetAddress":"عمرو بن أبي وقاص، حي الرحمانية","addressLocality":"جدة","postalCode":"23763","addressCountry":"SA"},"areaServed":"SA","founder":{"@type":"Person","name":"م. يونس أسعد الفيفي"}}
 </script>
@@ -99,6 +99,7 @@
       <a href="#feature" class="pl-i"><svg viewBox="0 0 24 24"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15"/></svg><b>التخطيط العمراني</b><span>مخططات ومجمعات متكاملة</span></a>
       
       <button type="button" class="pl-i" onclick="window.openNouf&&window.openNouf()"><svg viewBox="0 0 24 24"><path d="M12 3a7 7 0 0 1 7 7v3a7 7 0 0 1-14 0v-3a7 7 0 0 1 7-7zM9 11h.01M15 11h.01M9 15c1.5 1 4.5 1 6 0M12 1v2"/></svg><b>المساعد الذكي</b><span>نوف تجاوبك فوراً</span></button>
+      <a href="#atlas" class="pl-i"><svg viewBox="0 0 24 24"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/></svg><b>أطلس المخطط المحلي</b><span>اعرف تصنيف أرضك في جدة</span></a>
       <a href="#hub" class="pl-i" data-tab="tools"><svg viewBox="0 0 24 24"><path d="M5 3h14v18H5zM8 7h8M8 11h2M12 11h2M16 11h0M8 15h2M12 15h2M8 18h6"/></svg><b>أدوات المهندس</b><span>حاسبات ومراجع رسمية</span></a>
     </div>
   </div>
@@ -571,6 +572,14 @@
         <label><span>مساحة القطعة النموذجية (م²)</span><input type="number" id="d_p" value="450" min="50"></label>
         <div class="out" id="d_out"></div>
       </div>
+      <div class="tool card" id="svcCalc">
+        <h3>حاسبة خدمات المخطط</h3>
+        <p class="muted">عدد السكان والخدمات المطلوبة حسب المعايير التخطيطية للخدمات (القرار الوزاري 19378 — 1437هـ).</p>
+        <label><span>مساحة المخطط (م²)</span><input type="number" id="v_a" value="500000" min="0"></label>
+        <label><span>نوع الإسكان</span><select id="v_t"><option value="60">فلل — كثافة منخفضة (60 فرد/هكتار)</option><option value="110">عمائر 2–4 أدوار — متوسطة (110)</option><option value="200">عمائر أكثر من 4 أدوار — مرتفعة (200)</option></select></label>
+        <div class="out" id="v_out"></div>
+        <p class="muted" style="font-size:.72rem;margin-top:8px">الأعداد = عدد السكان ÷ الحجم السكاني المخدوم لكل خدمة (من الأقل إلى الأكثر). المصدر: المعايير التخطيطية للخدمات 1437 — الملحق ح-١ إلى ح-٦ وفصول الخدمات. استرشادية، والاعتماد من الأمانة.</p>
+      </div>
     </div>
   </div>
 
@@ -582,6 +591,46 @@
 </div></section>
 
 <!-- ============ FAQ ============ -->
+<section id="atlas" class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">أطلس المخطط المحلي لجدة 1447هـ</p>
+      <h2 class="h2">اعرف تصنيف أرضك.. قبل ما تصمم</h2>
+      <p class="sub">خرائط البلديات الفرعية في جدة كما في أطلس المخطط المحلي. اختر البلدية، وقرّب على حيك، واقرأ رمز منطقتك (مثل «س ع / 4 / 60%») مع دليل الرموز. والتأكيد النهائي يكون من القرار المساحي ووثيقة الأمانة.</p>
+    </div>
+    <div class="at-tools"><input id="atSearch" type="search" placeholder="ابحث باسم البلدية… مثال: الشرفية، أبحر، العزيزية" aria-label="بحث"><button type="button" class="btn sm" id="atLegendBtn">📖 دليل الرموز</button></div>
+    <div class="at-grid" id="atGrid"></div>
+    <p class="at-src">المصدر: أطلس المخطط المحلي لمحافظة جدة — أمانة محافظة جدة (1447هـ / 2025م). الخرائط للاسترشاد، والمرجع النظامي هو وثيقة الأمانة والقرار المساحي لكل قطعة.</p>
+  </div>
+</section>
+<div id="atView" class="at-view" aria-hidden="true" role="dialog">
+  <div class="at-bar"><b id="atTitle"></b><span class="at-hint">اسحب للتنقل · عجلة الماوس أو إصبعين للتكبير</span><button type="button" id="atZin" aria-label="تكبير">＋</button><button type="button" id="atZout" aria-label="تصغير">－</button><button type="button" id="atLeg" aria-label="دليل الرموز">📖</button><button type="button" id="atAsk">اسأل نوف عن أرضي</button><button type="button" id="atX" aria-label="إغلاق">✕</button></div>
+  <div class="at-stage" id="atStage"><img id="atImg" alt="" draggable="false"></div>
+  <aside class="at-legend" id="atLegend" hidden>
+    <h4>دليل رموز الاستعمالات</h4>
+    <p class="at-read"><b>كيف تقرأ الرمز؟</b> مثال «س ع / 4 / 60%»: <br>رمز المنطقة / عدد الأدوار / النسبة المحددة على الخريطة.</p>
+    <ul>
+      <li><i style="background:#ffff00"></i><b>س ف</b> مناطق الفيلات</li>
+      <li><i style="background:#c3c300"></i><b>س ف ع</b> فيلات وعمائر طابقين</li>
+      <li><i style="background:#f0b400"></i><b>س ع</b> مناطق العمارات</li>
+      <li><i style="background:#ff3b3b"></i><b>ت م</b> المنطقة المركزية</li>
+      <li><i style="background:#e00000"></i><b>ت ح1</b> المحاور الرئيسة</li>
+      <li><i style="background:#a05000"></i><b>ت ح2</b> المحاور الثانوية</li>
+      <li><i style="background:#7a3d00"></i><b>ت ر1</b> الشوارع التجارية الرئيسة</li>
+      <li><i style="background:#ff8000"></i><b>ت ر</b> الشوارع التجارية المحلية</li>
+      <li><i style="background:#cdd9a0"></i><b>ت ب</b> المناطق البحرية</li>
+      <li><i style="background:#ffd0a0"></i><b>م خ</b> مناطق التنمية الخاصة</li>
+      <li><i style="background:#c0c0c0"></i><b>ق</b> الخدمات الإقليمية</li>
+      <li><i style="background:#ffccff"></i><b>ص1 · ص2 · ص3</b> المناطق الصناعية</li>
+      <li><i style="background:#b05000"></i><b>NP · BZ1–4</b> المنطقة التاريخية</li>
+      <li><i style="background:#6a6acc"></i>الخدمات الحكومية</li>
+      <li><i style="background:#80b0ff"></i>الخدمات التعليمية</li>
+      <li><i style="background:#99ffff"></i>الخدمات الصحية</li>
+      <li><i style="background:#58a000"></i>الحدائق</li>
+    </ul>
+    <small>المصدر: وثيقة أنظمة وضوابط البناء للمخطط المحلي لجدة 1447 — 6. مناطق الاستعمالات ورموزها (ص20–21). الألوان تقريبية للتوضيح.</small>
+  </aside>
+</div>
 <section id="faq" class="sec">
   <div class="wrap fq">
     <div><p class="eyebrow">أسئلة شائعة</p><h2 class="h2 split">قبل ما تسأل.. هنا الجواب</h2><p class="sub">ما لقيت سؤالك؟ اسأل نوف أو كلمنا على واتساب.</p></div>
@@ -628,7 +677,7 @@
     <div class="f-cols">
       <div><h4 data-i18n="n_services">خدماتنا</h4><ul id="fSvc"></ul></div>
       <div><h4 data-i18n="f_links">روابط</h4><ul>
-        <li><a href="#about" data-i18n="n_about">من نحن</a></li><li><a href="#projects" data-i18n="n_projects">أعمالنا</a></li><li><a href="#team" data-i18n="n_team">فريقنا</a></li><li><a href="#quote" data-i18n="cta_quote">اطلب عرض سعر</a></li><li><a href="#book">احجز موعد استشارة</a></li><li><a href="#hub">المرجع الهندسي</a></li><li><a href="privacy.html">سياسة الخصوصية</a></li></ul></div>
+        <li><a href="#about" data-i18n="n_about">من نحن</a></li><li><a href="#projects" data-i18n="n_projects">أعمالنا</a></li><li><a href="#team" data-i18n="n_team">فريقنا</a></li><li><a href="#quote" data-i18n="cta_quote">اطلب عرض سعر</a></li><li><a href="#book">احجز موعد استشارة</a></li><li><a href="#hub">المرجع الهندسي</a></li><li><a href="references.html">المراجع النظامية</a></li><li><a href="#atlas">أطلس المخطط المحلي</a></li><li><a href="privacy.html">سياسة الخصوصية</a></li></ul></div>
       <div><h4 data-i18n="f_lic">التراخيص</h4><ul class="mono">
         <li><span data-i18n="cr1s">الهيئة</span> 5100001025</li><li><span data-i18n="cr2s">س.ت</span> 4030415206</li><li><span data-i18n="cr3s">الغرفة</span> 7023330512</li></ul></div>
     </div>
@@ -661,14 +710,16 @@
   <div class="lb-count" id="lbCount"></div>
 </div>
 
-<script src="assets/data.js?v=1797254599"></script>
-<script src="assets/app.js?v=1797254599"></script>
-<script src="assets/nouf-regs.js?v=1797254599"></script>
-<script src="assets/nouf.js?v=1797254599"></script>
-<script src="assets/hub-data.js?v=1797254599"></script>
-<script src="assets/hub.js?v=1797254599"></script>
-<script src="assets/case.js?v=1797254599"></script>
-<script src="assets/tools.js?v=1797254599"></script>
-<script src="assets/portal.js?v=1797254599"></script>
+<script src="assets/data.js?v=1797257731"></script>
+<script src="assets/app.js?v=1797257731"></script>
+<script>window.ATLAS=[{"ar": "أبحر الشمالية", "id": "abhur-n", "w": 1026, "h": 1600}, {"ar": "أبحر", "id": "abhur", "w": 1253, "h": 1600}, {"ar": "ابرق الرغامة", "id": "abraq", "w": 1600, "h": 788}, {"ar": "البلد", "id": "balad", "w": 1332, "h": 1600}, {"ar": "الجامعة", "id": "jamiah", "w": 1600, "h": 1221}, {"ar": "الجنوب", "id": "south", "w": 1600, "h": 1005}, {"ar": "الشرفية", "id": "sharafiyah", "w": 1600, "h": 825}, {"ar": "العزيزية", "id": "aziziyah", "w": 1600, "h": 833}, {"ar": "المطار", "id": "matar", "w": 1534, "h": 1600}, {"ar": "المليساء", "id": "mulaysa", "w": 870, "h": 1600}, {"ar": "ام السلم", "id": "umm-salam", "w": 1600, "h": 1081}, {"ar": "بريمان", "id": "briman", "w": 1505, "h": 1600}, {"ar": "ثول", "id": "thuwal", "w": 1600, "h": 1538}, {"ar": "جدة الجديدة", "id": "new-jeddah", "w": 1470, "h": 1600}, {"ar": "ذهبان", "id": "dhahban", "w": 1600, "h": 1299}, {"ar": "طيبة", "id": "taibah", "w": 1600, "h": 1005}];</script>
+<script src="assets/atlas.js?v=1797257731"></script>
+<script src="assets/nouf-regs.js?v=1797257731"></script>
+<script src="assets/nouf.js?v=1797257731"></script>
+<script src="assets/hub-data.js?v=1797257731"></script>
+<script src="assets/hub.js?v=1797257731"></script>
+<script src="assets/case.js?v=1797257731"></script>
+<script src="assets/tools.js?v=1797257731"></script>
+<script src="assets/portal.js?v=1797257731"></script>
 </body>
 </html>

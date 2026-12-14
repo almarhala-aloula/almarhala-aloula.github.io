@@ -17,7 +17,7 @@ main{max-width:1040px;margin:0 auto;padding:24px 16px 80px}
 .card{background:#fff;border-radius:18px;padding:20px;margin-bottom:18px;box-shadow:0 10px 30px -20px rgba(0,0,0,.3)}
 h2{font-size:1.15rem;margin:0 0 12px}
 .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:12px}
-label{display:grid;gap:4px;font-size:.82rem;color:#6f685e}
+label{display:grid;gap:4px;font-size:.82rem;color:#6f685e;min-width:0}
 input,select,textarea{font:inherit;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fcfaf7;outline:none;min-height:44px}
 input:focus,select:focus,textarea:focus{border-color:var(--o)}
 textarea{min-height:70px}
@@ -51,7 +51,7 @@ ol.steps{margin:0;padding-inline-start:20px}
   <h2>بيانات المشروع</h2>
   <div class="g">
     <label>رقم المشروع *<input id="no" placeholder="FP-2026-015"></label>
-    <label>رمز الدخول للعميل * <small>(12 حرفاً على الأقل)</small><span style="display:flex;gap:6px"><input id="code" placeholder="اضغط «توليد»" style="flex:1;min-width:0;direction:ltr"><button type="button" class="btn l" id="genCode" style="padding:0 12px">توليد</button></span></label>
+    <label>رمز الدخول للعميل * <small>(12 حرفاً على الأقل)</small><span style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px"><input id="code" placeholder="اضغط «توليد»" style="min-width:0;width:100%;direction:ltr"><button type="button" class="btn l" id="genCode" style="padding:0 12px;position:relative;z-index:1">توليد</button></span></label>
     <label>اسم المشروع *<input id="title" placeholder="فيلا سكنية — دوران وملحق"></label>
     <label>اسم العميل<input id="client"></label>
     <label>الموقع<input id="loc" placeholder="حي ...، جدة"></label>

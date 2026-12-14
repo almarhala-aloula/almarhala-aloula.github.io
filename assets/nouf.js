@@ -191,7 +191,7 @@ function route(q){
 function norm(t){ return String(t).toLowerCase().replace(/[أإآا]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/[ؤئ]/g,"ء").replace(/[ً-ْـ]/g,"").replace(/[^؀-ۿa-z0-9 ]/g," ").replace(/\s+/g," ").trim(); }
 var STOP={"في":1,"من":1,"على":1,"عن":1,"هل":1,"وش":1,"ايش":1,"كيف":1,"كم":1,"ابغى":1,"ابي":1,"عندي":1,"انا":1,"او":1,"و":1,"ما":1,"لو":1,"مع":1,"الى":1,"اللي":1,"هذا":1,"هذي":1};
 function words(t){ return norm(t).split(" ").filter(function(w){ return w.length>1&&!STOP[w]; }); }
-function scoreOf(it,q){ var nq=norm(q),s=0; it.k.forEach(function(k){ if(nq.indexOf(norm(k))>-1) s+=norm(k).length+3; });
+function scoreOf(it,q){ var nq=norm(q),s=0; if(it.q){ var lq=norm(it.q); if(lq&&(nq===lq||nq.indexOf(lq)>-1)) s+=40; } it.k.forEach(function(k){ if(nq.indexOf(norm(k))>-1) s+=norm(k).length+3; });
   if(it.q){ var qw=words(it.q); words(q).forEach(function(w){ qw.forEach(function(x){ if(x===w||(w.length>3&&(x.indexOf(w)>-1||w.indexOf(x)>-1))) s+=2; }); }); }
   return s; }
 function related(it){ var P=it.reg?RQ:KB; return P.filter(function(x){ return x!==it&&x.q&&x.c===it.c; }).slice(0,2); }
@@ -203,15 +203,15 @@ function regCard(rq){
   var N=0; function I(){ return '<i>'+(++N)+'</i>'; }
   var refs=R.map(function(r){ return '<li><b>'+esc(r.clause)+'</b> — ص'+r.page+' <a target="_blank" rel="noopener" href="'+src.url+'#page='+r.pdf_page+'">↗</a></li>'; }).join("");
   var texts=R.map(function(r){ return '<blockquote><small>'+esc(r.clause)+' — ص'+r.page+'</small>'+esc(r.text)+'</blockquote>'; }).join("");
-  return '<div class="rg" data-q="'+esc(rq.q)+'"><span class="rg-lv '+lv[0]+'">'+lv[1]+'</span>'+
-   '<div class="rg-s">'+I()+'<div><b>الجواب</b><p>'+md(rq.a).replace(/\n/g,"<br>")+'</p></div></div>'+
-   '<div class="rg-s">'+I()+'<div><b>النظام المطبّق</b><p>'+esc(src.title||"")+' — '+esc(src.edition||"")+'<br><small>'+esc(src.authority||"")+' · '+esc(src.doc_no||"")+'</small></p></div></div>'+
-   '<div class="rg-s">'+I()+'<div><b>المرجع الدقيق</b><ul>'+refs+'</ul></div></div>'+
-   (conds.length?'<div class="rg-s">'+I()+'<div><b>شروط وتنبيهات</b><ul>'+conds.map(function(c){return '<li>'+esc(c)+'</li>';}).join("")+'</ul></div></div>':'')+
-   (rq.needs&&rq.needs.length?'<div class="rg-s">'+I()+'<div><b>لتطبيقها على أرضك أحتاج</b><p>'+rq.needs.map(esc).join(" · ")+'</p></div></div>':'')+
-   '<div class="rg-s">'+I()+'<div><b>المراجعة المهنية</b><p>'+lv[2]+'</p></div></div>'+
-   '<details class="rg-t"><summary>📜 النص الرسمي كما ورد</summary>'+texts+'</details>'+
-   '<div class="rg-f"><a target="_blank" rel="noopener" href="'+src.url+'#page='+((R[0]||{}).pdf_page||1)+'">📄 افتح الوثيقة الرسمية</a><small>آخر تحقق من النص: '+esc(src.last_verified||"")+' · بانتظار مراجعة مهندس المكتب</small></div></div>';
+  return '<div class="nrg" data-q="'+esc(rq.q)+'"><span class="nrg-lv '+lv[0]+'">'+lv[1]+'</span>'+
+   '<div class="nrg-s">'+I()+'<div><b>الجواب</b><p>'+md(rq.a).replace(/\n/g,"<br>")+'</p></div></div>'+
+   '<div class="nrg-s">'+I()+'<div><b>النظام المطبّق</b><p>'+esc(src.title||"")+' — '+esc(src.edition||"")+'<br><small>'+esc(src.authority||"")+' · '+esc(src.doc_no||"")+'</small></p></div></div>'+
+   '<div class="nrg-s">'+I()+'<div><b>المرجع الدقيق</b><ul>'+refs+'</ul></div></div>'+
+   (conds.length?'<div class="nrg-s">'+I()+'<div><b>شروط وتنبيهات</b><ul>'+conds.map(function(c){return '<li>'+esc(c)+'</li>';}).join("")+'</ul></div></div>':'')+
+   (rq.needs&&rq.needs.length?'<div class="nrg-s">'+I()+'<div><b>لتطبيقها على أرضك أحتاج</b><p>'+rq.needs.map(esc).join(" · ")+'</p></div></div>':'')+
+   '<div class="nrg-s">'+I()+'<div><b>المراجعة المهنية</b><p>'+lv[2]+'</p></div></div>'+
+   '<details class="nrg-t"><summary>📜 النص الرسمي كما ورد</summary>'+texts+'</details>'+
+   '<div class="nrg-f"><a target="_blank" rel="noopener" href="'+src.url+'#page='+((R[0]||{}).pdf_page||1)+'">📄 افتح الوثيقة الرسمية</a><small>آخر تحقق من النص: '+esc(src.last_verified||"")+' · بانتظار مراجعة مهندس المكتب</small></div></div>';
 }
 function srcLinks(it){ return (it.src||[]).map(function(x){ return '<a target="_blank" rel="noopener" href="'+x[1]+'">'+esc(x[0])+' ↗</a>'; }).join("<br>"); }
 function show(it){
@@ -311,7 +311,7 @@ function result(a,w,t,d){
    '<tr><td>الملحق العلوي</td><td>'+fmt(AN)+' م²</td></tr>'+
    '<tr><td>الارتداد الأمامي / جهة الجيران</td><td>'+front.toFixed(1)+' / '+side.toFixed(1)+' م</td></tr>'+(t==="villa"?'<tr><td>المواقف داخل الأرض</td><td>'+park+'</td></tr>':'')+
    (t==="bld"?'<tr><td>شقق تقريبية / مواقف مطلوبة</td><td>'+units+' / '+park+'</td></tr>':'<tr><td>القبو</td><td>مسموح للسكن بشروط</td></tr>')+
-   '<tr><td><b>إجمالي المسطحات التقريبي</b></td><td class="big">'+fmt(total)+' م²</td></tr></table>'+'<p class="rg-note">المرجع: اشتراطات إنشاء المباني السكنية 1446 — '+(t==="villa"?'البند 4-1 (ص17–21)':'البند 4-2 (ص21)')+'. الارتداد الجانبي لشارع جانبي أو خلفي خُمس عرضه وبحد أدنى 2 م. <b>وثائق المخطط المعتمد لأرضك تُقدَّم على هذه النسب</b> (البند 4-1، ص16).</p>');
+   '<tr><td><b>إجمالي المسطحات التقريبي</b></td><td class="big">'+fmt(total)+' م²</td></tr></table>'+'<p class="nrg-note">المرجع: اشتراطات إنشاء المباني السكنية 1446 — '+(t==="villa"?'البند 4-1 (ص17–21)':'البند 4-2 (ص21)')+'. الارتداد الجانبي لشارع جانبي أو خلفي خُمس عرضه وبحد أدنى 2 م. <b>وثائق المخطط المعتمد لأرضك تُقدَّم على هذه النسب</b> (البند 4-1، ص16).</p>');
   bot("هذي حسبة <b>مبدئية</b> حسب اشتراطات المباني السكنية 1446 ✅ وبعض المخططات لها اشتراطات خاصة نتأكد منها من صكك والمخطط المعتمد.\nتبغى تعرف <b>تكلفة البناء التقريبية</b>؟ اختر مستوى التشطيب:",function(){
     chips(COST.levels.map(function(l){ return [l.ar,function(){ cost(total,l,a,w,t,d); }]; }));
   });

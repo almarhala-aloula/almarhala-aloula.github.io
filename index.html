@@ -20,8 +20,8 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"مكتب المرحلة الأولى للاستشارات الهندسية","alternateName":"ALMARHALA ALOULA Engineering Consultants","url":"https://almarhala-aloula.github.io/","logo":"https://almarhala-aloula.github.io/img/logo.png","image":"https://almarhala-aloula.github.io/img/og.jpg","telephone":"+966126124414","email":"office@firstphase.net","address":{"@type":"PostalAddress","addressLocality":"جدة","addressRegion":"منطقة مكة المكرمة","postalCode":"23763","streetAddress":"حي الرحمانية","addressCountry":"SA"},"areaServed":"جدة","foundingDate":"2021","contactPoint":{"@type":"ContactPoint","telephone":"+966507766852","contactType":"customer service","availableLanguage":["ar","en"]},"knowsAbout":["التصميم المعماري","رخص البناء","منصة بلدي","الإشراف الهندسي","التصميم الداخلي","الأعمال المساحية"]}</script>
 
 <link rel="preload" href="assets/fonts/ibm-plex-sans-arabic-arabic-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=1797262020">
-<link rel="stylesheet" href="assets/nouf.css?v=1797262020">
+<link rel="stylesheet" href="assets/style.css?v=1797264320">
+<link rel="stylesheet" href="assets/nouf.css?v=1797264320">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfessionalService","name":"المرحلة الأولى للاستشارات الهندسية","alternateName":"ALMARHALA ALOULA Engineering Consultants","url":"https://firstphase.net","telephone":"+966126124414","email":"office@firstphase.net","address":{"@type":"PostalAddress","streetAddress":"عمرو بن أبي وقاص، حي الرحمانية","addressLocality":"جدة","postalCode":"23763","addressCountry":"SA"},"areaServed":"SA","founder":{"@type":"Person","name":"م. يونس أسعد الفيفي"}}
 </script>
@@ -604,14 +604,36 @@
     </div>
     <div class="at-tools"><input id="atSearch" type="search" placeholder="ابحث باسم البلدية… مثال: الشرفية، أبحر، العزيزية" aria-label="بحث"><button type="button" class="btn sm" id="atLegendBtn">📖 دليل الرموز</button></div>
     <div class="at-grid" id="atGrid"></div>
-    <p class="at-src">المصدر: أطلس المخطط المحلي لمحافظة جدة — أمانة محافظة جدة (1447هـ / 2025م). الخرائط للاسترشاد، والمرجع النظامي هو وثيقة الأمانة والقرار المساحي لكل قطعة.</p>
+    <p class="at-src">المصدر: أطلس المخطط المحلي لمحافظة جدة — أمانة محافظة جدة (1447هـ / 2025م). خرائط صور معروضة بدقتها الأصلية في عارض بلاطات متعدد الدقة، وليست نظام معلومات جغرافية. للاسترشاد، والمرجع النظامي هو وثيقة الأمانة والقرار المساحي لكل قطعة.</p>
   </div>
 </section>
-<div id="atView" class="at-view" aria-hidden="true" role="dialog">
-  <div class="at-bar"><b id="atTitle"></b><span class="at-hint">اسحب للتنقل · عجلة الماوس أو إصبعين للتكبير</span><button type="button" id="atZin" aria-label="تكبير">＋</button><button type="button" id="atZout" aria-label="تصغير">－</button><button type="button" id="atLeg" aria-label="دليل الرموز">📖</button><button type="button" id="atAsk">اسأل نوف عن أرضي</button><button type="button" id="atX" aria-label="إغلاق">✕</button></div>
-  <div class="at-stage" id="atStage"><img id="atImg" alt="" draggable="false"></div>
-  <aside class="at-legend" id="atLegend" hidden>
-    <h4>دليل رموز الاستعمالات</h4>
+<div id="atView" class="atv" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="atTitle">
+  <header class="atv-top">
+    <div class="atv-t"><small>أطلس المخطط المحلي لمحافظة جدة 1447هـ · أمانة محافظة جدة</small><b id="atTitle"></b><span id="atDesc"></span></div>
+    <div class="atv-acts">
+      <a class="atv-b" id="atDl" download title="تحميل الخريطة الأصلية بجودتها كما هي"><span aria-hidden="true">⬇</span><em>الأصل</em></a>
+      <button type="button" class="atv-b" id="atShare" title="مشاركة رابط الخريطة"><span aria-hidden="true">↗</span><em>مشاركة</em></button>
+      <button type="button" class="atv-b" id="atRef" title="نسخ مرجع الخريطة"><span aria-hidden="true">⧉</span><em>نسخ المرجع</em></button>
+      <button type="button" class="atv-b" id="atLeg" aria-controls="atLegend" title="دليل الرموز"><span aria-hidden="true">📖</span><em>الدليل</em></button>
+      <button type="button" class="atv-b" id="atPanelBtn" aria-controls="atSide" title="الخرائط والمعلومات"><span aria-hidden="true">☰</span><em>الخرائط</em></button>
+      <button type="button" class="atv-b atv-ask" id="atAsk"><em>اسأل نوف عن أرضي</em></button>
+      <button type="button" class="atv-b atv-x" id="atX" aria-label="إغلاق العارض">✕</button>
+    </div>
+  </header>
+  <div class="atv-body">
+    <div class="atv-map">
+      <div id="atOSD" class="atv-osd" aria-label="الخريطة — اسحب للتنقل، وكبّر بالعجلة أو بإصبعين"></div>
+      <div class="atv-ctl" role="toolbar" aria-label="أدوات الخريطة">
+        <button type="button" id="atZin" aria-label="تكبير">＋</button>
+        <button type="button" id="atZout" aria-label="تصغير">－</button>
+        <button type="button" id="atFit" aria-label="ملاءمة الشاشة" title="ملاءمة الشاشة">⤢</button>
+        <button type="button" id="atOne" aria-label="الدقة الأصلية 100%" title="الدقة الأصلية 100%">1:1</button>
+        <button type="button" id="atFs" aria-label="ملء الشاشة" title="ملء الشاشة">⛶</button>
+      </div>
+      <div class="atv-zoom" id="atZoomLbl" aria-live="polite"></div>
+      <p class="atv-msg" id="atMsg" hidden></p>
+      <aside class="atv-legend" id="atLegend" hidden aria-label="دليل الرموز">
+    <h4>دليل رموز الاستعمالات <button type="button" class="atv-lx" id="atLegX" aria-label="إغلاق الدليل">✕</button></h4>
     <p class="at-read"><b>كيف تقرأ الرمز؟</b> مثال «س ع / 4 / 60%»: <br>رمز المنطقة / عدد الأدوار / النسبة المحددة على الخريطة.</p>
     <ul>
       <li><i style="background:#ffff00"></i><b>س ف</b> مناطق الفيلات</li>
@@ -632,8 +654,21 @@
       <li><i style="background:#99ffff"></i>الخدمات الصحية</li>
       <li><i style="background:#58a000"></i>الحدائق</li>
     </ul>
-    <small>المصدر: وثيقة أنظمة وضوابط البناء للمخطط المحلي لجدة 1447 — 6. مناطق الاستعمالات ورموزها (ص20–21). الألوان تقريبية للتوضيح.</small>
+    <small>المصدر: وثيقة أنظمة وضوابط البناء للمخطط المحلي لجدة 1447 — 6. مناطق الاستعمالات ورموزها (ص20–21). الدليل منقول من نص الوثيقة لأن الخرائط نفسها لا تتضمن مفتاحاً، والألوان تقريبية للتوضيح — المرجع هو ألوان الخريطة الأصلية.</small>
   </aside>
+    </div>
+    <aside class="atv-side" id="atSide" aria-label="الخرائط المتاحة">
+      <div class="atv-sh"><h4>الخرائط المتاحة <span id="atCount"></span></h4><button type="button" class="atv-lx" id="atSideX" aria-label="إغلاق اللوحة">✕</button></div>
+      <input type="search" id="atSideQ" placeholder="ابحث باسم البلدية" aria-label="ابحث باسم البلدية">
+      <div class="atv-list" id="atList"></div>
+      <div class="atv-notes">
+        <b>ملاحظات مهمة</b>
+        <p>هذه خرائط <b>صور نقطية</b> منقولة كما هي من أطلس المخطط المحلي، وليست نظام معلومات جغرافية: لا تحمل إحداثيات ولا حدود قطع، ولا تُستخدم للقياس.</p>
+        <p>للاسترشاد فقط؛ التصنيف الملزم لقطعتك يؤكده القرار المساحي ووثيقة الأمانة. ولمعرفة أرضك برقم الصك استخدم <a href="#land" id="atToLand">خريطة أرضك</a>.</p>
+      </div>
+    </aside>
+  </div>
+  <footer class="atv-foot" id="atFoot"></footer>
 </div>
 <section id="land" class="sec dark">
   <div class="wrap">
@@ -792,17 +827,17 @@
   <div class="lb-count" id="lbCount"></div>
 </div>
 
-<script src="assets/data.js?v=1797262020"></script>
-<script src="assets/app.js?v=1797262020"></script>
-<script>window.ATLAS=[{"ar": "أبحر الشمالية", "id": "abhur-n", "w": 1026, "h": 1600}, {"ar": "أبحر", "id": "abhur", "w": 1253, "h": 1600}, {"ar": "ابرق الرغامة", "id": "abraq", "w": 1600, "h": 788}, {"ar": "البلد", "id": "balad", "w": 1332, "h": 1600}, {"ar": "الجامعة", "id": "jamiah", "w": 1600, "h": 1221}, {"ar": "الجنوب", "id": "south", "w": 1600, "h": 1005}, {"ar": "الشرفية", "id": "sharafiyah", "w": 1600, "h": 825}, {"ar": "العزيزية", "id": "aziziyah", "w": 1600, "h": 833}, {"ar": "المطار", "id": "matar", "w": 1534, "h": 1600}, {"ar": "المليساء", "id": "mulaysa", "w": 870, "h": 1600}, {"ar": "ام السلم", "id": "umm-salam", "w": 1600, "h": 1081}, {"ar": "بريمان", "id": "briman", "w": 1505, "h": 1600}, {"ar": "ثول", "id": "thuwal", "w": 1600, "h": 1538}, {"ar": "جدة الجديدة", "id": "new-jeddah", "w": 1470, "h": 1600}, {"ar": "ذهبان", "id": "dhahban", "w": 1600, "h": 1299}, {"ar": "طيبة", "id": "taibah", "w": 1600, "h": 1005}];</script>
-<script src="assets/atlas.js?v=1797262020"></script>
-<script src="assets/nouf-regs.js?v=1797262020"></script>
-<script src="assets/nouf.js?v=1797262020"></script>
-<script src="assets/land.js?v=1797262020"></script>
-<script src="assets/hub-data.js?v=1797262020"></script>
-<script src="assets/hub.js?v=1797262020"></script>
-<script src="assets/case.js?v=1797262020"></script>
-<script src="assets/tools.js?v=1797262020"></script>
-<script src="assets/portal.js?v=1797262020"></script>
+<script src="assets/data.js?v=1797264320"></script>
+<script src="assets/app.js?v=1797264320"></script>
+<script>window.ATLAS=[{"ar": "أبحر الشمالية", "id": "abhur-n", "w": 1026, "h": 1600, "kb": 577}, {"ar": "أبحر", "id": "abhur", "w": 1253, "h": 1600, "kb": 752}, {"ar": "ابرق الرغامة", "id": "abraq", "w": 1600, "h": 788, "kb": 371}, {"ar": "البلد", "id": "balad", "w": 1332, "h": 1600, "kb": 653}, {"ar": "الجامعة", "id": "jamiah", "w": 1600, "h": 1221, "kb": 997}, {"ar": "الجنوب", "id": "south", "w": 1600, "h": 1005, "kb": 244}, {"ar": "الشرفية", "id": "sharafiyah", "w": 1600, "h": 825, "kb": 621}, {"ar": "العزيزية", "id": "aziziyah", "w": 1600, "h": 833, "kb": 562}, {"ar": "المطار", "id": "matar", "w": 1534, "h": 1600, "kb": 838}, {"ar": "المليساء", "id": "mulaysa", "w": 870, "h": 1600, "kb": 252}, {"ar": "ام السلم", "id": "umm-salam", "w": 1600, "h": 1081, "kb": 565}, {"ar": "بريمان", "id": "briman", "w": 1505, "h": 1600, "kb": 528}, {"ar": "ثول", "id": "thuwal", "w": 1600, "h": 1538, "kb": 341}, {"ar": "جدة الجديدة", "id": "new-jeddah", "w": 1470, "h": 1600, "kb": 1032}, {"ar": "ذهبان", "id": "dhahban", "w": 1600, "h": 1299, "kb": 661}, {"ar": "طيبة", "id": "taibah", "w": 1600, "h": 1005, "kb": 375}];</script>
+<script src="assets/atlas.js?v=1797264320"></script>
+<script src="assets/nouf-regs.js?v=1797264320"></script>
+<script src="assets/nouf.js?v=1797264320"></script>
+<script src="assets/land.js?v=1797264320"></script>
+<script src="assets/hub-data.js?v=1797264320"></script>
+<script src="assets/hub.js?v=1797264320"></script>
+<script src="assets/case.js?v=1797264320"></script>
+<script src="assets/tools.js?v=1797264320"></script>
+<script src="assets/portal.js?v=1797264320"></script>
 </body>
 </html>

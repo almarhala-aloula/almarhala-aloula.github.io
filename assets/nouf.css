@@ -99,3 +99,19 @@ html.night .msg.bot{background:#1f2630;color:#f1ece4;border:1px solid rgba(255,2
 html.night .msg.bot a{color:#ffb36b}
 html.night .n-bubble{background:#1f2630;color:#f1ece4}
 html.night #nouf input,html.night #nouf textarea{color:#f1ece4}
+/* ---------- بطاقة الاشتراطات الموثّقة ---------- */
+.msg.msg-rg{max-width:96%;padding:12px 14px;white-space:normal}
+.rg{font-size:.86rem;line-height:1.7}
+.rg-lv{display:inline-block;font-size:.72rem;font-weight:700;padding:3px 10px;border-radius:99px;margin-bottom:8px}
+.rg-lv.l1{background:#e3f5ea;color:#1d6b3a}.rg-lv.l2{background:#fff2dd;color:#8a5200}.rg-lv.l3{background:#fde4e1;color:#a3291b}
+.rg-s{display:flex;gap:8px;margin:6px 0}.rg-s>i{flex:0 0 20px;height:20px;border-radius:50%;background:var(--o);color:#fff;font:700 .7rem/20px sans-serif;text-align:center;font-style:normal;margin-top:3px}
+.rg-s b{display:block;font-size:.8rem;color:var(--o)}.rg-s p{margin:0}.rg-s ul{margin:0;padding-inline-start:16px}
+.rg-s a,.rg-f a,.kb-src a{color:var(--o);font-weight:600}
+.rg-t{margin:8px 0;border:1px dashed rgba(0,0,0,.15);border-radius:10px;padding:6px 10px}.rg-t summary{cursor:pointer;font-weight:700;font-size:.8rem}
+.rg-t blockquote{margin:8px 0;padding:6px 10px;border-inline-start:3px solid var(--o);background:rgba(0,0,0,.03);font-size:.8rem}.rg-t blockquote small{display:block;opacity:.7}
+.rg-f{display:flex;flex-direction:column;gap:2px;border-top:1px solid rgba(0,0,0,.08);padding-top:8px;margin-top:6px}.rg-f small{opacity:.65;font-size:.72rem}
+.kb-src{margin-top:8px;padding-top:6px;border-top:1px solid rgba(0,0,0,.08);font-size:.78rem}
+.rg-note{font-size:.74rem;opacity:.8;margin:8px 0 0;line-height:1.6}
+html.night .rg-t{border-color:rgba(255,255,255,.18)}html.night .rg-t blockquote{background:rgba(255,255,255,.05)}
+html.night .rg-f,html.night .kb-src{border-color:rgba(255,255,255,.1)}
+html.night .rg-lv.l1{background:#173d27;color:#8fe0ad}html.night .rg-lv.l2{background:#4a3410;color:#ffcf86}html.night .rg-lv.l3{background:#4d1d17;color:#ff9f92}

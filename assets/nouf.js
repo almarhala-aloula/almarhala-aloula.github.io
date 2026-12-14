@@ -166,11 +166,17 @@ function form(html,onsubmit){ var f=document.createElement("form"); f.className=
   f.onsubmit=function(e){e.preventDefault(); onsubmit(f);}; var i=f.querySelector("input"); if(i) setTimeout(function(){i.focus();},300); return f; }
 
 function menu(){
-  chips([["🏗️ وش أقدر أبني في أرضي؟",calc],["💰 أحدد سعر خدمتي بنفسي",price],["📚 تصفّح الأسئلة الشائعة",cats],["📄 رخصة البناء",function(){answer("رخصة")}],["🎨 واجهات جدة الحجازية",function(){answer("حجازي")}],["👷 أكلم مهندس",human]]);
+  chips([["🏗️ وش أقدر أبني في أرضي؟",calc],["📐 اشتراطات البناء (موثّقة بالمصدر)",regCats],["💰 أحدد سعر خدمتي بنفسي",price],["📚 أسئلة عن المكتب والخدمات",cats],["🎨 واجهات جدة الحجازية",function(){answer("حجازي")}],["👷 أكلم مهندس",human]]);
 }
 var CATS=window.KB_CATS||[];
-function cats(){ bot("اختر الموضوع اللي يهمك 👇",function(){ chips(CATS.map(function(c){ return [c[1],function(){ qs(c[0]); }]; }).concat([["↩️ القائمة",menu]])); },500); }
+var RG=window.NOUF_REGS||{sources:[],reqs:[],questions:[]}, REQM={}, SRCM={};
+RG.reqs.forEach(function(r){REQM[r.id]=r;}); RG.sources.forEach(function(x){SRCM[x.id]=x;});
+var RQ=RG.questions.map(function(x){ x.reg=true; return x; });
+var REGCATS=[["setback","↔️ الارتدادات"],["coverage","📊 نسب البناء"],["height","🏢 الأدوار والارتفاعات"],["annex","🏠 الملاحق"],["basement","⬇️ القبو"],["parking","🚗 المواقف"],["villa","🏡 الفلل والوحدات"],["facade","🪟 الواجهات والفتحات"],["fence","🧱 الأسوار"],["safety","🛡️ الدرج والسلامة والإنشائي"],["mixed","🏬 العمائر السكنية التجارية"],["existing","📜 المباني القائمة وأولوية الأنظمة"]];
+function cats(){ bot("اختر الموضوع اللي يهمك 👇",function(){ chips(CATS.map(function(c){ return [c[1],function(){ qs(c[0]); }]; }).concat([["📐 اشتراطات البناء",regCats],["↩️ القائمة",menu]])); },500); }
 function qs(c){ var L=KB.filter(function(it){return it.c===c&&it.q;}); bot("هذي أكثر الأسئلة اللي تجينا 👇 اختر سؤالك أو اكتبه بأسلوبك",function(){ chips(L.map(function(it){ return [it.q,function(){ show(it); }]; }).concat([["📚 موضوع ثاني",cats]])); },500); }
+function regCats(){ bot("إجاباتي في الاشتراطات منقولة من <b>اشتراطات إنشاء المباني السكنية 1446هـ</b> (وزارة البلديات والإسكان) مع رقم البند والصفحة 📐\nاختر الموضوع:",function(){ chips(REGCATS.map(function(c){ return [c[1],function(){ regQs(c[0]); }]; }).concat([["↩️ القائمة",menu]])); },500); }
+function regQs(c){ var L=RQ.filter(function(x){return x.c===c;}); bot("اختر سؤالك، أو اكتبه بأسلوبك 👇",function(){ chips(L.map(function(x){ return [x.q,function(){ show(x); }]; }).concat([["📐 موضوع ثاني",regCats]])); },400); }
 function greet(){
   var h=new Date().getHours(), g=h<12?"صباح الخير":"مساء الخير";
   bot(g+" وأهلاً فيك 🌿 أنا <b>نوف</b>، مهندستك الذكية في مكتب المرحلة الأولى للاستشارات الهندسية.\nأقدر أحسب لك وش تبني في أرضك، وأشرح لك الاشتراطات، وأجهز لك عرض سعر رسمي خلال دقيقتين. كيف أخدمك؟",menu);
@@ -188,9 +194,37 @@ function words(t){ return norm(t).split(" ").filter(function(w){ return w.length
 function scoreOf(it,q){ var nq=norm(q),s=0; it.k.forEach(function(k){ if(nq.indexOf(norm(k))>-1) s+=norm(k).length+3; });
   if(it.q){ var qw=words(it.q); words(q).forEach(function(w){ qw.forEach(function(x){ if(x===w||(w.length>3&&(x.indexOf(w)>-1||w.indexOf(x)>-1))) s+=2; }); }); }
   return s; }
-function related(it){ return KB.filter(function(x){ return x!==it&&x.q&&x.c===it.c; }).slice(0,2); }
+function related(it){ var P=it.reg?RQ:KB; return P.filter(function(x){ return x!==it&&x.q&&x.c===it.c; }).slice(0,2); }
+var LV={1:["l1","معلومة نظامية موثّقة","إجابة عامة من نص الوثيقة الرسمية، ولا تعتمد على بيانات أرضك."],2:["l2","إرشاد مبدئي","تطبيقها على أرضك يحتاج بياناتها، وهي إجابة استرشادية وليست قراراً هندسياً معتمداً."],3:["l3","يحتاج اعتماد مهندس","هذي الحالة فيها موافقات أو تفسير أو سلامة، فلازم يراجعها مهندس المكتب قبل أي قرار."]};
+function esc(t){ return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+function regCard(rq){
+  var R=rq.reqs.map(function(id){return REQM[id];}).filter(Boolean), src=SRCM[(R[0]||{}).source]||{}, lv=LV[rq.level]||LV[2];
+  var conds=(rq.cond||[]).slice(); R.forEach(function(r){ (r.conditions||[]).forEach(function(c){ conds.push(c); }); });
+  var N=0; function I(){ return '<i>'+(++N)+'</i>'; }
+  var refs=R.map(function(r){ return '<li><b>'+esc(r.clause)+'</b> — ص'+r.page+' <a target="_blank" rel="noopener" href="'+src.url+'#page='+r.pdf_page+'">↗</a></li>'; }).join("");
+  var texts=R.map(function(r){ return '<blockquote><small>'+esc(r.clause)+' — ص'+r.page+'</small>'+esc(r.text)+'</blockquote>'; }).join("");
+  return '<div class="rg" data-q="'+esc(rq.q)+'"><span class="rg-lv '+lv[0]+'">'+lv[1]+'</span>'+
+   '<div class="rg-s">'+I()+'<div><b>الجواب</b><p>'+md(rq.a).replace(/\n/g,"<br>")+'</p></div></div>'+
+   '<div class="rg-s">'+I()+'<div><b>النظام المطبّق</b><p>'+esc(src.title||"")+' — '+esc(src.edition||"")+'<br><small>'+esc(src.authority||"")+' · '+esc(src.doc_no||"")+'</small></p></div></div>'+
+   '<div class="rg-s">'+I()+'<div><b>المرجع الدقيق</b><ul>'+refs+'</ul></div></div>'+
+   (conds.length?'<div class="rg-s">'+I()+'<div><b>شروط وتنبيهات</b><ul>'+conds.map(function(c){return '<li>'+esc(c)+'</li>';}).join("")+'</ul></div></div>':'')+
+   (rq.needs&&rq.needs.length?'<div class="rg-s">'+I()+'<div><b>لتطبيقها على أرضك أحتاج</b><p>'+rq.needs.map(esc).join(" · ")+'</p></div></div>':'')+
+   '<div class="rg-s">'+I()+'<div><b>المراجعة المهنية</b><p>'+lv[2]+'</p></div></div>'+
+   '<details class="rg-t"><summary>📜 النص الرسمي كما ورد</summary>'+texts+'</details>'+
+   '<div class="rg-f"><a target="_blank" rel="noopener" href="'+src.url+'#page='+((R[0]||{}).pdf_page||1)+'">📄 افتح الوثيقة الرسمية</a><small>آخر تحقق من النص: '+esc(src.last_verified||"")+' · بانتظار مراجعة مهندس المكتب</small></div></div>';
+}
+function srcLinks(it){ return (it.src||[]).map(function(x){ return '<a target="_blank" rel="noopener" href="'+x[1]+'">'+esc(x[0])+' ↗</a>'; }).join("<br>"); }
 function show(it){
-  bot(md(it.a),function(){
+  if(it.reg){
+    var t=document.createElement("div"); t.className="msg bot typing"; t.innerHTML="<i></i><i></i><i></i>"; body.appendChild(t); scroll();
+    return setTimeout(function(){ t.remove(); var m=add(regCard(it)); m.classList.add("msg-rg"); LOG.push("نوف (اشتراطات): "+it.q); sfxMsg();
+      var L=[]; if(/setback|coverage/.test(it.c)) L.push(["📐 احسب أرضي",calc]);
+      if(it.level>=2) L.push(["📨 أرسل سؤالي لمهندس للمراجعة",function(){ review(it); }]);
+      related(it).forEach(function(r){ L.push([r.q,function(){ show(r); }]); });
+      L.push(["📐 اشتراطات ثانية",regCats]); chips(L); }, 700);
+  }
+  var html=md(it.a)+(it.src?'<div class="kb-src"><b>المصدر:</b><br>'+srcLinks(it)+'</div>':'')+(it.lvl===3?'<div class="kb-src">⚠️ هذي المعلومة يأكدها لك مهندس المكتب.</div>':'');
+  bot(html,function(){
     var L=[];
     if(it.action==="calc") L.push(["📐 احسب أرضي الآن",calc]);
     else if(it.action==="price") L.push(["💰 يلا نجرب",price]);
@@ -200,11 +234,29 @@ function show(it){
     chips(L);
   });
 }
+/* طلب مراجعة مهندس — يُرسل عبر واتساب مع المراجع، ويُحفظ في قائمة محلية */
+function review(rq){
+  bot("تمام 👌 عشان المهندس يرد عليك بدقة من أول مرة، عطني بيانات أرضك (اللي تعرفه منها يكفي):",function(){
+    form('<div class="row2"><label>الحي / المخطط<input name="d" placeholder="مثال: الصالحية"></label><label>نوع المبنى<select name="t"><option>فيلا سكنية</option><option>عمارة سكنية</option><option>عمارة سكنية تجارية</option><option>مبنى قائم (تعديل/إضافة)</option></select></label></div>'+
+     '<div class="row2"><label>مساحة الأرض (م²)<input name="a" type="number" min="50"></label><label>عرض الشارع (م)<input name="w" type="number" min="4"></label></div>'+
+     '<label>تفاصيل إضافية<input name="n" placeholder="مثال: أرض زاوية على شارعين"></label><button class="btn">جهّز طلب المراجعة</button>',function(f){
+      var d=f.d.value.trim(),t=f.t.value,a=f.a.value,w=f.w.value,n=f.n.value.trim(); f.remove();
+      var R=rq.reqs.map(function(id){return REQM[id];}).filter(Boolean), src=SRCM[(R[0]||{}).source]||{};
+      var msg="📐 طلب مراجعة هندسية — من نوف\n\nسؤال العميل: "+rq.q+"\n\nبيانات الأرض:\n• الحي/المخطط: "+(d||"—")+"\n• نوع المبنى: "+t+"\n• المساحة: "+(a?a+" م²":"—")+"\n• عرض الشارع: "+(w?w+" م":"—")+(n?"\n• ملاحظات: "+n:"")+
+        "\n\nرد نوف المبدئي (غير معتمد):\n"+rq.a.replace(/\*\*/g,"")+"\n\nالمراجع: "+src.title+" "+src.edition+"\n"+R.map(function(r){return "• "+r.clause+" — ص"+r.page;}).join("\n")+"\n\nالحالة: بانتظار مراجعة مهندس";
+      try{ var Q=JSON.parse(localStorage.getItem("nouf_review_queue")||"[]"); Q.push({q:rq.q,at:new Date().toISOString(),d:d,t:t,a:a,w:w,n:n,reqs:rq.reqs,status:"pending"}); localStorage.setItem("nouf_review_queue",JSON.stringify(Q.slice(-20))); }catch(e){}
+      notify("📐 طلب مراجعة اشتراطات: "+rq.q);
+      bot("جهّزت طلبك مع المراجع النظامية ✅ اضغط وأرسله، ويرد عليك مهندس المكتب. لاحظ إن ردّي كان <b>مبدئي</b> لين يعتمده المهندس.",function(){
+        card('<a class="btn" style="width:100%" target="_blank" rel="noopener" href="https://wa.me/'+S.wa+'?text='+encodeURIComponent(msg)+'">📨 إرسال طلب المراجعة على واتساب</a>');
+      });
+    });
+  });
+}
 function answer(q){
   if(/(^|\s)(سعر|اسعار|أسعار|بكم)(\s|$|؟|\?)|كم تاخذ|كم تأخذ|عرض سعر/.test(q)&&!/متر|تكلف/.test(q)){ return bot("عندنا طريقة ما تلقاها في مكان ثاني 😊 <b>أنت تحدد السعر</b> اللي تشوفه مناسب لخدمتك، وأنا أراجعه معك بكل شفافية. نجرب؟",function(){chips([["يلا نجرب",price],["لاحقاً",menu]]);}); }
   if(/^(هلا|مرحبا|السلام|اهلا|أهلا|هاي|سلام)/.test(q.trim())) return bot("هلا والله وأهلين 🌿 تفضل اسأل عن أي شيء يخص أرضك أو مشروعك، أو اختر من هنا 👇",menu);
   if(/شكر|يعطيك العافيه|يعطيك العافية|تسلم|مشكور/.test(q)) return bot("العفو، بالخدمة دايماً 🌿 فيه شيء ثاني أقدر أساعدك فيه؟",function(){ chips([["📚 أسئلة شائعة",cats],["👷 أكلم مهندس",human]]); });
-  var ranked=KB.map(function(it){ return [scoreOf(it,q),it]; }).filter(function(x){return x[0]>0;}).sort(function(a,b){return b[0]-a[0];});
+  var ranked=KB.concat(RQ).map(function(it){ return [scoreOf(it,q)+(it.reg?1:0),it]; }).filter(function(x){return x[0]>0;}).sort(function(a,b){return b[0]-a[0];});
   if(ranked.length&&ranked[0][0]>=5) return show(ranked[0][1]);
   var sug=ranked.slice(0,3).map(function(x){return x[1];}).filter(function(it){return it.q;});
   if(sug.length){ return bot("خلني أتأكد إني فهمتك صح 🤔 تقصد واحد من هذي؟",function(){ chips(sug.map(function(it){return [it.q,function(){show(it);}];}).concat([["لا، سؤال ثاني — حوّلني لمهندس",human]])); }); }
@@ -242,10 +294,10 @@ function calc(){
   });
 }
 function result(a,w,t,d){
-  var front = w>=30?6:Math.max(3,w/5), side=Math.max(2,w/5);
+  var front = w>=30?6:Math.max(3,w/5), side = t==="villa"?1.5:2; // جهة الجيران: فلل 1.5م (4-1-4) · عمائر ≤5 أدوار 2م (4-2-4)
   var g = t==="villa"?.75:.65, f1=.75, ann=.70;
   var G=a*g, F1=a*f1, AN=F1*ann, floors=t==="villa"?2:4, total=t==="villa"?G+F1+AN:G+F1*(floors-1)+AN;
-  var units=t==="villa"?1:Math.max(3,Math.floor((F1*(floors-1))/140)), park=t==="villa"?1:Math.ceil(units*1.5);
+  var units=t==="villa"?1:Math.max(3,Math.floor((F1*(floors-1))/140)), park=t==="villa"?(a>400?2:1):Math.ceil(units*1.5);
   // رسم الأرض
   var s=Math.sqrt(a), W=200, H=140, px=W/s, fr=front*px, sd=side*px;
   var svg='<svg class="plot" viewBox="0 0 240 190"><rect x="20" y="10" width="200" height="140" fill="#fff" stroke="#1d1f22" stroke-dasharray="4 3"/>'+
@@ -255,12 +307,12 @@ function result(a,w,t,d){
    '<text x="120" y="'+(80)+'" text-anchor="middle" font-size="11" fill="#1d1f22" font-weight="700">مسطح البناء</text></svg>';
   card('<h4>🏠 النتيجة المبدئية لأرضك</h4>'+svg+'<table>'+
    '<tr><td>الدور الأرضي</td><td>'+fmt(G)+' م²</td></tr>'+
-   (t==="villa"?'<tr><td>الدور الأول</td><td>'+fmt(F1)+' م²</td></tr>':'<tr><td>الأدوار المتكررة (تقديري '+(floors-1)+')</td><td>'+fmt(F1*(floors-1))+' م²</td></tr>')+
+   (t==="villa"?'<tr><td>الدور الأول</td><td>'+fmt(F1)+' م²</td></tr>':'<tr><td>الأدوار المتكررة (افتراض '+(floors-1)+' — يحددها المخطط)</td><td>'+fmt(F1*(floors-1))+' م²</td></tr>')+
    '<tr><td>الملحق العلوي</td><td>'+fmt(AN)+' م²</td></tr>'+
-   '<tr><td>الارتداد الأمامي / الجانبي</td><td>'+front.toFixed(1)+' / '+side.toFixed(1)+' م</td></tr>'+
+   '<tr><td>الارتداد الأمامي / جهة الجيران</td><td>'+front.toFixed(1)+' / '+side.toFixed(1)+' م</td></tr>'+(t==="villa"?'<tr><td>المواقف داخل الأرض</td><td>'+park+'</td></tr>':'')+
    (t==="bld"?'<tr><td>شقق تقريبية / مواقف مطلوبة</td><td>'+units+' / '+park+'</td></tr>':'<tr><td>القبو</td><td>مسموح للسكن بشروط</td></tr>')+
-   '<tr><td><b>إجمالي المسطحات التقريبي</b></td><td class="big">'+fmt(total)+' م²</td></tr></table>');
-  bot("هذي حسبة مبدئية حسب اشتراطات المباني السكنية العامة ✅ وبعض المخططات لها اشتراطات خاصة نتأكد منها من صكك.\nتبغى تعرف <b>تكلفة البناء التقريبية</b>؟ اختر مستوى التشطيب:",function(){
+   '<tr><td><b>إجمالي المسطحات التقريبي</b></td><td class="big">'+fmt(total)+' م²</td></tr></table>'+'<p class="rg-note">المرجع: اشتراطات إنشاء المباني السكنية 1446 — '+(t==="villa"?'البند 4-1 (ص17–21)':'البند 4-2 (ص21)')+'. الارتداد الجانبي لشارع جانبي أو خلفي خُمس عرضه وبحد أدنى 2 م. <b>وثائق المخطط المعتمد لأرضك تُقدَّم على هذه النسب</b> (البند 4-1، ص16).</p>');
+  bot("هذي حسبة <b>مبدئية</b> حسب اشتراطات المباني السكنية 1446 ✅ وبعض المخططات لها اشتراطات خاصة نتأكد منها من صكك والمخطط المعتمد.\nتبغى تعرف <b>تكلفة البناء التقريبية</b>؟ اختر مستوى التشطيب:",function(){
     chips(COST.levels.map(function(l){ return [l.ar,function(){ cost(total,l,a,w,t,d); }]; }));
   });
 }

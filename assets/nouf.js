@@ -175,7 +175,7 @@ var RQ=RG.questions.map(function(x){ x.reg=true; return x; });
 var REGCATS=[["setback","↔️ الارتدادات"],["coverage","📊 نسب البناء"],["height","🏢 الأدوار والارتفاعات"],["annex","🏠 الملاحق"],["basement","⬇️ القبو"],["parking","🚗 المواقف"],["villa","🏡 الفلل والوحدات"],["facade","🪟 الواجهات والفتحات"],["fence","🧱 الأسوار"],["safety","🛡️ الدرج والسلامة والإنشائي"],["mixed","🏬 العمائر السكنية التجارية"],["existing","📜 المباني القائمة وأولوية الأنظمة"]];
 function cats(){ bot("اختر الموضوع اللي يهمك 👇",function(){ chips(CATS.map(function(c){ return [c[1],function(){ qs(c[0]); }]; }).concat([["📐 اشتراطات البناء",regCats],["↩️ القائمة",menu]])); },500); }
 function qs(c){ var L=KB.filter(function(it){return it.c===c&&it.q;}); bot("هذي أكثر الأسئلة اللي تجينا 👇 اختر سؤالك أو اكتبه بأسلوبك",function(){ chips(L.map(function(it){ return [it.q,function(){ show(it); }]; }).concat([["📚 موضوع ثاني",cats]])); },500); }
-function regCats(){ bot("إجاباتي في الاشتراطات منقولة من <b>اشتراطات إنشاء المباني السكنية 1446هـ</b> (وزارة البلديات والإسكان) مع رقم البند والصفحة 📐\nاختر الموضوع:",function(){ chips(REGCATS.map(function(c){ return [c[1],function(){ regQs(c[0]); }]; }).concat([["↩️ القائمة",menu]])); },500); }
+function regCats(){ bot("إجاباتي في الاشتراطات من <b>وثيقة أنظمة وضوابط البناء للمخطط المحلي لجدة 1447هـ (2025)</b> واشتراطات الوزارة 1446هـ، مع رقم المادة والصفحة 📐\nاختر الموضوع:",function(){ chips(REGCATS.map(function(c){ return [c[1],function(){ regQs(c[0]); }]; }).concat([["↩️ القائمة",menu]])); },500); }
 function regQs(c){ var L=RQ.filter(function(x){return x.c===c;}); bot("اختر سؤالك، أو اكتبه بأسلوبك 👇",function(){ chips(L.map(function(x){ return [x.q,function(){ show(x); }]; }).concat([["📐 موضوع ثاني",regCats]])); },400); }
 function greet(){
   var h=new Date().getHours(), g=h<12?"صباح الخير":"مساء الخير";
@@ -197,21 +197,26 @@ function scoreOf(it,q){ var nq=norm(q),s=0; if(it.q){ var lq=norm(it.q); if(lq&&
 function related(it){ var P=it.reg?RQ:KB; return P.filter(function(x){ return x!==it&&x.q&&x.c===it.c; }).slice(0,2); }
 var LV={1:["l1","معلومة نظامية موثّقة","إجابة عامة من نص الوثيقة الرسمية، ولا تعتمد على بيانات أرضك."],2:["l2","إرشاد مبدئي","تطبيقها على أرضك يحتاج بياناتها، وهي إجابة استرشادية وليست قراراً هندسياً معتمداً."],3:["l3","يحتاج اعتماد مهندس","هذي الحالة فيها موافقات أو تفسير أو سلامة، فلازم يراجعها مهندس المكتب قبل أي قرار."]};
 function esc(t){ return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+function srcShort(x){ return x.id==="JED-LP-1447"?"المخطط المحلي لجدة 1447":"اشتراطات الوزارة 1446"; }
+function srcHref(x,r){ return x.id==="MOMAH-RES-1446"?x.url+"#page="+r.pdf_page:x.url; }
 function regCard(rq){
-  var R=rq.reqs.map(function(id){return REQM[id];}).filter(Boolean), src=SRCM[(R[0]||{}).source]||{}, lv=LV[rq.level]||LV[2];
+  var R=rq.reqs.map(function(id){return REQM[id];}).filter(Boolean), lv=LV[rq.level]||LV[2], N=0;
+  function I(){ return '<i>'+(++N)+'</i>'; }
+  var SS=[]; R.forEach(function(r){ var x=SRCM[r.source]; if(x&&SS.indexOf(x)<0) SS.push(x); });
   var conds=(rq.cond||[]).slice(); R.forEach(function(r){ (r.conditions||[]).forEach(function(c){ conds.push(c); }); });
-  var N=0; function I(){ return '<i>'+(++N)+'</i>'; }
-  var refs=R.map(function(r){ return '<li><b>'+esc(r.clause)+'</b> — ص'+r.page+' <a target="_blank" rel="noopener" href="'+src.url+'#page='+r.pdf_page+'">↗</a></li>'; }).join("");
-  var texts=R.map(function(r){ return '<blockquote><small>'+esc(r.clause)+' — ص'+r.page+'</small>'+esc(r.text)+'</blockquote>'; }).join("");
+  var refs=R.map(function(r){ var x=SRCM[r.source]||{}; return '<li><b>'+esc(r.clause)+'</b> — ص'+r.page+' <small>('+srcShort(x)+')</small> <a target="_blank" rel="noopener" href="'+srcHref(x,r)+'">↗</a></li>'; }).join("");
+  var texts=R.map(function(r){ var x=SRCM[r.source]||{}, sm=r.text_kind==="summary";
+    return '<blockquote><small>'+srcShort(x)+' — '+esc(r.clause)+' — ص'+r.page+(sm?' · ملخّص البند':' · النص كما ورد')+'</small>'+esc(r.text)+'</blockquote>'; }).join("");
+  var anySum=R.some(function(r){return r.text_kind==="summary";});
   return '<div class="nrg" data-q="'+esc(rq.q)+'"><span class="nrg-lv '+lv[0]+'">'+lv[1]+'</span>'+
    '<div class="nrg-s">'+I()+'<div><b>الجواب</b><p>'+md(rq.a).replace(/\n/g,"<br>")+'</p></div></div>'+
-   '<div class="nrg-s">'+I()+'<div><b>النظام المطبّق</b><p>'+esc(src.title||"")+' — '+esc(src.edition||"")+'<br><small>'+esc(src.authority||"")+' · '+esc(src.doc_no||"")+'</small></p></div></div>'+
+   '<div class="nrg-s">'+I()+'<div><b>الأنظمة المطبّقة</b><p>'+SS.map(function(x){ return esc(x.title)+' — '+esc(x.edition)+'<br><small>'+esc(x.authority)+'</small>'; }).join("<br>")+'</p></div></div>'+
    '<div class="nrg-s">'+I()+'<div><b>المرجع الدقيق</b><ul>'+refs+'</ul></div></div>'+
    (conds.length?'<div class="nrg-s">'+I()+'<div><b>شروط وتنبيهات</b><ul>'+conds.map(function(c){return '<li>'+esc(c)+'</li>';}).join("")+'</ul></div></div>':'')+
    (rq.needs&&rq.needs.length?'<div class="nrg-s">'+I()+'<div><b>لتطبيقها على أرضك أحتاج</b><p>'+rq.needs.map(esc).join(" · ")+'</p></div></div>':'')+
    '<div class="nrg-s">'+I()+'<div><b>المراجعة المهنية</b><p>'+lv[2]+'</p></div></div>'+
-   '<details class="nrg-t"><summary>📜 النص الرسمي كما ورد</summary>'+texts+'</details>'+
-   '<div class="nrg-f"><a target="_blank" rel="noopener" href="'+src.url+'#page='+((R[0]||{}).pdf_page||1)+'">📄 افتح الوثيقة الرسمية</a><small>آخر تحقق من النص: '+esc(src.last_verified||"")+' · بانتظار مراجعة مهندس المكتب</small></div></div>';
+   '<details class="nrg-t"><summary>📜 نص البنود</summary>'+texts+(anySum?'<p class="nrg-note">بنود المخطط المحلي لجدة معروضة كملخص، لأن حق النشر والنسخ محفوظ لأمانة محافظة جدة. النص الكامل لدى الأمانة.</p>':'')+'</details>'+
+   '<div class="nrg-f">'+SS.map(function(x){ return '<a target="_blank" rel="noopener" href="'+(x.id==="MOMAH-RES-1446"?x.url+"#page="+((R.filter(function(r){return r.source===x.id;})[0]||{}).pdf_page||1):x.url)+'">📄 '+srcShort(x)+'</a>'; }).join("")+'<small>آخر تحقق من النص: '+esc((SS[0]||{}).last_verified||"")+' · بانتظار مراجعة مهندس المكتب</small></div></div>';
 }
 function srcLinks(it){ return (it.src||[]).map(function(x){ return '<a target="_blank" rel="noopener" href="'+x[1]+'">'+esc(x[0])+' ↗</a>'; }).join("<br>"); }
 function show(it){
@@ -241,9 +246,9 @@ function review(rq){
      '<div class="row2"><label>مساحة الأرض (م²)<input name="a" type="number" min="50"></label><label>عرض الشارع (م)<input name="w" type="number" min="4"></label></div>'+
      '<label>تفاصيل إضافية<input name="n" placeholder="مثال: أرض زاوية على شارعين"></label><button class="btn">جهّز طلب المراجعة</button>',function(f){
       var d=f.d.value.trim(),t=f.t.value,a=f.a.value,w=f.w.value,n=f.n.value.trim(); f.remove();
-      var R=rq.reqs.map(function(id){return REQM[id];}).filter(Boolean), src=SRCM[(R[0]||{}).source]||{};
+      var R=rq.reqs.map(function(id){return REQM[id];}).filter(Boolean);
       var msg="📐 طلب مراجعة هندسية — من نوف\n\nسؤال العميل: "+rq.q+"\n\nبيانات الأرض:\n• الحي/المخطط: "+(d||"—")+"\n• نوع المبنى: "+t+"\n• المساحة: "+(a?a+" م²":"—")+"\n• عرض الشارع: "+(w?w+" م":"—")+(n?"\n• ملاحظات: "+n:"")+
-        "\n\nرد نوف المبدئي (غير معتمد):\n"+rq.a.replace(/\*\*/g,"")+"\n\nالمراجع: "+src.title+" "+src.edition+"\n"+R.map(function(r){return "• "+r.clause+" — ص"+r.page;}).join("\n")+"\n\nالحالة: بانتظار مراجعة مهندس";
+        "\n\nرد نوف المبدئي (غير معتمد):\n"+rq.a.replace(/\*\*/g,"")+"\n\nالمراجع:\n"+R.map(function(r){return "• "+srcShort(SRCM[r.source]||{})+" — "+r.clause+" — ص"+r.page;}).join("\n")+"\n\nالحالة: بانتظار مراجعة مهندس";
       try{ var Q=JSON.parse(localStorage.getItem("nouf_review_queue")||"[]"); Q.push({q:rq.q,at:new Date().toISOString(),d:d,t:t,a:a,w:w,n:n,reqs:rq.reqs,status:"pending"}); localStorage.setItem("nouf_review_queue",JSON.stringify(Q.slice(-20))); }catch(e){}
       notify("📐 طلب مراجعة اشتراطات: "+rq.q);
       bot("جهّزت طلبك مع المراجع النظامية ✅ اضغط وأرسله، ويرد عليك مهندس المكتب. لاحظ إن ردّي كان <b>مبدئي</b> لين يعتمده المهندس.",function(){
@@ -294,10 +299,13 @@ function calc(){
   });
 }
 function result(a,w,t,d){
-  var front = w>=30?6:Math.max(3,w/5), side = t==="villa"?1.5:2; // جهة الجيران: فلل 1.5م (4-1-4) · عمائر ≤5 أدوار 2م (4-2-4)
+  // أمانة جدة — المخطط المحلي 1447: م21/6 الارتدادات، م9 النسب، م22 جدول 12 المواقف
+  var front = 4, side = t==="villa"?1.5:2;
   var g = t==="villa"?.75:.65, f1=.75, ann=.70;
   var G=a*g, F1=a*f1, AN=F1*ann, floors=t==="villa"?2:4, total=t==="villa"?G+F1+AN:G+F1*(floors-1)+AN;
-  var units=t==="villa"?1:Math.max(3,Math.floor((F1*(floors-1))/140)), park=t==="villa"?(a>400?2:1):Math.ceil(units*1.5);
+  var units=t==="villa"?1:Math.max(3,Math.floor((F1*(floors-1))/140));
+  function rnd(x){ return (x-Math.floor(x))>0.5?Math.ceil(x):Math.floor(x); }
+  var park=t==="villa"?(total<=500?2:2+rnd((total-500)/150)):Math.max(units,rnd(total/150));
   // رسم الأرض
   var s=Math.sqrt(a), W=200, H=140, px=W/s, fr=front*px, sd=side*px;
   var svg='<svg class="plot" viewBox="0 0 240 190"><rect x="20" y="10" width="200" height="140" fill="#fff" stroke="#1d1f22" stroke-dasharray="4 3"/>'+
@@ -309,10 +317,10 @@ function result(a,w,t,d){
    '<tr><td>الدور الأرضي</td><td>'+fmt(G)+' م²</td></tr>'+
    (t==="villa"?'<tr><td>الدور الأول</td><td>'+fmt(F1)+' م²</td></tr>':'<tr><td>الأدوار المتكررة (افتراض '+(floors-1)+' — يحددها المخطط)</td><td>'+fmt(F1*(floors-1))+' م²</td></tr>')+
    '<tr><td>الملحق العلوي</td><td>'+fmt(AN)+' م²</td></tr>'+
-   '<tr><td>الارتداد الأمامي / جهة الجيران</td><td>'+front.toFixed(1)+' / '+side.toFixed(1)+' م</td></tr>'+(t==="villa"?'<tr><td>المواقف داخل الأرض</td><td>'+park+'</td></tr>':'')+
-   (t==="bld"?'<tr><td>شقق تقريبية / مواقف مطلوبة</td><td>'+units+' / '+park+'</td></tr>':'<tr><td>القبو</td><td>مسموح للسكن بشروط</td></tr>')+
-   '<tr><td><b>إجمالي المسطحات التقريبي</b></td><td class="big">'+fmt(total)+' م²</td></tr></table>'+'<p class="nrg-note">المرجع: اشتراطات إنشاء المباني السكنية 1446 — '+(t==="villa"?'البند 4-1 (ص17–21)':'البند 4-2 (ص21)')+'. الارتداد الجانبي لشارع جانبي أو خلفي خُمس عرضه وبحد أدنى 2 م. <b>وثائق المخطط المعتمد لأرضك تُقدَّم على هذه النسب</b> (البند 4-1، ص16).</p>');
-  bot("هذي حسبة <b>مبدئية</b> حسب اشتراطات المباني السكنية 1446 ✅ وبعض المخططات لها اشتراطات خاصة نتأكد منها من صكك والمخطط المعتمد.\nتبغى تعرف <b>تكلفة البناء التقريبية</b>؟ اختر مستوى التشطيب:",function(){
+   '<tr><td>الارتداد الأمامي / جهة الجيران</td><td>'+front.toFixed(1)+' / '+side.toFixed(1)+' م</td></tr>'+'<tr><td>المواقف المطلوبة (تقديري)</td><td>'+park+'</td></tr>'+
+   (t==="bld"?'<tr><td>شقق تقريبية</td><td>'+units+'</td></tr>':'<tr><td>القبو</td><td>مسموح للسكن بشروط</td></tr>')+
+   '<tr><td><b>إجمالي المسطحات التقريبي</b></td><td class="big">'+fmt(total)+' م²</td></tr></table>'+'<p class="nrg-note">المرجع: وثيقة أنظمة وضوابط البناء للمخطط المحلي لجدة 1447 — '+(t==="villa"?'م9/2/4 (ص56)':'م9/3/4 (ص57)')+'، الارتدادات م21/6 (ص104)، المواقف م22 جدول 12 (ص110). الأمامي محسوب على شارع رئيسي، والشارع الجانبي 3 م. '+(t==="bld"?'افترضنا 4 أدوار (منطقة س ع)، وفي س ف ع العمارة دوران فقط. ':'')+'<b>تصنيف أرضك في أطلس المخطط المحلي والمخطط المعتمد هو اللي يحسم.</b></p>');
+  bot("هذي حسبة <b>مبدئية</b> حسب نظام البناء لأمانة جدة 1447 ✅ ونتأكد من تصنيف أرضك والمخطط المعتمد من الصك والقرار المساحي.\nتبغى تعرف <b>تكلفة البناء التقريبية</b>؟ اختر مستوى التشطيب:",function(){
     chips(COST.levels.map(function(l){ return [l.ar,function(){ cost(total,l,a,w,t,d); }]; }));
   });
 }

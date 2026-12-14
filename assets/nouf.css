@@ -105,7 +105,7 @@ html.night #nouf input,html.night #nouf textarea{color:#f1ece4}
 .nrg-lv{display:inline-block;font-size:.72rem;font-weight:700;padding:3px 10px;border-radius:99px;margin-bottom:8px}
 .nrg-lv.l1{background:#e3f5ea;color:#1d6b3a}.nrg-lv.l2{background:#fff2dd;color:#8a5200}.nrg-lv.l3{background:#fde4e1;color:#a3291b}
 .nrg-s{display:flex;gap:8px;margin:6px 0}.nrg-s>i{flex:0 0 20px;height:20px;border-radius:50%;background:var(--o);color:#fff;font:700 .7rem/20px sans-serif;text-align:center;font-style:normal;margin-top:3px}
-.nrg-s b{display:block;font-size:.8rem;color:var(--o)}.nrg-s p{margin:0}.nrg-s ul{margin:0;padding-inline-start:16px}
+.nrg-s>div>b{display:block;font-size:.8rem;color:var(--o)}.nrg-s p{margin:0}.nrg-s ul{margin:0;padding-inline-start:16px}
 .nrg-s a,.nrg-f a,.kb-src a{color:var(--o);font-weight:600}
 .nrg-t{margin:8px 0;border:1px dashed rgba(0,0,0,.15);border-radius:10px;padding:6px 10px}.nrg-t summary{cursor:pointer;font-weight:700;font-size:.8rem}
 .nrg-t blockquote{margin:8px 0;padding:6px 10px;border-inline-start:3px solid var(--o);background:rgba(0,0,0,.03);font-size:.8rem}.nrg-t blockquote small{display:block;opacity:.7}

@@ -8,7 +8,7 @@ var BOUNDS=L.latLngBounds([20.935,38.92],[22.355,39.545]);
 var map=L.map("map",{zoomControl:true,minZoom:9,maxZoom:18,maxBounds:BOUNDS.pad(.3),zoomSnap:.5,attributionControl:true}).setView([21.54,39.17],11);
 map.attributionControl.setPrefix(false);
 var base=L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'}).addTo(map);
-var atlas=L.tileLayer("img/atlas1430/tiles/{z}/{x}/{y}.webp",{minZoom:9,maxNativeZoom:16,maxZoom:18,bounds:BOUNDS,opacity:.85,attribution:"أطلس المخطط المحلي لجدة 1430هـ — أمانة محافظة جدة",errorTileUrl:"data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="}).addTo(map);
+var atlas=L.tileLayer("img/atlas1430/tiles/{z}/{x}/{y}.webp?d=aea",{minZoom:9,maxNativeZoom:16,maxZoom:18,bounds:BOUNDS,opacity:.85,attribution:"أطلس المخطط المحلي لجدة 1430هـ — أمانة محافظة جدة",errorTileUrl:"data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="}).addTo(map);
 var grid=L.layerGroup(), PANELS=[], marker=null;
 
 fetch("assets/atlas1430-panels.json?v=1797268440").then(function(r){return r.json();}).then(function(P){

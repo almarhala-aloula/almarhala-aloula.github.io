@@ -1002,3 +1002,7 @@ html.night .at-c{background:#1c2026;color:#eee}html.night .at-tools input{backgr
  .atv-ctl{inset-inline-end:10px;top:10px}.atv-ctl button{width:42px;height:42px}
  .atv-foot{font-size:.66rem;padding:6px 10px;max-height:56px;overflow:auto}
 }
+
+.at-big{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:0 0 18px;padding:20px 22px;border-radius:18px;background:linear-gradient(120deg,#15181c,#2a1a0c);color:#fff;text-decoration:none;border:1px solid rgba(240,127,44,.45)}
+.at-big:hover{border-color:var(--o)}.at-big-t{display:grid;gap:4px}.at-big small{color:var(--o);font-weight:700}.at-big b{font-size:1.2rem}.at-big span span{font-size:.86rem;opacity:.85;line-height:1.8}.at-big em{font-style:normal;color:#ffcf99}
+@media(max-width:700px){.at-big{flex-direction:column;align-items:flex-start}}

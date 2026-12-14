@@ -40,7 +40,7 @@ f1.addEventListener("submit",function(e){
   var v=validate1(); if(v){ err.textContent=v[1]; f1[v[0]].classList.add("bad"); f1[v[0]].focus(); return; }
   err.textContent="";
   var prevKey=LAND.plan+"|"+LAND.plot+"|"+LAND.city, nk=digits(f1.plan.value)+"|"+digits(f1.plot.value)+"|"+f1.city.value;
-  if(prevKey!==nk){ LAND={}; clearMap(); var f3=$("#ldS3"); if(f3) f3.reset(); }   // قطعة جديدة: لا نخلط بياناتها مع قطعة سابقة
+  if(prevKey!==nk){ var keep=LAND.fromAtlas?{lat:LAND.lat,lng:LAND.lng,fromAtlas:1}:null; LAND={}; clearMap(); var f3=$("#ldS3"); if(f3) f3.reset(); if(keep){ LAND=keep; } }   // قطعة جديدة: لا نخلط بياناتها مع قطعة سابقة
   LAND.city=f1.city.value; LAND.plan=digits(f1.plan.value); LAND.plot=digits(f1.plot.value);
   LAND.dist=f1.dist.value.trim(); LAND.reid=digits(f1.reid.value); LAND.darea=num(f1.darea.value);
   if(!LAND.ref) LAND.ref="LD-"+new Date().toISOString().slice(0,10).replace(/-/g,"")+"-"+Math.random().toString(36).slice(2,6).toUpperCase();
@@ -210,6 +210,7 @@ $("#ldNouf").onclick=function(){ if(window.trackEvent) window.trackEvent("land_n
 window.ALD_LAND={get:function(){return LAND;},text:landText,checklist:checklist};
 
 /* استعادة الجلسة الحالية */
+try{ var cur0=JSON.parse(sessionStorage.getItem(CKEY)||"null"); if(cur0&&cur0.lat&&!cur0.plan){ LAND={lat:cur0.lat,lng:cur0.lng,fromAtlas:1}; var nt=document.createElement("p"); nt.className="ld-note"; nt.innerHTML="📍 استوردنا موقع أرضك من <b>أطلس جدة الشامل</b> ("+cur0.lat+", "+cur0.lng+"). كمّل بيانات الصك وبيظهر الموقع على الخريطة."; f1.querySelector("h3").after(nt); } }catch(e){}
 try{ var cur=JSON.parse(sessionStorage.getItem(CKEY)||"null"); if(cur&&cur.plan){ LAND=cur; f1.city.value=cur.city; f1.plan.value=cur.plan; f1.plot.value=cur.plot; f1.dist.value=cur.dist||""; f1.reid.value=cur.reid||""; f1.darea.value=cur.darea||"";
   ["link","muni","dist2","use1","use2","use3","bsys","stat","blk"].forEach(function(k){ if(cur[k]) f3[k].value=cur[k]; }); if(cur.parea) f3.parea.value=cur.parea; } }catch(e){}
 })();

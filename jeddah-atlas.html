@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>أطلس جدة الشامل 1430هـ — خريطة متصلة | المرحلة الأولى للاستشارات الهندسية</title>
+<meta name="description" content="لوحات أطلس المخطط المحلي لمحافظة جدة 1430هـ مركّبة في خريطة واحدة متصلة ومربوطة بالإحداثيات: ابحث بالحي أو العنوان أو الإحداثيات أو رقم اللوحة، واعرف تصنيف الموقع في الأطلس التاريخي.">
+<meta property="og:title" content="أطلس جدة الشامل 1430هـ — خريطة متصلة">
+<meta property="og:image" content="https://almarhala-aloula.github.io/img/og.jpg">
+<link rel="canonical" href="https://almarhala-aloula.github.io/jeddah-atlas.html">
+<link rel="icon" href="assets/logo.svg">
+<link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css?v=1.9.4">
+<style>
+@font-face{font-family:Plex;font-weight:400;font-display:swap;src:url(assets/fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2) format("woff2")}
+@font-face{font-family:Plex;font-weight:700;font-display:swap;src:url(assets/fonts/ibm-plex-sans-arabic-arabic-700-normal.woff2) format("woff2")}
+@font-face{font-family:Plex;font-weight:400;font-display:swap;src:url(assets/fonts/ibm-plex-sans-arabic-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-024F}
+:root{--o:#F07F2C;--ink:#0e0f11;--ink2:#15181c;--ink3:#1f2328;--line:#2a2e34;--stone:#a49d93}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--ink);color:#fff;font-family:Plex,system-ui,sans-serif}
+#app{position:fixed;inset:0;display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:12px;padding:8px 14px;background:var(--ink2);border-bottom:1px solid var(--line);z-index:1001}
+header a.home{display:flex;align-items:center;gap:8px;color:#fff;text-decoration:none}header img{height:30px}
+.ttl{display:grid;line-height:1.35;margin-inline-end:auto;min-width:0}.ttl b{font-size:1rem}.ttl small{font-size:.72rem;color:var(--o)}
+.hist{background:#4a2a00;color:#ffcf99;border:1px solid #8a5200;border-radius:99px;padding:4px 10px;font-size:.72rem;white-space:nowrap}
+form.srch{display:flex;gap:6px;flex:0 1 460px;min-width:0}
+form.srch input{flex:1;min-width:0;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--ink);color:#fff;font:inherit;font-size:.9rem}
+.b{background:var(--ink3);color:#fff;border:0;border-radius:12px;padding:9px 13px;font:inherit;font-size:.85rem;cursor:pointer;white-space:nowrap;min-height:42px}.b:hover{background:#2b3037}.b.o{background:var(--o)}.b.o:hover{background:#ff8f3d}
+main{flex:1;position:relative;min-height:0}#map{position:absolute;inset:0;background:#dfe6ea}
+.panel{position:absolute;z-index:1000;top:12px;inset-inline-start:12px;width:330px;max-height:calc(100% - 24px);overflow:auto;background:rgba(21,24,28,.96);border:1px solid var(--line);border-radius:16px;padding:12px 14px;box-shadow:0 20px 50px -20px rgba(0,0,0,.7)}
+.panel h3{font-size:.92rem;margin:4px 0 8px;display:flex;justify-content:space-between;align-items:center}
+.row{display:flex;align-items:center;gap:8px;margin:8px 0;font-size:.85rem}.row input[type=range]{flex:1;accent-color:var(--o)}
+.row label{display:flex;gap:6px;align-items:center;cursor:pointer}
+.tabs{display:flex;gap:6px;margin-bottom:6px}.tabs button{flex:1}.tabs .on{background:var(--o)}
+#results{display:grid;gap:6px;margin-top:6px}#results button{all:unset;cursor:pointer;padding:8px 10px;border-radius:10px;background:var(--ink3);font-size:.84rem;line-height:1.5}#results button:hover{outline:1px solid var(--o)}#results small{display:block;color:var(--stone);font-size:.72rem}
+.info dl{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;margin:6px 0;font-size:.84rem}.info dt{color:var(--stone)}.info dd{margin:0;direction:ltr;text-align:right;font-variant-numeric:tabular-nums}
+.acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.acts .b{font-size:.78rem;padding:7px 10px;min-height:36px}
+.note{font-size:.76rem;color:var(--stone);line-height:1.7;border-top:1px solid var(--line);padding-top:8px;margin-top:10px}.note b{color:#ffcf99}
+.legend img{width:100%;border-radius:10px;background:#fff;display:block}
+#tgl{display:none}
+footer{padding:6px 14px;background:var(--ink2);border-top:1px solid var(--line);font-size:.7rem;color:var(--stone);display:flex;gap:4px 16px;flex-wrap:wrap}
+.leaflet-container{font-family:Plex,system-ui,sans-serif}.leaflet-control-attribution{font-size:10px}
+.sheet-lbl{background:rgba(14,15,17,.75);color:#fff;border:0;border-radius:6px;padding:1px 6px;font-size:11px;box-shadow:none}.sheet-lbl:before{display:none}
+.zlbl{position:absolute;z-index:1000;bottom:10px;inset-inline-end:10px;background:rgba(21,24,28,.85);border-radius:99px;padding:4px 10px;font-size:.72rem}.zlbl.over{background:rgba(160,80,0,.92)}
+.toast{position:absolute;z-index:1002;top:12px;left:50%;transform:translateX(-50%);background:var(--o);color:#fff;padding:8px 14px;border-radius:12px;font-size:.84rem;display:none}
+@media(max-width:860px){
+ header{flex-wrap:wrap;gap:8px;padding:8px 10px}.ttl small,header img{display:none}form.srch{flex:1 1 100%;order:3}
+ .panel{inset:auto 0 0 0;width:auto;max-height:55%;border-radius:16px 16px 0 0;top:auto;transform:translateY(calc(100% - 52px));transition:transform .3s}.panel.open{transform:none}
+ #tgl{display:flex;justify-content:center;width:100%;margin:-4px 0 6px}
+ footer{display:none}.zlbl{bottom:62px}
+}
+</style>
+</head>
+<body>
+<div id="app">
+<header>
+  <a class="home" href="./#atlas" title="العودة لموقع المكتب"><img src="assets/logo.svg" alt="المرحلة الأولى"></a>
+  <div class="ttl"><small>المرحلة الأولى للاستشارات الهندسية</small><b>أطلس جدة الشامل — خريطة متصلة</b></div>
+  <span class="hist" title="مرجع تاريخي">أطلس 1430هـ · مرجع تاريخي</span>
+  <form class="srch" id="srch" role="search"><input id="q" type="search" placeholder="ابحث: حي، شارع، معلم، إحداثيات، أو رقم لوحة" aria-label="بحث" autocomplete="off"><button class="b o" type="submit">بحث</button><button class="b" type="button" id="me" title="موقعي">📍</button></form>
+</header>
+<main>
+  <div id="map" aria-label="خريطة جدة مع لوحات أطلس 1430"></div>
+  <div class="toast" id="toast"></div>
+  <div class="zlbl" id="zlbl"></div>
+  <aside class="panel" id="panel" aria-label="لوحة التحكم">
+    <button class="b" id="tgl" type="button">☰ النتائج والطبقات والمفتاح</button>
+    <div class="tabs" role="tablist"><button class="b on" data-t="res" type="button">النتائج</button><button class="b" data-t="lay" type="button">الطبقات</button><button class="b" data-t="leg" type="button">المفتاح</button></div>
+    <section data-p="res">
+      <div class="info" id="info"><p style="font-size:.84rem;line-height:1.8;margin:6px 0">اضغط على أي نقطة في الخريطة، أو ابحث باسم الحي أو الشارع، أو الصق إحداثيات (مثل <span dir="ltr">21.5433, 39.1728</span> أو <span dir="ltr">E 517893 N 2382288</span>)، أو اكتب رقم لوحة (مثل 57).</p></div>
+      <div id="results"></div>
+    </section>
+    <section data-p="lay" hidden>
+      <h3>الطبقات</h3>
+      <div class="row"><label><input type="checkbox" id="lyA" checked> لوحات أطلس 1430هـ</label></div>
+      <div class="row"><span>الشفافية</span><input type="range" id="op" min="0" max="100" value="85" aria-label="شفافية الأطلس"><span id="opv">85%</span></div>
+      <div class="row"><label><input type="checkbox" id="lyG"> حدود اللوحات وأرقامها</label></div>
+      <div class="row"><label><input type="checkbox" id="lyB" checked> خريطة الأساس (OpenStreetMap)</label></div>
+      <p class="note">حرّك الشفافية لتقارن تصنيف الأطلس مع الشوارع الحالية تحته.</p>
+    </section>
+    <section data-p="leg" class="legend" hidden>
+      <h3>مفتاح الأطلس (من اللوحات الأصلية)</h3>
+      <img src="img/atlas1430/legend.jpg" alt="مفتاح رموز أطلس المخطط المحلي لمحافظة جدة 1430هـ" loading="lazy">
+    </section>
+    <p class="note"><b>تنبيه مهم:</b> هذا أطلس <b>1430هـ</b> (مرجع تاريخي)، والتصنيفات والنسب تغيّرت بعده. المرجع النظامي الحالي هو <a href="./#atlas" style="color:var(--o)">أطلس ووثيقة 1447هـ</a> والقرار المساحي لكل قطعة. الربط الجغرافي مأخوذ من شبكة الإحداثيات المطبوعة على اللوحات، وهو تقريبي ولا يصلح للقياس أو تحديد حدود الملكية.</p>
+  </aside>
+</main>
+<footer><span><b>المصدر:</b> أطلس المخطط المحلي لمحافظة جدة 1430هـ — أمانة محافظة جدة، الإدارة العامة لاشتراطات وأنظمة البناء</span><span>35 لوحة بدقة 6533×4094 بكسل (≈3.45 م/بكسل)، مربوطة بنظام UTM منطقة 37 شمال</span><span>البحث: OpenStreetMap Nominatim</span></footer>
+</div>
+<script src="assets/vendor/leaflet/leaflet.js?v=1.9.4"></script>
+<script src="assets/utm.js?v=1"></script>
+<script src="assets/atlas-map.js?v=1"></script>
+</body>
+</html>

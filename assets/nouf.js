@@ -233,6 +233,7 @@ function show(it){
     var L=[];
     if(it.action==="calc") L.push(["📐 احسب أرضي الآن",calc]);
     else if(it.action==="land") L.push(["🗺️ افتح خريطة أرضك",function(){ chat.querySelector(".nc-x").click(); var t=document.getElementById("land"); if(t) t.scrollIntoView({behavior:"smooth"}); }]);
+    else if(it.action==="atlas1430") L.push(["🗺️ افتح أطلس جدة الشامل",function(){ location.href="jeddah-atlas.html"; }]);
     else if(it.action==="book") L.push(["📅 احجز موعدك",function(){ chat.querySelector(".nc-x").click(); var t=document.getElementById("book"); if(t) t.scrollIntoView({behavior:"smooth"}); }]);
     else if(it.action==="human") L.push(["👷 أكلم مهندس الحين",human]);
     else if(it.action==="price") L.push(["💰 يلا نجرب",price]);

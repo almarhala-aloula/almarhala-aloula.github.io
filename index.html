@@ -20,8 +20,8 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"مكتب المرحلة الأولى للاستشارات الهندسية","alternateName":"ALMARHALA ALOULA Engineering Consultants","url":"https://almarhala-aloula.github.io/","logo":"https://almarhala-aloula.github.io/img/logo.png","image":"https://almarhala-aloula.github.io/img/og.jpg","telephone":"+966126124414","email":"office@firstphase.net","address":{"@type":"PostalAddress","addressLocality":"جدة","addressRegion":"منطقة مكة المكرمة","postalCode":"23763","streetAddress":"حي الرحمانية","addressCountry":"SA"},"areaServed":"جدة","foundingDate":"2021","contactPoint":{"@type":"ContactPoint","telephone":"+966507766852","contactType":"customer service","availableLanguage":["ar","en"]},"knowsAbout":["التصميم المعماري","رخص البناء","منصة بلدي","الإشراف الهندسي","التصميم الداخلي","الأعمال المساحية"]}</script>
 
 <link rel="preload" href="assets/fonts/ibm-plex-sans-arabic-arabic-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=1797264320">
-<link rel="stylesheet" href="assets/nouf.css?v=1797264320">
+<link rel="stylesheet" href="assets/style.css?v=1797267506">
+<link rel="stylesheet" href="assets/nouf.css?v=1797267506">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfessionalService","name":"المرحلة الأولى للاستشارات الهندسية","alternateName":"ALMARHALA ALOULA Engineering Consultants","url":"https://firstphase.net","telephone":"+966126124414","email":"office@firstphase.net","address":{"@type":"PostalAddress","streetAddress":"عمرو بن أبي وقاص، حي الرحمانية","addressLocality":"جدة","postalCode":"23763","addressCountry":"SA"},"areaServed":"SA","founder":{"@type":"Person","name":"م. يونس أسعد الفيفي"}}
 </script>
@@ -602,6 +602,10 @@
       <h2 class="h2">اعرف تصنيف أرضك.. قبل ما تصمم</h2>
       <p class="sub">خرائط البلديات الفرعية في جدة كما في أطلس المخطط المحلي. اختر البلدية، وقرّب على حيك، واقرأ رمز منطقتك (مثل «س ع / 4 / 60%») مع دليل الرموز. والتأكيد النهائي يكون من القرار المساحي ووثيقة الأمانة.</p>
     </div>
+    <a class="at-big" href="jeddah-atlas.html">
+      <span class="at-big-t"><small>جديد · خريطة متصلة بالإحداثيات</small><b>أطلس جدة الشامل 1430هـ</b><span>35 لوحة عالية الدقة (6533×4094) مركّبة في خريطة واحدة فوق شوارع جدة الحالية: ابحث بالحي أو العنوان أو الإحداثيات أو موقعك، واعرف تصنيف الموقع في الأطلس. <em>مرجع تاريخي — المرجع الحالي أطلس 1447 أدناه.</em></span></span>
+      <span class="btn">افتح الخريطة ←</span>
+    </a>
     <div class="at-tools"><input id="atSearch" type="search" placeholder="ابحث باسم البلدية… مثال: الشرفية، أبحر، العزيزية" aria-label="بحث"><button type="button" class="btn sm" id="atLegendBtn">📖 دليل الرموز</button></div>
     <div class="at-grid" id="atGrid"></div>
     <p class="at-src">المصدر: أطلس المخطط المحلي لمحافظة جدة — أمانة محافظة جدة (1447هـ / 2025م). خرائط صور معروضة بدقتها الأصلية في عارض بلاطات متعدد الدقة، وليست نظام معلومات جغرافية. للاسترشاد، والمرجع النظامي هو وثيقة الأمانة والقرار المساحي لكل قطعة.</p>
@@ -726,7 +730,7 @@
           <label><span>رقم البلوك</span><input name="blk"></label>
         </div>
         <h4 class="ld-h4">حدّد موقع أرضك على الخريطة <i>(اختياري)</i></h4>
-        <p class="ld-note">اضغط على موقع أرضك لتثبيت الدبوس، أو فعّل «قياس» وارسم حدودها التقريبية بالضغط على زواياها. الخريطة من OpenStreetMap للاسترشاد فقط، وما فيها حدود القطع الرسمية.</p>
+        <p class="ld-note">💡 تقدر تلقى موقع أرضك أسرع في <a href="jeddah-atlas.html">أطلس جدة الشامل</a> وترجع بزر «افتح في خريطة أرضك». اضغط على موقع أرضك لتثبيت الدبوس، أو فعّل «قياس» وارسم حدودها التقريبية بالضغط على زواياها. الخريطة من OpenStreetMap للاسترشاد فقط، وما فيها حدود القطع الرسمية.</p>
         <div class="ld-map" id="ldMap"><div class="ld-mapfb" id="ldMapFb">جاري تحميل الخريطة…</div></div>
         <div class="ld-mt"><button type="button" class="btn line sm" id="ldMeasure">📐 قياس المساحة</button><button type="button" class="btn line sm" id="ldMClear">مسح الرسم</button><span id="ldCoord" dir="ltr"></span></div>
         <div class="ld-act"><button class="btn">اعرض الملف التعريفي لأرضي</button><button type="button" class="btn line sm" data-back="2">رجوع</button></div>
@@ -794,7 +798,7 @@
     <div class="f-cols">
       <div><h4 data-i18n="n_services">خدماتنا</h4><ul id="fSvc"></ul></div>
       <div><h4 data-i18n="f_links">روابط</h4><ul>
-        <li><a href="#about" data-i18n="n_about">من نحن</a></li><li><a href="#projects" data-i18n="n_projects">أعمالنا</a></li><li><a href="#team" data-i18n="n_team">فريقنا</a></li><li><a href="#quote" data-i18n="cta_quote">اطلب عرض سعر</a></li><li><a href="#book">احجز موعد استشارة</a></li><li><a href="#hub">المرجع الهندسي</a></li><li><a href="references.html">المراجع النظامية</a></li><li><a href="#atlas">أطلس المخطط المحلي</a></li><li><a href="#land">خريطة أرضك</a></li><li><a href="privacy.html">سياسة الخصوصية</a></li></ul></div>
+        <li><a href="#about" data-i18n="n_about">من نحن</a></li><li><a href="#projects" data-i18n="n_projects">أعمالنا</a></li><li><a href="#team" data-i18n="n_team">فريقنا</a></li><li><a href="#quote" data-i18n="cta_quote">اطلب عرض سعر</a></li><li><a href="#book">احجز موعد استشارة</a></li><li><a href="#hub">المرجع الهندسي</a></li><li><a href="references.html">المراجع النظامية</a></li><li><a href="#atlas">أطلس المخطط المحلي</a></li><li><a href="#land">خريطة أرضك</a></li><li><a href="jeddah-atlas.html">أطلس جدة الشامل 1430</a></li><li><a href="privacy.html">سياسة الخصوصية</a></li></ul></div>
       <div><h4 data-i18n="f_lic">التراخيص</h4><ul class="mono">
         <li><span data-i18n="cr1s">الهيئة</span> 5100001025</li><li><span data-i18n="cr2s">س.ت</span> 4030415206</li><li><span data-i18n="cr3s">الغرفة</span> 7023330512</li></ul></div>
     </div>
@@ -827,17 +831,17 @@
   <div class="lb-count" id="lbCount"></div>
 </div>
 
-<script src="assets/data.js?v=1797264320"></script>
-<script src="assets/app.js?v=1797264320"></script>
+<script src="assets/data.js?v=1797267506"></script>
+<script src="assets/app.js?v=1797267506"></script>
 <script>window.ATLAS=[{"ar": "أبحر الشمالية", "id": "abhur-n", "w": 1026, "h": 1600, "kb": 577}, {"ar": "أبحر", "id": "abhur", "w": 1253, "h": 1600, "kb": 752}, {"ar": "ابرق الرغامة", "id": "abraq", "w": 1600, "h": 788, "kb": 371}, {"ar": "البلد", "id": "balad", "w": 1332, "h": 1600, "kb": 653}, {"ar": "الجامعة", "id": "jamiah", "w": 1600, "h": 1221, "kb": 997}, {"ar": "الجنوب", "id": "south", "w": 1600, "h": 1005, "kb": 244}, {"ar": "الشرفية", "id": "sharafiyah", "w": 1600, "h": 825, "kb": 621}, {"ar": "العزيزية", "id": "aziziyah", "w": 1600, "h": 833, "kb": 562}, {"ar": "المطار", "id": "matar", "w": 1534, "h": 1600, "kb": 838}, {"ar": "المليساء", "id": "mulaysa", "w": 870, "h": 1600, "kb": 252}, {"ar": "ام السلم", "id": "umm-salam", "w": 1600, "h": 1081, "kb": 565}, {"ar": "بريمان", "id": "briman", "w": 1505, "h": 1600, "kb": 528}, {"ar": "ثول", "id": "thuwal", "w": 1600, "h": 1538, "kb": 341}, {"ar": "جدة الجديدة", "id": "new-jeddah", "w": 1470, "h": 1600, "kb": 1032}, {"ar": "ذهبان", "id": "dhahban", "w": 1600, "h": 1299, "kb": 661}, {"ar": "طيبة", "id": "taibah", "w": 1600, "h": 1005, "kb": 375}];</script>
-<script src="assets/atlas.js?v=1797264320"></script>
-<script src="assets/nouf-regs.js?v=1797264320"></script>
-<script src="assets/nouf.js?v=1797264320"></script>
-<script src="assets/land.js?v=1797264320"></script>
-<script src="assets/hub-data.js?v=1797264320"></script>
-<script src="assets/hub.js?v=1797264320"></script>
-<script src="assets/case.js?v=1797264320"></script>
-<script src="assets/tools.js?v=1797264320"></script>
-<script src="assets/portal.js?v=1797264320"></script>
+<script src="assets/atlas.js?v=1797267506"></script>
+<script src="assets/nouf-regs.js?v=1797267506"></script>
+<script src="assets/nouf.js?v=1797267506"></script>
+<script src="assets/land.js?v=1797267506"></script>
+<script src="assets/hub-data.js?v=1797267506"></script>
+<script src="assets/hub.js?v=1797267506"></script>
+<script src="assets/case.js?v=1797267506"></script>
+<script src="assets/tools.js?v=1797267506"></script>
+<script src="assets/portal.js?v=1797267506"></script>
 </body>
 </html>

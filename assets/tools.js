@@ -59,28 +59,4 @@ $$("#pane-tools .tool").forEach(function(t){
 /* Pillar "tools" link opens the tools tab */
 $$('.pl-i[data-tab]').forEach(function(a){ a.addEventListener("click",function(){ var b=document.querySelector('#hub .tabs [data-tab="'+a.dataset.tab+'"]'); if(b) setTimeout(function(){b.click();},50); }); });
 
-/* ---------- 3D Studio (model-viewer, loaded on demand) ---------- */
-var view=$("#stView"); if(!view) return;
-var GLB="models/villa.glb", mv=null;
-var L={day:{exp:1.05,env:"neutral",bg:"linear-gradient(#cfe3f3,#f3efe7)",sh:1},dusk:{exp:.85,env:"neutral",bg:"linear-gradient(#f5b46b,#5a3b4d)",sh:.7},night:{exp:.45,env:"neutral",bg:"linear-gradient(#0b1424,#1d2433)",sh:.3}};
-function light(k){ if(!mv) return; var x=L[k]; mv.exposure=x.exp; mv.shadowIntensity=x.sh; view.style.background=x.bg; $$(".st-ctrl [data-l]").forEach(function(b){b.classList.toggle("on",b.dataset.l===k);}); }
-function load(){
-  if(mv) return; $("#stGo").textContent="جاري التحميل…";
-  var s=document.createElement("script"); s.type="module"; s.src="assets/vendor/model-viewer.min.js";
-  document.head.appendChild(s);
-  mv=document.createElement("model-viewer");
-  mv.setAttribute("src",GLB); mv.setAttribute("alt","نموذج ثلاثي الأبعاد لفيلا من تصميم المكتب");
-  ["camera-controls","auto-rotate","touch-action","shadow-intensity"].forEach(function(a){mv.setAttribute(a,a==="touch-action"?"pan-y":a==="shadow-intensity"?"1":"");});
-  mv.setAttribute("camera-orbit","35deg 70deg auto"); mv.setAttribute("environment-image","neutral"); mv.setAttribute("interaction-prompt","auto");
-  mv.addEventListener("load",function(){ $("#stLoad").remove(); });
-  mv.addEventListener("error",function(){ $("#stGo").textContent="تعذّر تحميل النموذج"; });
-  view.appendChild(mv); light("day");
-}
-$("#stGo").onclick=load;
-new IntersectionObserver(function(es){ if(es[0].isIntersecting && (navigator.connection?!navigator.connection.saveData:true) && innerWidth>900) load(); },{rootMargin:"200px"}).observe(view);
-$$(".st-ctrl [data-l]").forEach(function(b){ b.onclick=function(){ load(); light(b.dataset.l); }; });
-$("#stRot").onclick=function(){ if(!mv) return load(); var on=!mv.hasAttribute("auto-rotate"); if(on) mv.setAttribute("auto-rotate",""); else mv.removeAttribute("auto-rotate"); this.classList.toggle("on",on); };
-$("#stShot").onclick=function(){ if(!mv||!mv.toDataURL) return; var a=document.createElement("a"); a.href=mv.toDataURL("image/png"); a.download="almarhala-3d.png"; a.click(); };
-$("#stFull").onclick=function(){ var el=view; (el.requestFullscreen||el.webkitRequestFullscreen||function(){}).call(el); };
-$("#stShare").onclick=function(){ var u=location.origin+location.pathname+"#studio"; if(navigator.share) navigator.share({title:"استوديو 3D — المرحلة الأولى",url:u}).catch(function(){}); else { try{navigator.clipboard.writeText(u);}catch(e){} this.textContent="✓ نُسخ الرابط"; } };
 })();

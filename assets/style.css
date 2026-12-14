@@ -858,12 +858,12 @@ html,body,.sec,.sv,.card,.bk-card,.p-search{transition:background-color .5s,colo
 /* ================= Platform pillars ================= */
 .pl-wrap{background:var(--ink);padding:0 0 34px;position:relative;z-index:3}
 .pl-t{color:var(--o);font-weight:700;font-size:.85rem;text-align:center;margin:0 0 14px;padding-top:26px;letter-spacing:.5px}
-.pl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.pl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .pl-i{display:grid;justify-items:center;text-align:center;gap:4px;padding:18px 10px;border-radius:18px;background:var(--ink2);border:1px solid var(--line);color:#fff;font:inherit;cursor:pointer;transition:.35s var(--ease)}
 .pl-i:hover{transform:translateY(-4px);border-color:var(--o);background:var(--ink3)}
 .pl-i svg{width:30px;height:30px;fill:none;stroke:var(--o);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;margin-bottom:4px}
 .pl-i b{font-size:.95rem}.pl-i span{font-size:.75rem;color:var(--stone)}
-@media(max-width:860px){.pl{grid-template-columns:repeat(2,minmax(0,1fr))}.pl-i:last-child{grid-column:span 2}}
+@media(max-width:860px){.pl{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* ================= 3D Studio ================= */
 .st{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:40px;align-items:center}

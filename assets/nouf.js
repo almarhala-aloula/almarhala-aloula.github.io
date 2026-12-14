@@ -166,8 +166,11 @@ function form(html,onsubmit){ var f=document.createElement("form"); f.className=
   f.onsubmit=function(e){e.preventDefault(); onsubmit(f);}; var i=f.querySelector("input"); if(i) setTimeout(function(){i.focus();},300); return f; }
 
 function menu(){
-  chips([["🏗️ وش أقدر أبني في أرضي؟",calc],["💰 أحدد سعر خدمتي بنفسي",price],["📄 رخصة البناء",function(){answer("رخصة")}],["🎨 واجهات جدة الحجازية",function(){answer("حجازي")}],["👷 أكلم مهندس",human]]);
+  chips([["🏗️ وش أقدر أبني في أرضي؟",calc],["💰 أحدد سعر خدمتي بنفسي",price],["📚 تصفّح الأسئلة الشائعة",cats],["📄 رخصة البناء",function(){answer("رخصة")}],["🎨 واجهات جدة الحجازية",function(){answer("حجازي")}],["👷 أكلم مهندس",human]]);
 }
+var CATS=window.KB_CATS||[];
+function cats(){ bot("اختر الموضوع اللي يهمك 👇",function(){ chips(CATS.map(function(c){ return [c[1],function(){ qs(c[0]); }]; }).concat([["↩️ القائمة",menu]])); },500); }
+function qs(c){ var L=KB.filter(function(it){return it.c===c&&it.q;}); bot("هذي أكثر الأسئلة اللي تجينا 👇 اختر سؤالك أو اكتبه بأسلوبك",function(){ chips(L.map(function(it){ return [it.q,function(){ show(it); }]; }).concat([["📚 موضوع ثاني",cats]])); },500); }
 function greet(){
   var h=new Date().getHours(), g=h<12?"صباح الخير":"مساء الخير";
   bot(g+" وأهلاً فيك 🌿 أنا <b>نوف</b>، مهندستك الذكية في مكتب المرحلة الأولى للاستشارات الهندسية.\nأقدر أحسب لك وش تبني في أرضك، وأشرح لك الاشتراطات، وأجهز لك عرض سعر رسمي خلال دقيقتين. كيف أخدمك؟",menu);
@@ -179,15 +182,33 @@ function route(q){
   if(C.aiEndpoint){ return ai(q); }
   answer(q);
 }
-function answer(q){
-  if(/سعر|اسعار|أسعار|كم تاخذ|كم تأخذ|بكم/.test(q)&&!/متر|تكلف/.test(q)){ return bot("عندنا طريقة ما تلقاها في مكان ثاني 😊 <b>أنت تحدد السعر</b> اللي تشوفه مناسب لخدمتك، وأنا أراجعه معك بكل شفافية. نجرب؟",function(){chips([["يلا نجرب",price],["لاحقاً",menu]]);}); }
-  var best=null,score=0; KB.forEach(function(it){ var s=0; it.k.forEach(function(k){ if(q.indexOf(k)>-1) s+=k.length; }); if(s>score){score=s;best=it;} });
-  if(!best){ bot("سؤال حلو 👌 وأبغى أعطيك جواب دقيق مو تخمين، فخلني أوصله لمهندس مختص يرد عليك بنفسه.",function(){chips([["نعم، حوّلني لمهندس",human],["أرجع للقائمة",menu]]);}); return; }
-  bot(best.a,function(){
-    if(best.action==="calc") chips([["احسب أرضي الآن",calc],["لا، شكراً",menu]]);
-    else if(best.action==="price") chips([["يلا نجرب",price],["لاحقاً",menu]]);
-    else chips([["سؤال ثاني",function(){bot("تفضل، اكتب سؤالك 👇");}],["أكلم مهندس",human],["القائمة",menu]]);
+function norm(t){ return String(t).toLowerCase().replace(/[أإآا]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/[ؤئ]/g,"ء").replace(/[ً-ْـ]/g,"").replace(/[^؀-ۿa-z0-9 ]/g," ").replace(/\s+/g," ").trim(); }
+var STOP={"في":1,"من":1,"على":1,"عن":1,"هل":1,"وش":1,"ايش":1,"كيف":1,"كم":1,"ابغى":1,"ابي":1,"عندي":1,"انا":1,"او":1,"و":1,"ما":1,"لو":1,"مع":1,"الى":1,"اللي":1,"هذا":1,"هذي":1};
+function words(t){ return norm(t).split(" ").filter(function(w){ return w.length>1&&!STOP[w]; }); }
+function scoreOf(it,q){ var nq=norm(q),s=0; it.k.forEach(function(k){ if(nq.indexOf(norm(k))>-1) s+=norm(k).length+3; });
+  if(it.q){ var qw=words(it.q); words(q).forEach(function(w){ qw.forEach(function(x){ if(x===w||(w.length>3&&(x.indexOf(w)>-1||w.indexOf(x)>-1))) s+=2; }); }); }
+  return s; }
+function related(it){ return KB.filter(function(x){ return x!==it&&x.q&&x.c===it.c; }).slice(0,2); }
+function show(it){
+  bot(md(it.a),function(){
+    var L=[];
+    if(it.action==="calc") L.push(["📐 احسب أرضي الآن",calc]);
+    else if(it.action==="price") L.push(["💰 يلا نجرب",price]);
+    else if(it.action==="projects") L.push(["🏛️ شوف أعمالنا",function(){ var t=document.getElementById("projects"); if(t){ t.scrollIntoView({behavior:"smooth"}); if(MOB()) chat.querySelector(".nc-x").click(); } }]);
+    related(it).forEach(function(r){ L.push([r.q,function(){ show(r); }]); });
+    L.push(["📚 أسئلة ثانية",cats],["👷 أكلم مهندس",human]);
+    chips(L);
   });
+}
+function answer(q){
+  if(/(^|\s)(سعر|اسعار|أسعار|بكم)(\s|$|؟|\?)|كم تاخذ|كم تأخذ|عرض سعر/.test(q)&&!/متر|تكلف/.test(q)){ return bot("عندنا طريقة ما تلقاها في مكان ثاني 😊 <b>أنت تحدد السعر</b> اللي تشوفه مناسب لخدمتك، وأنا أراجعه معك بكل شفافية. نجرب؟",function(){chips([["يلا نجرب",price],["لاحقاً",menu]]);}); }
+  if(/^(هلا|مرحبا|السلام|اهلا|أهلا|هاي|سلام)/.test(q.trim())) return bot("هلا والله وأهلين 🌿 تفضل اسأل عن أي شيء يخص أرضك أو مشروعك، أو اختر من هنا 👇",menu);
+  if(/شكر|يعطيك العافيه|يعطيك العافية|تسلم|مشكور/.test(q)) return bot("العفو، بالخدمة دايماً 🌿 فيه شيء ثاني أقدر أساعدك فيه؟",function(){ chips([["📚 أسئلة شائعة",cats],["👷 أكلم مهندس",human]]); });
+  var ranked=KB.map(function(it){ return [scoreOf(it,q),it]; }).filter(function(x){return x[0]>0;}).sort(function(a,b){return b[0]-a[0];});
+  if(ranked.length&&ranked[0][0]>=5) return show(ranked[0][1]);
+  var sug=ranked.slice(0,3).map(function(x){return x[1];}).filter(function(it){return it.q;});
+  if(sug.length){ return bot("خلني أتأكد إني فهمتك صح 🤔 تقصد واحد من هذي؟",function(){ chips(sug.map(function(it){return [it.q,function(){show(it);}];}).concat([["لا، سؤال ثاني — حوّلني لمهندس",human]])); }); }
+  bot("سؤال حلو 👌 وما أبغى أعطيك جواب تخمين. تقدر تختار من الأسئلة الشائعة، أو أوصل سؤالك لمهندس مختص يرد عليك بنفسه.",function(){chips([["📚 الأسئلة الشائعة",cats],["👷 حوّلني لمهندس",human],["↩️ القائمة",menu]]);});
 }
 var HIST=[];
 function md(t){ t=String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); return t.replace(/\*\*([^*\n]+)\*\*/g,"<b>$1</b>"); }
@@ -360,7 +381,7 @@ function quote(q){
   '<table><tr><th>#</th><th>البيان</th><th>المبلغ (ريال)</th></tr><tr><td>1</td><td>'+q.svc.ar+'</td><td>'+fmt(q.v)+'</td></tr><tr><td></td><td>ضريبة القيمة المضافة 15%</td><td>'+fmt(vat)+'</td></tr><tr class="tot"><td></td><td>الإجمالي</td><td>'+fmt(q.v+vat)+'</td></tr></table>'+
   '<p><b>نطاق العمل:</b></p><ul><li>'+q.svc.incl.join("</li><li>")+'</li></ul>'+
   '<p class="note"><b>الشروط:</b> '+C.terms+'</p>'+
-  '<div class="sig"><div><p><b>توقيع العميل</b> (وقّع بإصبعك أو الماوس)</p><canvas id="cv"></canvas><button onclick="clr()" style="margin-top:6px;font:inherit;border:0;background:none;color:#c2611b;cursor:pointer">مسح التوقيع</button></div><div><p><b>عن المكتب</b></p><p style="font-size:13px">م. يونس أسعد الفايقي<br>المدير العام</p></div></div>'+
+  '<div class="sig"><div><p><b>توقيع العميل</b> (وقّع بإصبعك أو الماوس)</p><canvas id="cv"></canvas><button onclick="clr()" style="margin-top:6px;font:inherit;border:0;background:none;color:#c2611b;cursor:pointer">مسح التوقيع</button></div><div><p><b>عن المكتب</b></p><p style="font-size:13px">م. يونس أسعد الفيفي<br>المدير العام</p></div></div>'+
   '<div class="stamp">المرحلة الأولى<br>للاستشارات الهندسية<br>جدة</div>';
   var js='var c=document.getElementById("cv"),x=c.getContext("2d"),d=false,signed=false;function rs(){var r=c.getBoundingClientRect();c.width=r.width*2;c.height=r.height*2;x.scale(2,2);x.lineWidth=2.2;x.lineCap="round";x.strokeStyle="#1d1f22"}rs();'+
   'function p(e){var r=c.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]}'+

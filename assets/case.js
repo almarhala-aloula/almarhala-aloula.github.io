@@ -21,16 +21,18 @@ var SCOPE_EN={res:["Architecture","Facades","Construction drawings"],com:["Archi
 /* ---------- case modal ---------- */
 var box=document.createElement("div"); box.id="case"; box.setAttribute("aria-hidden","true"); box.setAttribute("role","dialog");
 box.innerHTML='<div class="cs-in"><button class="cs-x" aria-label="close">✕</button>'+
- '<div class="cs-media"><div class="cs-main"><img alt=""><button class="cs-zoom" aria-label="fullscreen">⤢</button><button class="cs-a cs-p" aria-label="prev">‹</button><button class="cs-a cs-n" aria-label="next">›</button><span class="cs-ct"></span></div><div class="cs-th"></div></div>'+
+ '<div class="cs-media"><div class="cs-main"><img alt=""><video muted loop playsinline preload="none"></video><button class="cs-zoom" aria-label="fullscreen">⤢</button><button class="cs-a cs-p" aria-label="prev">‹</button><button class="cs-a cs-n" aria-label="next">›</button><span class="cs-ct"></span></div><div class="cs-th"></div></div>'+
  '<div class="cs-body"><p class="cs-k"></p><h3></h3><p class="cs-l"></p><dl class="cs-f"></dl><h4 class="cs-sh"></h4><ul class="cs-sc"></ul><p class="cs-d"></p>'+
  '<div class="cs-cta"><button class="btn cs-like"></button><button class="btn ghost cs-share"></button></div>'+
  '<div class="cs-nav"><button class="cs-pp"></button><button class="cs-np"></button></div></div></div>';
 document.body.appendChild(box);
 var cur=0, imgs=[], ii=0;
-function setImg(k){ ii=(k+imgs.length)%imgs.length; var im=$(".cs-main img",box); im.style.opacity=0; var n=new Image(); n.onload=function(){im.src=n.src; im.style.opacity=1;}; n.src="img/"+imgs[ii]+".jpg";
+function setImg(k){ ii=(k+imgs.length)%imgs.length; var im=$(".cs-main img",box), vd=$(".cs-main video",box);
+  if(imgs[ii].indexOf("vid:")===0){ im.style.opacity=0; vd.src=imgs[ii].slice(4); vd.style.display="block"; vd.play().catch(function(){}); }
+  else { vd.pause(); vd.style.display="none"; im.style.opacity=0; var n=new Image(); n.onload=function(){im.src=n.src; im.style.opacity=1;}; n.src="img/"+imgs[ii]+".jpg"; }
   $(".cs-ct",box).textContent=(ii+1)+" / "+imgs.length; $$(".cs-th button",box).forEach(function(b,j){b.classList.toggle("on",j===ii); if(j===ii) b.scrollIntoView({block:"nearest",inline:"center",behavior:"smooth"});}); }
 function openCase(i){
-  cur=(i+PR.length)%PR.length; var p=PR[cur], o=L(p), E=en(); imgs=[p.img].concat(p.more||[]);
+  cur=(i+PR.length)%PR.length; var p=PR[cur], o=L(p), E=en(); imgs=(p.vid?["vid:"+p.vid]:[]).concat([p.img],p.more||[]);
   $(".cs-k",box).textContent=(CAT[p.cat]||["",""])[E?1:0]+((p.tags||[]).indexOf("hej")>-1?(E?" · Hejazi":" · حجازي"):"")+(p.yr?" · "+p.yr:"");
   $("h3",box).textContent=o.t; $(".cs-l",box).textContent="📍 "+o.l;
   var f=[]; if(o.ty) f.push([E?"Type":"النوع",o.ty]); f.push([E?"Location":"الموقع",o.l]); if(p.yr) f.push([E?"Year":"السنة",p.yr]); if(o.ar) f.push([E?"Area":"المساحة",o.ar]); f.push([E?"Images":"اللقطات",imgs.length]);
@@ -41,7 +43,7 @@ function openCase(i){
   $(".cs-d",box).textContent=o.d||(GEN[p.cat]||["",""])[E?1:0];
   $(".cs-like",box).textContent=E?"I want a similar project":"أبغى مشروع مشابه";
   $(".cs-share",box).textContent=E?"Share":"مشاركة المشروع";
-  $(".cs-th",box).innerHTML=imgs.map(function(x,j){var t=x.indexOf("pr/")===0?x.replace(/\/(\d+)$/,"/t/$1"):x;return '<button aria-label="'+(j+1)+'"><img src="img/'+t+'.jpg" alt="" loading="lazy"></button>';}).join("");
+  $(".cs-th",box).innerHTML=imgs.map(function(x,j){ if(x.indexOf("vid:")===0) return '<button class="th-v" aria-label="video"><img src="img/'+(p.th||p.img)+'.jpg" alt=""><i>▶</i></button>'; var t=x.indexOf("pr/")===0?x.replace(/\/([\w]+)$/,"/t/$1"):x;return '<button aria-label="'+(j+1)+'"><img src="img/'+t+'.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src=\'img/'+x+'.jpg\'"></button>';}).join("");
   $$(".cs-th button",box).forEach(function(b,j){b.onclick=function(){setImg(j);};});
   var pp=PR[(cur-1+PR.length)%PR.length], np=PR[(cur+1)%PR.length];
   $(".cs-pp",box).innerHTML="<small>"+(E?"Previous":"المشروع السابق")+"</small>"+L(pp).t; $(".cs-np",box).innerHTML="<small>"+(E?"Next":"المشروع التالي")+"</small>"+L(np).t;
@@ -50,13 +52,13 @@ function openCase(i){
   box.classList.add("open"); box.setAttribute("aria-hidden","false"); document.body.classList.add("lock");
   try{history.replaceState(null,"","#p="+(p.id||cur));}catch(e){}
 }
-function closeCase(){ box.classList.remove("open"); box.setAttribute("aria-hidden","true"); document.body.classList.remove("lock"); try{history.replaceState(null,"",location.pathname+location.search+"#projects");}catch(e){} }
+function closeCase(){ var v=$(".cs-main video",box); if(v) v.pause(); box.classList.remove("open"); box.setAttribute("aria-hidden","true"); document.body.classList.remove("lock"); try{history.replaceState(null,"",location.pathname+location.search+"#projects");}catch(e){} }
 window.openCase=openCase;
 $(".cs-x",box).onclick=closeCase;
 box.addEventListener("click",function(e){if(e.target===box)closeCase();});
 $(".cs-n",box).onclick=function(){setImg(ii+1);}; $(".cs-p",box).onclick=function(){setImg(ii-1);};
 $(".cs-np",box).onclick=function(){openCase(cur+1);}; $(".cs-pp",box).onclick=function(){openCase(cur-1);};
-$(".cs-zoom",box).onclick=function(){ var o=L(PR[cur]); window.openGallery&&window.openGallery(imgs.map(function(x){return {src:"img/"+x+".jpg",t:o.t,l:o.l};}),ii); };
+$(".cs-zoom",box).onclick=function(){ var o=L(PR[cur]); if(imgs[ii].indexOf("vid:")===0){ var v=$(".cs-main video",box); (v.requestFullscreen||v.webkitEnterFullscreen||function(){}).call(v); return; } var G=imgs.filter(function(x){return x.indexOf("vid:")!==0;}); window.openGallery&&window.openGallery(G.map(function(x){return {src:"img/"+x+".jpg",t:o.t,l:o.l};}),Math.max(0,G.indexOf(imgs[ii]))); };
 $(".cs-like",box).onclick=function(){ var p=PR[cur]; waOpen((en()?"Hello, I'd like a project similar to: ":"السلام عليكم، أبغى مشروع مشابه لـ: ")+p.ar.t+" ("+p.ar.l+")\n"+location.origin+location.pathname+"#p="+(p.id||cur)); };
 $(".cs-share",box).onclick=function(){ var p=PR[cur], u=location.origin+location.pathname+"#p="+(p.id||cur), t=L(p).t;
   if(navigator.share){navigator.share({title:t,url:u}).catch(function(){});} else { try{navigator.clipboard.writeText(u);}catch(e){} toast(en()?"Link copied":"تم نسخ رابط المشروع"); } };
@@ -159,7 +161,7 @@ var played=false; new IntersectionObserver(function(es){ if(es[0].isIntersecting
 (function(){
 var $=function(s){return document.querySelector(s)}, $$=function(s){return [].slice.call(document.querySelectorAll(s))};
 var P=[
- {t:"فيلا دوبلكس",p:"duplex",f:[["الدور الأرضي","p3d/dup_2d","p3d/dup_3d_g"],["الدور الأول",null,"p3d/dup_3d_f"],["السطح",null,"p3d/dup_3d_r"]]},
+ {t:"فيلا الرواشين الحجازية",p:"fanar",f:[["الدور الأرضي","p3d/dup_2d","p3d/dup_3d_g"],["الدور الأول",null,"p3d/dup_3d_f"],["السطح",null,"p3d/dup_3d_r"]]},
  {t:"فيلا بسطح مفتوح",p:"fadeela_v",f:[["الدور الأول","p3d/qr_2d_f","p3d/qr_3d_f"],["السطح والملحق","p3d/qr_2d_r","p3d/qr_3d_r"]]}
 ];
 var st=$("#p3Stage"); if(!st) return; var a=$("#p32"), b=$("#p33"), r=$("#p3R"), cur=0, fl=0;
@@ -189,4 +191,14 @@ function apply(n){ H.classList.toggle("night",n); var m=document.querySelector('
 apply(pref()?pref()==="night":autoNight());
 if(b) b.onclick=function(){ var n=!H.classList.contains("night"); try{ if(n===autoNight()) localStorage.removeItem("fp_theme"); else localStorage.setItem("fp_theme",n?"night":"day"); }catch(e){} apply(n); };
 setInterval(function(){ if(!pref()) apply(autoNight()); },600000);
+})();
+
+/* ---------- project card video preview ---------- */
+(function(){
+  function wire(){ document.querySelectorAll(".pc").forEach(function(card){ var p=(window.PROJECTS||[])[+card.dataset.i]; if(!p||!p.vid||card.querySelector(".pc-vid")) return;
+    var b=document.createElement("span"); b.className="pc-vbadge"; b.textContent="🎬 فيلم"; card.appendChild(b);
+    if(matchMedia("(hover:hover)").matches){ var v=document.createElement("video"); v.className="pc-vid"; v.muted=true; v.loop=true; v.playsInline=true; v.preload="none"; card.insertBefore(v,card.querySelector("figcaption"));
+      card.addEventListener("mouseenter",function(){ if(!v.src) v.src=p.vid; v.play().then(function(){card.classList.add("vplay");}).catch(function(){}); });
+      card.addEventListener("mouseleave",function(){ v.pause(); card.classList.remove("vplay"); }); } }); }
+  wire(); new MutationObserver(wire).observe(document.getElementById("pGrid")||document.body,{childList:true});
 })();

@@ -912,3 +912,5 @@ html.night .t-act button{border-color:#2c3036}
 html.night .tm .tm-d{color:#bdb3a6}
 html.night .bk-done{color:#7ee2a0}
 html.night .sv .n{color:#8a8f96}
+.f-dev{font-size:.78rem;opacity:.8}.f-dev a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:760px){.f-bot{flex-wrap:wrap;gap:8px;justify-content:center;text-align:center}}

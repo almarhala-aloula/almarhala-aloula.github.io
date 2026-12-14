@@ -166,7 +166,7 @@ function form(html,onsubmit){ var f=document.createElement("form"); f.className=
   f.onsubmit=function(e){e.preventDefault(); onsubmit(f);}; var i=f.querySelector("input"); if(i) setTimeout(function(){i.focus();},300); return f; }
 
 function menu(){
-  chips([["🏗️ وش أقدر أبني في أرضي؟",calc],["📐 اشتراطات البناء (موثّقة بالمصدر)",regCats],["💰 أحدد سعر خدمتي بنفسي",price],["📚 أسئلة عن المكتب والخدمات",cats],["🎨 واجهات جدة الحجازية",function(){answer("حجازي")}],["👷 أكلم مهندس",human]]);
+  chips([["🏗️ وش أقدر أبني في أرضي؟",calc],["📐 اشتراطات البناء (موثّقة بالمصدر)",regCats],["🗺️ خريطة أرضك (من رقم الصك)",function(){ chat.querySelector(".nc-x").click(); var t=document.getElementById("land"); if(t) t.scrollIntoView({behavior:"smooth"}); }],["💰 أحدد سعر خدمتي بنفسي",price],["📚 أسئلة عن المكتب والخدمات",cats],["🎨 واجهات جدة الحجازية",function(){answer("حجازي")}],["👷 أكلم مهندس",human]]);
 }
 var CATS=window.KB_CATS||[];
 var RG=window.NOUF_REGS||{sources:[],reqs:[],questions:[]}, REQM={}, SRCM={};
@@ -257,7 +257,57 @@ function review(rq){
     });
   });
 }
+
+/* ===== سياق الأرض من «خريطة أرضك» — نوف لا تستنتج أي سماح أو منع من الاستخدام وحده ===== */
+var LANDX=null, LANDCK=[];
+function lv(x){ return x?"<b>"+esc(x)+"</b>":"<i>غير متاح من المصدر الحالي</i>"; }
+function landUse(){
+  var L=LANDX; if(!(L.use1||L.use2||L.use3)) return "ما وصلتني بيانات الاستخدام من المنصة 🙏 افتح قطعتك في منصة الخرائط الحضرية وانقل «الاستخدام الرئيسي» و«الثانوي» كما تظهر لك، وأقرأها معك.";
+  return "بحسب البيانات اللي نقلتها من المنصة الرسمية:\n• الاستخدام الرئيسي: "+lv(L.use1)+"\n• الاستخدام الثانوي: "+lv(L.use2)+"\n• استخدام الأرض: "+lv(L.use3)+
+   "\n\n<b>الفرق بينهم:</b> الرئيسي هو التصنيف العام للقطعة في المخطط المعتمد (سكني، تجاري، خدمات…)، والثانوي واستخدام الأرض يحددون النوع التفصيلي داخله (مثل «مباني سكنية»). وهذا يحدد نوع المبنى المسموح، لكن الضوابط التفصيلية (النسبة والأدوار والارتدادات) تجي من تصنيف المنطقة في المخطط المحلي.\n\n⚠️ البيانات منقولة يدوياً ولم يتحقق منها المكتب بعد.";
+}
+function landMixed(){
+  var L=LANDX;
+  return "الاستخدام المسجل لقطعتك: "+lv(L.use1||L.use3)+".\n\nما أقدر أأكد لك إمكانية <b>التطوير السكني التجاري</b> من الاستخدام وحده، حتى لو كانت المنطقة تجارية بشكل عام. لازم نتحقق من:\n• تصنيف القطعة في المخطط المحلي (في جدة: محاور تجارية «ت ح» أو شوارع تجارية «ت ر»…)\n• عرض الشارع اللي تطل عليه القطعة\n• ضوابط المخطط نفسه ونظام البناء المسجل: "+lv(L.bsys)+"\n\nأجهّز لك طلب مراجعة هندسية لهذا السؤال؟";
+}
+function landRegs(){
+  var L=LANDX;
+  return "اللي عندي من المنصة: نظام البناء "+lv(L.bsys)+".\n\nالضوابط التفصيلية ما أعطيك أرقامها لقطعتك من تخمين، لأنها تختلف حسب التصنيف. اللي أقدر أسويه:\n• أشرح لك الاشتراطات العامة الموثّقة بالمادة والصفحة (الارتدادات، النسب، الأدوار، المواقف…)\n"+(L.city==="جدة"?"• أفتح لك أطلس المخطط المحلي لجدة عشان تقرأ رمز منطقتك\n":"")+"• وبعدها يأكد المهندس اللي ينطبق على قطعتك بالضبط.";
+}
+function landCheck(){ return "<b>📋 قائمة التحقق قبل بدء التصميم</b> — لقطعة "+esc(LANDX.plot)+" بمخطط "+esc(LANDX.plan)+":\n"+LANDCK.map(function(c){ return (c[0]?"✅ ":"⬜ ")+esc(c[1]); }).join("\n")+"\n\nالمكتب يقدر يتولى البنود الناقصة كلها معك."; }
+function landServices(){ return "حسب وضع أرضك، هذي خدمات المكتب اللي تناسبك:\n• <b>دراسة أولية للأرض</b>: التحقق من التصنيف والضوابط ومساحات البناء الممكنة\n• <b>التصميم المعماري</b> وفق الاشتراطات والهوية العمرانية\n• <b>استخراج رخصة البناء</b> عبر بلدي\n"+(/مبن/.test(LANDX.stat||"")?"• <b>تعديل وضع أو إضافة على مبنى قائم</b>\n":"")+"• <b>الإشراف على التنفيذ</b>"; }
+function landMenu(){ chips([["وش الاستخدام المسجل لأرضي؟",function(){ add("وش الاستخدام المسجل لأرضي؟","me"); bot(md(landUse()).replace(/&lt;(\/?)(b|i)&gt;/g,"<$1$2>"),landMenu); }],
+  ["هل أقدر أبني عمارة سكنية تجارية؟",function(){ add("هل أقدر أبني عمارة سكنية تجارية في أرضي؟","me"); bot(landMixed(),function(){ chips([["📨 نعم، جهّز طلب المراجعة",landReview],["🏬 اشتراطات العمائر السكنية التجارية",function(){ regQs("mixed"); }],["↩️ أسئلة أرضي",landMenu]]); }); }],
+  ["وش الاشتراطات اللي تنطبق على أرضي؟",function(){ add("وش الاشتراطات اللي تنطبق على أرضي؟","me"); bot(landRegs(),function(){ var L=[["📐 الاشتراطات الموثّقة",regCats]]; if(LANDX.city==="جدة"&&window.openAtlas) L.push(["🗺️ أطلس المخطط المحلي",function(){ chat.querySelector(".nc-x").click(); window.openAtlas(); }]); L.push(["📐 احسب أرضي",calc],["↩️ أسئلة أرضي",landMenu]); chips(L); }); }],
+  ["📋 وش أتحقق منه قبل التصميم؟",function(){ add("وش أحتاج أتحقق منه قبل ما أبدأ التصميم؟","me"); bot(landCheck(),landMenu); }],
+  ["🏗️ خدمات المكتب المناسبة لأرضي",function(){ add("وش الخدمات المناسبة لأرضي؟","me"); bot(landServices(),function(){ chips([["💰 أحدد سعر خدمتي",price],["📨 أرسل أرضي لمهندس",landReview],["↩️ أسئلة أرضي",landMenu]]); }); }],
+  ["📨 أرسل أرضي لمهندس",landReview]]); }
+function landReview(){
+  var wa=S.wa, t=(window.ALD_LAND?window.ALD_LAND.text():"")+"\n\nمحادثة نوف:\n"+LOG.slice(-6).join("\n");
+  notify("🗺️ طلب مراجعة أرض: مخطط "+LANDX.plan+" قطعة "+LANDX.plot);
+  bot("جهّزت ملف أرضك كامل مع رابط المنصة الرسمية ✅ اضغط وأرسله، ويرد عليك مهندس المكتب. وتذكّر إن كل اللي قلته <b>مبدئي</b> لين يعتمده المهندس.",function(){
+    card('<a class="btn" style="width:100%" target="_blank" rel="noopener" href="https://wa.me/'+wa+'?text='+encodeURIComponent("السلام عليكم، أبغى مراجعة هندسية لأرضي 👇\n\n"+t)+'">📨 إرسال ملف الأرض على واتساب</a>'); chips([["↩️ أسئلة أرضي",landMenu]]); });
+}
+window.noufLand=function(land,ck){
+  LANDX=JSON.parse(JSON.stringify(land||{})); LANDCK=ck||[]; openChat();
+  add("حلّلي أرضي يا نوف 🗺️","me"); LOG.push("سياق الأرض: "+(window.ALD_LAND?window.ALD_LAND.text():""));
+  var L=LANDX, miss=LANDCK.filter(function(c){return !c[0];}).length;
+  bot("استلمت ملف أرضك 👌\n<b>"+esc(L.city)+" · مخطط "+esc(L.plan)+" · قطعة "+esc(L.plot)+"</b>"+(L.muni?" · "+esc(L.muni):"")+
+    "\n• الاستخدام: "+lv(L.use1||L.use3)+"\n• نظام البناء: "+lv(L.bsys)+"\n• المساحة (المنصة): "+lv(L.parea&&L.parea+" م²")+" · (الصك): "+lv(L.darea&&L.darea+" م²")+
+    "\n\nعندك <b>"+miss+"</b> بنود لازم تتحقق قبل التصميم. البيانات منقولة من المنصة بيدك، فأتعامل معها كمعلومة مبدئية. وش تبغى تعرف؟",landMenu);
+};
+function landRoute(q){
+  if(!LANDX) return false;
+  if(!/ارضي|أرضي|ارضنا|أرضنا|قطعتي|القطعه|القطعة|قطعة الارض|قطعة الأرض/.test(q)) return false;
+  if(/تجاري|سكني تجاري|مختلط|محلات|معارض/.test(q)){ bot(landMixed(),function(){ chips([["📨 نعم، جهّز طلب المراجعة",landReview],["↩️ أسئلة أرضي",landMenu]]); }); return true; }
+  if(/استخدام|استعمال|تصنيف/.test(q)){ bot(md(landUse()).replace(/&lt;(\/?)(b|i)&gt;/g,"<$1$2>"),landMenu); return true; }
+  if(/اتحقق|أتحقق|قبل التصميم|ناقص|متطلبات|مستندات/.test(q)){ bot(landCheck(),landMenu); return true; }
+  if(/خدم|تسوون|تقدمون/.test(q)){ bot(landServices(),landMenu); return true; }
+  if(/اشتراط|ارتداد|نسب|ادوار|أدوار|ابني|أبني|اقدر|أقدر/.test(q)){ bot(landRegs(),landMenu); return true; }
+  return false;
+}
 function answer(q){
+  if(landRoute(q)) return;
   if(/(^|\s)(سعر|اسعار|أسعار|بكم)(\s|$|؟|\?)|كم تاخذ|كم تأخذ|عرض سعر/.test(q)&&!/متر|تكلف/.test(q)){ return bot("عندنا طريقة ما تلقاها في مكان ثاني 😊 <b>أنت تحدد السعر</b> اللي تشوفه مناسب لخدمتك، وأنا أراجعه معك بكل شفافية. نجرب؟",function(){chips([["يلا نجرب",price],["لاحقاً",menu]]);}); }
   if(/^(هلا|مرحبا|السلام|اهلا|أهلا|هاي|سلام)/.test(q.trim())) return bot("هلا والله وأهلين 🌿 تفضل اسأل عن أي شيء يخص أرضك أو مشروعك، أو اختر من هنا 👇",menu);
   if(/شكر|يعطيك العافيه|يعطيك العافية|تسلم|مشكور/.test(q)) return bot("العفو، بالخدمة دايماً 🌿 فيه شيء ثاني أقدر أساعدك فيه؟",function(){ chips([["📚 أسئلة شائعة",cats],["👷 أكلم مهندس",human]]); });

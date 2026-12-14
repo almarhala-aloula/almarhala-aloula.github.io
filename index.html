@@ -20,8 +20,8 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"مكتب المرحلة الأولى للاستشارات الهندسية","alternateName":"ALMARHALA ALOULA Engineering Consultants","url":"https://almarhala-aloula.github.io/","logo":"https://almarhala-aloula.github.io/img/logo.png","image":"https://almarhala-aloula.github.io/img/og.jpg","telephone":"+966126124414","email":"office@firstphase.net","address":{"@type":"PostalAddress","addressLocality":"جدة","addressRegion":"منطقة مكة المكرمة","postalCode":"23763","streetAddress":"حي الرحمانية","addressCountry":"SA"},"areaServed":"جدة","foundingDate":"2021","contactPoint":{"@type":"ContactPoint","telephone":"+966507766852","contactType":"customer service","availableLanguage":["ar","en"]},"knowsAbout":["التصميم المعماري","رخص البناء","منصة بلدي","الإشراف الهندسي","التصميم الداخلي","الأعمال المساحية"]}</script>
 
 <link rel="preload" href="assets/fonts/ibm-plex-sans-arabic-arabic-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=1797257731">
-<link rel="stylesheet" href="assets/nouf.css?v=1797257731">
+<link rel="stylesheet" href="assets/style.css?v=1797258855">
+<link rel="stylesheet" href="assets/nouf.css?v=1797258855">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfessionalService","name":"المرحلة الأولى للاستشارات الهندسية","alternateName":"ALMARHALA ALOULA Engineering Consultants","url":"https://firstphase.net","telephone":"+966126124414","email":"office@firstphase.net","address":{"@type":"PostalAddress","streetAddress":"عمرو بن أبي وقاص، حي الرحمانية","addressLocality":"جدة","postalCode":"23763","addressCountry":"SA"},"areaServed":"SA","founder":{"@type":"Person","name":"م. يونس أسعد الفيفي"}}
 </script>
@@ -50,6 +50,7 @@
     <a href="#projects" data-i18n="n_projects">أعمالنا</a>
     <a href="#evolve">رحلة التعديل</a>
     <a href="#hub">المرجع الهندسي</a>
+    <a href="#land">خريطة أرضك</a>
     <a href="#book">احجز موعد</a>
     <a href="#portal" class="nav-pt">متابعة مشروعي</a>
     <a href="#contact" data-i18n="n_contact">تواصل</a>
@@ -100,6 +101,7 @@
       
       <button type="button" class="pl-i" onclick="window.openNouf&&window.openNouf()"><svg viewBox="0 0 24 24"><path d="M12 3a7 7 0 0 1 7 7v3a7 7 0 0 1-14 0v-3a7 7 0 0 1 7-7zM9 11h.01M15 11h.01M9 15c1.5 1 4.5 1 6 0M12 1v2"/></svg><b>المساعد الذكي</b><span>نوف تجاوبك فوراً</span></button>
       <a href="#atlas" class="pl-i"><svg viewBox="0 0 24 24"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/></svg><b>أطلس المخطط المحلي</b><span>اعرف تصنيف أرضك في جدة</span></a>
+      <a href="#land" class="pl-i"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><b>خريطة أرضك</b><span>من الصك إلى الخريطة الرسمية</span></a>
       <a href="#hub" class="pl-i" data-tab="tools"><svg viewBox="0 0 24 24"><path d="M5 3h14v18H5zM8 7h8M8 11h2M12 11h2M16 11h0M8 15h2M12 15h2M8 18h6"/></svg><b>أدوات المهندس</b><span>حاسبات ومراجع رسمية</span></a>
     </div>
   </div>
@@ -631,6 +633,84 @@
     <small>المصدر: وثيقة أنظمة وضوابط البناء للمخطط المحلي لجدة 1447 — 6. مناطق الاستعمالات ورموزها (ص20–21). الألوان تقريبية للتوضيح.</small>
   </aside>
 </div>
+<section id="land" class="sec dark">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">ALMARHALA LAND INTELLIGENCE</p>
+      <h2 class="h2">خريطة أرضك.. من الصك إلى الخريطة الرسمية</h2>
+      <p class="sub">أدخل رقم المخطط ورقم القطعة من صكك، ونوصلك لأرضك في <b>منصة الخرائط الحضرية (UMAPS)</b> الرسمية التابعة لوزارة البلديات والإسكان. بعدها تطلع لك بطاقة تعريفية لأرضك، وتحللها نوف معك، ويراجعها مهندس المكتب.</p>
+    </div>
+    <div class="ld">
+      <ol class="ld-steps" aria-label="الخطوات"><li class="on" data-s="1">بيانات الصك</li><li data-s="2">المنصة الرسمية</li><li data-s="3">بيانات أرضك</li><li data-s="4">الملف التعريفي</li></ol>
+
+      <form class="ld-card" id="ldS1" novalidate>
+        <h3>1. بيانات الأرض من الصك</h3>
+        <div class="ld-g">
+          <label><span>المدينة / المنطقة</span><select name="city"><option>جدة</option><option>مكة المكرمة</option><option>الطائف</option><option>المدينة المنورة</option><option>الرياض</option><option>الدمام</option><option>أخرى</option></select></label>
+          <label><span>رقم المخطط *</span><input name="plan" inputmode="text" placeholder="مثال: 2032/ب" autocomplete="off"></label>
+          <label><span>رقم القطعة *</span><input name="plot" inputmode="text" placeholder="مثال: 46" autocomplete="off"></label>
+          <label><span>الحي <i>(اختياري)</i></span><input name="dist" placeholder="مثال: الصالحية"></label>
+          <label><span>رقم الهوية العقارية <i>(اختياري)</i></span><input name="reid" inputmode="numeric" placeholder="إن وُجد في الصك"></label>
+          <label><span>مساحة الأرض في الصك م² <i>(اختياري)</i></span><input name="darea" inputmode="decimal" placeholder="مثال: 625"></label>
+        </div>
+        <p class="ld-err" id="ldErr" role="alert"></p>
+        <label class="ld-chk"><input type="checkbox" name="hist"> احفظ عمليات البحث على جهازي فقط (ما نرسلها لأي جهة)</label>
+        <div class="ld-act"><button class="btn">التالي: افتح أرضي في المنصة الرسمية</button><button type="button" class="btn line sm" id="ldClear">مسح</button></div>
+        <div class="ld-hist" id="ldHist"></div>
+      </form>
+
+      <div class="ld-card" id="ldS2" hidden>
+        <h3>2. ابحث عن أرضك في المنصة الرسمية</h3>
+        <div class="ld-sum"><span id="ldSumTxt"></span><button type="button" class="btn line sm" id="ldCopy">📋 نسخ</button></div>
+        <ol class="ld-how">
+          <li>اضغط الزر تحت، وتفتح لك <b>منصة الخرائط الحضرية</b> في نافذة جديدة.</li>
+          <li>اضغط أيقونة البحث 🔍 أعلى الخريطة، واكتب <b>رقم المخطط</b>، واختر مخططك من النتائج (تأكد من اسم المدينة والبلدية).</li>
+          <li>قرّب على المخطط واضغط على <b>قطعتك</b> برقمها، وتظهر لك بياناتها (الاستخدام، نظام البناء، المساحة…).</li>
+          <li>اضغط زر <b>المشاركة</b> في نافذة القطعة وانسخ الرابط.</li>
+          <li>ارجع هنا والصق الرابط، وانقل البيانات اللي تظهر لك.</li>
+        </ol>
+        <p class="ld-note">💡 المنصة توفر كذلك <b>بحثاً متقدماً</b> برقم المخطط ورقم القطعة ورقم الهوية العقارية عبر حسابك في <b>بلدي</b>. موقعنا ما يطلب منك أي بيانات دخول، ولا يتصل بحسابك.</p>
+        <div class="ld-act"><a class="btn" id="ldOpen" href="https://umaps.momah.gov.sa/" target="_blank" rel="noopener">فتح منصة الخرائط الحضرية ↗</a><button type="button" class="btn line" id="ldTo3">وصلت لأرضي ← التالي</button><button type="button" class="btn line sm" data-back="1">رجوع</button></div>
+      </div>
+
+      <form class="ld-card" id="ldS3" hidden novalidate>
+        <h3>3. انقل بيانات أرضك من المنصة</h3>
+        <p class="ld-note">اكتب فقط اللي يظهر لك في المنصة كما هو، واترك الباقي فاضي. نعرض كل معلومة مع مصدرها، وما نخمّن أي بيان.</p>
+        <label class="ld-w"><span>رابط المشاركة الرسمي للقطعة</span><input name="link" dir="ltr" placeholder="https://umaps.momah.gov.sa?q=…"></label>
+        <div class="ld-g">
+          <label><span>البلدية الفرعية</span><input name="muni" placeholder="مثال: بلدية الشرفية"></label>
+          <label><span>الحي</span><input name="dist2"></label>
+          <label><span>الاستخدام الرئيسي</span><input name="use1" placeholder="مثال: سكني"></label>
+          <label><span>الاستخدام الثانوي</span><input name="use2" placeholder="مثال: سكني"></label>
+          <label><span>استخدام الأرض</span><input name="use3" placeholder="مثال: مباني سكنية"></label>
+          <label><span>نظام البناء / شروط البناء</span><input name="bsys" placeholder="كما يظهر في المنصة"></label>
+          <label><span>مساحة القطعة في المنصة م²</span><input name="parea" inputmode="decimal"></label>
+          <label><span>حالة القطعة</span><input name="stat" placeholder="مثال: فضاء / مبنية"></label>
+          <label><span>رقم البلوك</span><input name="blk"></label>
+        </div>
+        <h4 class="ld-h4">حدّد موقع أرضك على الخريطة <i>(اختياري)</i></h4>
+        <p class="ld-note">اضغط على موقع أرضك لتثبيت الدبوس، أو فعّل «قياس» وارسم حدودها التقريبية بالضغط على زواياها. الخريطة من OpenStreetMap للاسترشاد فقط، وما فيها حدود القطع الرسمية.</p>
+        <div class="ld-map" id="ldMap"><div class="ld-mapfb" id="ldMapFb">جاري تحميل الخريطة…</div></div>
+        <div class="ld-mt"><button type="button" class="btn line sm" id="ldMeasure">📐 قياس المساحة</button><button type="button" class="btn line sm" id="ldMClear">مسح الرسم</button><span id="ldCoord" dir="ltr"></span></div>
+        <div class="ld-act"><button class="btn">اعرض الملف التعريفي لأرضي</button><button type="button" class="btn line sm" data-back="2">رجوع</button></div>
+      </form>
+
+      <div class="ld-card ld-rep" id="ldS4" hidden>
+        <div class="ld-rh"><div><small>LAND PROFILE</small><h3>الملف التعريفي للأرض</h3></div><span class="ld-badge" id="ldStatus">بانتظار مراجعة مهندس</span></div>
+        <div id="ldProfile"></div>
+        <div class="ld-act ld-act4">
+          <button type="button" class="btn" id="ldNouf">🤖 حلّل أرضي مع نوف</button>
+          <a class="btn line" id="ldOfficial" target="_blank" rel="noopener" href="https://umaps.momah.gov.sa/">عرض أرضي في المنصة الرسمية ↗</a>
+          <button type="button" class="btn line" id="ldPdf">⬇ تقرير PDF</button>
+          <button type="button" class="btn line" id="ldReview">📨 أرسلها لمهندس المكتب</button>
+          <button type="button" class="btn line sm" data-back="3">تعديل</button>
+        </div>
+        <p class="ld-disc">هذه البطاقة للاستئناس فقط، ولا تغني عن الإفادة التخطيطية أو القرار المساحي أو التقرير المساحي الرسمي أو الدراسة الهندسية المعتمدة. البيانات المنقولة من المنصة أدخلها العميل بنفسه ولم يتحقق منها المكتب بعد.</p>
+      </div>
+      <p class="at-src">المصدر الرسمي: <a href="https://momah.gov.sa/ar/e-services/urban-maps" target="_blank" rel="noopener">خدمة الخرائط الحضرية — وزارة البلديات والإسكان</a>. موقعنا لا يرتبط تقنياً بالمنصة، ولا ينسخ بياناتها، ولا يطلب بيانات دخولك.</p>
+    </div>
+  </div>
+</section>
 <section id="faq" class="sec">
   <div class="wrap fq">
     <div><p class="eyebrow">أسئلة شائعة</p><h2 class="h2 split">قبل ما تسأل.. هنا الجواب</h2><p class="sub">ما لقيت سؤالك؟ اسأل نوف أو كلمنا على واتساب.</p></div>
@@ -677,7 +757,7 @@
     <div class="f-cols">
       <div><h4 data-i18n="n_services">خدماتنا</h4><ul id="fSvc"></ul></div>
       <div><h4 data-i18n="f_links">روابط</h4><ul>
-        <li><a href="#about" data-i18n="n_about">من نحن</a></li><li><a href="#projects" data-i18n="n_projects">أعمالنا</a></li><li><a href="#team" data-i18n="n_team">فريقنا</a></li><li><a href="#quote" data-i18n="cta_quote">اطلب عرض سعر</a></li><li><a href="#book">احجز موعد استشارة</a></li><li><a href="#hub">المرجع الهندسي</a></li><li><a href="references.html">المراجع النظامية</a></li><li><a href="#atlas">أطلس المخطط المحلي</a></li><li><a href="privacy.html">سياسة الخصوصية</a></li></ul></div>
+        <li><a href="#about" data-i18n="n_about">من نحن</a></li><li><a href="#projects" data-i18n="n_projects">أعمالنا</a></li><li><a href="#team" data-i18n="n_team">فريقنا</a></li><li><a href="#quote" data-i18n="cta_quote">اطلب عرض سعر</a></li><li><a href="#book">احجز موعد استشارة</a></li><li><a href="#hub">المرجع الهندسي</a></li><li><a href="references.html">المراجع النظامية</a></li><li><a href="#atlas">أطلس المخطط المحلي</a></li><li><a href="#land">خريطة أرضك</a></li><li><a href="privacy.html">سياسة الخصوصية</a></li></ul></div>
       <div><h4 data-i18n="f_lic">التراخيص</h4><ul class="mono">
         <li><span data-i18n="cr1s">الهيئة</span> 5100001025</li><li><span data-i18n="cr2s">س.ت</span> 4030415206</li><li><span data-i18n="cr3s">الغرفة</span> 7023330512</li></ul></div>
     </div>
@@ -710,16 +790,17 @@
   <div class="lb-count" id="lbCount"></div>
 </div>
 
-<script src="assets/data.js?v=1797257731"></script>
-<script src="assets/app.js?v=1797257731"></script>
+<script src="assets/data.js?v=1797258855"></script>
+<script src="assets/app.js?v=1797258855"></script>
 <script>window.ATLAS=[{"ar": "أبحر الشمالية", "id": "abhur-n", "w": 1026, "h": 1600}, {"ar": "أبحر", "id": "abhur", "w": 1253, "h": 1600}, {"ar": "ابرق الرغامة", "id": "abraq", "w": 1600, "h": 788}, {"ar": "البلد", "id": "balad", "w": 1332, "h": 1600}, {"ar": "الجامعة", "id": "jamiah", "w": 1600, "h": 1221}, {"ar": "الجنوب", "id": "south", "w": 1600, "h": 1005}, {"ar": "الشرفية", "id": "sharafiyah", "w": 1600, "h": 825}, {"ar": "العزيزية", "id": "aziziyah", "w": 1600, "h": 833}, {"ar": "المطار", "id": "matar", "w": 1534, "h": 1600}, {"ar": "المليساء", "id": "mulaysa", "w": 870, "h": 1600}, {"ar": "ام السلم", "id": "umm-salam", "w": 1600, "h": 1081}, {"ar": "بريمان", "id": "briman", "w": 1505, "h": 1600}, {"ar": "ثول", "id": "thuwal", "w": 1600, "h": 1538}, {"ar": "جدة الجديدة", "id": "new-jeddah", "w": 1470, "h": 1600}, {"ar": "ذهبان", "id": "dhahban", "w": 1600, "h": 1299}, {"ar": "طيبة", "id": "taibah", "w": 1600, "h": 1005}];</script>
-<script src="assets/atlas.js?v=1797257731"></script>
-<script src="assets/nouf-regs.js?v=1797257731"></script>
-<script src="assets/nouf.js?v=1797257731"></script>
-<script src="assets/hub-data.js?v=1797257731"></script>
-<script src="assets/hub.js?v=1797257731"></script>
-<script src="assets/case.js?v=1797257731"></script>
-<script src="assets/tools.js?v=1797257731"></script>
-<script src="assets/portal.js?v=1797257731"></script>
+<script src="assets/atlas.js?v=1797258855"></script>
+<script src="assets/nouf-regs.js?v=1797258855"></script>
+<script src="assets/nouf.js?v=1797258855"></script>
+<script src="assets/land.js?v=1797258855"></script>
+<script src="assets/hub-data.js?v=1797258855"></script>
+<script src="assets/hub.js?v=1797258855"></script>
+<script src="assets/case.js?v=1797258855"></script>
+<script src="assets/tools.js?v=1797258855"></script>
+<script src="assets/portal.js?v=1797258855"></script>
 </body>
 </html>

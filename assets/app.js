@@ -81,7 +81,7 @@ function render(){
     return '<figure class="pc reveal'+(big.indexOf(i)>-1?' w':'')+(tall.indexOf(i)>-1?' t':'')+'" data-cat="'+[p.cat].concat(p.tags||[]).join(" ")+'" data-q="'+(p.ar.t+" "+p.ar.l+" "+p.en.t+" "+p.en.l+" "+(p.ar.ty||"")).toLowerCase()+'" data-i="'+i+'"><img src="img/'+(p.th||p.img)+'.jpg" alt="'+o.t+' — '+o.l+'" loading="lazy">'+(n>1?'<span class="cnt">'+n+' '+t("photos")+'</span>':'')+(p.feat?'<span class="pc-new">'+(LANG==="ar"?"مشروع "+p.yr:p.yr+" project")+'</span>':'')+'<figcaption class="cap"><small>'+catName(p.cat)+((p.tags||[]).indexOf("hej")>-1?' · '+(LANG==="ar"?"حجازي":"Hejazi"):'')+'</small><b>'+o.t+'</b><span>'+o.l+'</span><em class="pc-go">'+(LANG==="ar"?"ملف المشروع ←":"Case study →")+'</em></figcaption></figure>';}).join("");
   // team
   $("#teamGrid").innerHTML=TM.map(function(m,i){var o=L(m);return '<div class="tm rv'+(i<2?' lead-c':'')+'"><div class="ph"><img src="img/'+m.img+'.png" alt="'+o.n+'" loading="lazy"></div><b>'+o.n+'</b><span>'+o.r+'</span>'+(o.d?'<small class="tm-d">'+o.d+'</small>':'')+'</div>';}).join("");
-  $("#logos").innerHTML=window.CLIENTS.concat(window.CLIENTS).map(function(c){return '<div><img src="img/p/'+c+'.jpg" alt="" loading="lazy"></div>';}).join("");
+  buildLogos();
   buildHero(); applySplit(); bindDynamic(); observe(); setWiz(wizStep);
   $("#yr").textContent=new Date().getFullYear();
   filterTabs("#svTabs",".sv"); filterTabs("#pTabs",".pc");
@@ -120,6 +120,18 @@ function observe(){
   if(io) io.disconnect();
   io=new IntersectionObserver(function(es){es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("in"); if(e.target.dataset.count!=null) countUp(e.target); io.unobserve(e.target);} });},{threshold:.15,rootMargin:"0px 0px -8% 0px"});
   $$(".rv,.split,.pc.reveal,[data-count]").forEach(function(el,i){ if(el.classList.contains("rv")||el.classList.contains("reveal")) el.style.transitionDelay=((i%4)*80)+"ms"; io.observe(el); });
+}
+/* شريط العملاء: حركة هادئة بسرعة ثابتة، تتوقف عند المرور أو خارج الشاشة، وتختفي لمن يفضّل تقليل الحركة */
+function buildLogos(){
+  var box=document.querySelector(".logos"), tr=$("#logos"); if(!box||!tr||!window.CLIENTS) return;
+  var one=window.CLIENTS.map(function(c){return '<figure class="lg" title="'+c.n+'"><img src="img/clients/'+c.id+'-w.png" alt="'+c.n+'" width="'+c.w+'" height="'+c.h+'" loading="lazy" decoding="async"></figure>';}).join("");
+  var still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(still){ tr.innerHTML=one; box.classList.add("still"); return; }
+  var setW=window.CLIENTS.length*(window.innerWidth<600?150:200), reps=Math.max(1,Math.ceil((box.clientWidth||1400)/setW));
+  var half=""; for(var i=0;i<reps;i++) half+=one;
+  tr.innerHTML=half+half.replace(/<figure /g,'<figure aria-hidden="true" ');
+  tr.style.animationDuration=Math.round(setW*reps/28)+"s";   /* ≈28 بكسل في الثانية */
+  if("IntersectionObserver" in window) new IntersectionObserver(function(es){ box.classList.toggle("off",!es[0].isIntersecting); }).observe(box);
 }
 function countUp(el){
   var end=+el.dataset.count, st=null, d=1800; if(matchMedia("(prefers-reduced-motion: reduce)").matches){ el.textContent=end; return; }

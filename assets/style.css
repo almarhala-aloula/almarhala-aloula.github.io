@@ -290,13 +290,16 @@ html[lang=ar] .sector:not(.on) b{transform:none}
 .plats{list-style:none;display:flex;flex-wrap:wrap;gap:10px}
 .plats li{padding:10px 18px;border-radius:40px;background:var(--ink3);border:1px solid var(--line);font-size:.92rem;transition:.3s}
 .plats li:hover{border-color:var(--o);color:var(--o)}
-.logos{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
-.lg-track{display:inline-flex;gap:18px;animation:mq 35s linear infinite}
+.logos{overflow:hidden;padding:10px 0 14px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
+.lg-track{display:inline-flex;gap:20px;align-items:center;animation:mq 60s linear infinite;will-change:transform}
 html[dir=ltr] .lg-track{animation-name:mqL}
-.lg-track:hover{animation-play-state:paused}
-.lg-track div{width:190px;height:110px;border-radius:14px;background:#fff;display:grid;place-items:center;padding:14px;flex:none}
-.lg-track img{max-height:80px;object-fit:contain;filter:grayscale(1);opacity:.8;transition:.4s}
-.lg-track div:hover img{filter:none;opacity:1}
+.logos:hover .lg-track,.logos:focus-within .lg-track,.logos.off .lg-track{animation-play-state:paused}
+.lg{flex:none;margin:0;width:184px;height:100px;display:grid;place-items:center}
+.lg img{display:block;max-width:160px;max-height:82px;object-fit:contain;opacity:.72;transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.lg:hover img{opacity:1;transform:scale(1.06)}
+.logos.still{-webkit-mask-image:none;mask-image:none}
+.logos.still .lg-track{display:flex;flex-wrap:wrap;justify-content:center;animation:none}
+@media (max-width:600px){.lg{width:136px;height:80px}.lg img{max-width:120px;max-height:62px}.lg-track{gap:14px}}
 
 /* ============ QUOTE ============ */
 .quote{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(30px,5vw,80px);align-items:start}
@@ -792,7 +795,6 @@ html.night .c-b img{background:#1a1d21}
 html.night .c-h{background:#1a1d21}
 html.night .pc{border-color:#2c3036}
 html.night .tm{background:#1a1d21}
-html.night .lg-track div{background:#1a1d21}
 html.night .q-contact a{background:#1a1d21}
 html.night .dr-x{background:#1a1d21}
 html.night .dr-panel li{background:#1a1d21}

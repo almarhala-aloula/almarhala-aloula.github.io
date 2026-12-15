@@ -7,6 +7,10 @@ var $=function(s,c){return (c||document).querySelector(s)};
 var C=window.NOUF||{}, S=window.SITE, KB=window.KB||[], PRICING=window.PRICING||[], COST=window.COST;
 var AR=function(){return document.documentElement.lang!=="en"};
 var fmt=function(n){return Math.round(n).toLocaleString("en-US")};
+/* مبلغ مقرّب لأقرب 10 آلاف بصيغة مقروءة: «مليون و820 ألف» */
+var sar=function(n){n=Math.round(n/10000)*10000;var m=Math.floor(n/1e6),k=Math.round((n-m*1e6)/1000);
+  var ms=m===0?"":m===1?"مليون":m===2?"مليونين":(m<=10?m+" ملايين":m+" مليون");
+  if(!ms) return fmt(k)+" ألف"; return k?ms+" و"+k+" ألف":ms;};
 
 /* ---------- الشخصية: نوف — محرّك حركة حيّ ---------- */
 var IMG="img/nouf/";
@@ -380,7 +384,7 @@ function result(a,w,t,d){
 }
 function cost(total,l,a,w,t,d){
   var lo=total*l.min, hi=total*l.max;
-  card('<h4>💵 التكلفة التقديرية — '+l.ar+'</h4><div class="big">'+fmt(lo/1000)+' – '+fmt(hi/1000)+' ألف ريال</div><table><tr><td>سعر المتر المستخدم</td><td>'+l.min+'–'+l.max+' ريال/م²</td></tr><tr><td>تحديث الأسعار</td><td>'+COST.updated+'</td></tr></table>');
+  card('<h4>💵 التكلفة التقديرية — '+l.ar+'</h4><div class="big">'+sar(lo)+' – '+sar(hi)+' ريال</div><table><tr><td>سعر المتر المستخدم</td><td>'+l.min+'–'+l.max+' ريال/م²</td></tr><tr><td>تحديث الأسعار</td><td>'+COST.updated+'</td></tr></table>');
   bot("التقدير إرشادي ويتأثر بالتربة والتصميم والمواد. 👌\nتبغى أجهز لك <b>تقرير أرضك الكامل PDF</b> بترويسة المكتب؟ أحتاج بس اسمك ورقم جوالك عشان يتابع معك مهندس 🌿",function(){
     form('<label>الاسم<input name="n" required autocomplete="name"></label><label>رقم الجوال<input name="p" type="tel" required placeholder="05xxxxxxxx" pattern="0?5[0-9]{8}"></label><button class="btn">جهّز تقريري 📄</button>',function(f){
       var n=f.n.value.trim(), p=f.p.value.trim(); f.remove(); add(n+" — "+p,"me");

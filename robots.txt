@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 Disallow: /admin.html
-Sitemap: https://almarhala-aloula.github.io/sitemap.xml
+Sitemap: https://almarhalaaloula.com/sitemap.xml

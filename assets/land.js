@@ -185,7 +185,7 @@ $("#ldPdf").onclick=function(){
    profileRows().replace(/<a [^>]*data-atlas[^>]*>([^<]*)<\/a>/,"$1")+
    '<h4>هـ. قائمة التحقق قبل بدء التصميم</h4><ul>'+ck+'</ul>'+
    '<div class="disc"><b>تنبيه:</b> هذا التقرير معلوماتي، ولا يغني عن الإفادة التخطيطية أو القرار المساحي أو التقرير المساحي الرسمي أو الدراسة الهندسية المعتمدة. البيانات الموسومة «منقول من المنصة الرسمية — أدخله العميل» نقلها العميل بنفسه من منصة الخرائط الحضرية ولم يتحقق منها المكتب. ولا يُعد أي بند هنا معتمداً من مهندس ما لم يُذكر اسم المهندس وتاريخ اعتماده.</div>'+
-   '<footer>المرحلة الأولى للاستشارات الهندسية — جدة · '+esc(S.phone||"012 612 4414")+' · '+esc(S.email||"office@firstphase.net")+' · almarhala-aloula.github.io — صدر في '+new Date().toLocaleString("ar-SA-u-nu-latn",{dateStyle:"medium",timeStyle:"short"})+'</footer>'+
+   '<footer>المرحلة الأولى للاستشارات الهندسية — جدة · '+esc(S.phone||"012 612 4414")+' · '+esc(S.email||"office@firstphase.net")+' · almarhalaaloula.com — صدر في '+new Date().toLocaleString("ar-SA-u-nu-latn",{dateStyle:"medium",timeStyle:"short"})+'</footer>'+
    '<script>setTimeout(function(){print()},600)<\/script></body></html>');
   w.document.close();
 };
